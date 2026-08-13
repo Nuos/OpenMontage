@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/final_prompt_packet",
+  "title": "Final Prompt Packet",
+  "type": "object",
+  "required": ["version", "status", "target_media", "canonical_tagged_prompt", "model_prompt", "avoid", "design_summary", "audit_summary", "generation"],
+  "properties": {
+    "version": {"type": "string", "const": "1.0"},
+    "status": {"type": "string", "enum": ["READY", "NOT_READY"]},
+    "target_media": {"type": "string", "enum": ["image", "video_clip"]},
+    "target_model": {"type": "string"},
+    "canonical_tagged_prompt": {"type": "string", "minLength": 1},
+    "model_prompt": {"type": "string", "minLength": 1},
+    "avoid": {"type": "array", "items": {"type": "string"}},
+    "design_summary": {"type": "array", "items": {"type": "string"}},
+    "audit_summary": {
+      "type": "object",
+      "required": ["visual_review_rounds", "prompt_review_rounds", "critical_fixed", "unresolved_blockers"],
+      "properties": {
+        "visual_review_rounds": {"type": "integer", "minimum": 1, "maximum": 3},
+        "prompt_review_rounds": {"type": "integer", "minimum": 1, "maximum": 3},
+        "critical_fixed": {"type": "integer", "minimum": 0},
+        "unresolved_blockers": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "generation": {
+      "type": "object",
+      "required": ["executed", "media_artifacts"],
+      "properties": {
+        "executed": {"type": "boolean", "const": false},
+        "media_artifacts": {"type": "array", "maxItems": 0}
+      },
+      "additionalProperties": false
+    },
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": false
+}

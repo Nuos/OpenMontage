@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/reference_manifest",
+  "title": "Reference manifest",
+  "description": "Phase 04 reference manifest: unique IDs for characters, scenes, props and references, each declaring role, priority, scope and inheritance boundary.",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "references"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    }
+  },
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "role",
+        "priority",
+        "scope",
+        "inheritance",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "character",
+            "scene",
+            "prop",
+            "image",
+            "audio",
+            "video",
+            "text",
+            "style",
+            "vfx",
+            "interface"
+          ]
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "identity",
+            "style",
+            "scene_appearance",
+            "topology",
+            "composition",
+            "start",
+            "end",
+            "keyframe",
+            "audio",
+            "video"
+          ]
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "scope": {
+          "type": "string"
+        },
+        "inheritance": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "used_by": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

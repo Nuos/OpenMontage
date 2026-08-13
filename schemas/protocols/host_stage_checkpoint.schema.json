@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/protocols/host_stage_checkpoint",
+  "title": "OpenMontage Host Stage Checkpoint (revision)",
+  "description": "Append-only revision checkpoint written by the deterministic kernel after submit-stage validation. Revisions never overwrite earlier records. Derived from the AIMontage Host-Agent-first protocol design (protocol_version 1.0).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "project_id",
+    "pipeline",
+    "stage",
+    "revision",
+    "stage_run_id",
+    "status",
+    "inputs",
+    "outputs",
+    "validation",
+    "created_at"
+  ],
+  "properties": {
+    "protocol_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "pipeline": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "stage_run_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["revision_required", "blocked", "awaiting_human", "completed"]
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "tool_run_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation": {
+      "type": "object",
+      "description": "Schema, semantic, and media validation report"
+    },
+    "approval": {
+      "type": ["object", "null"]
+    },
+    "cost": {
+      "type": "object"
+    },
+    "next_action": {
+      "type": ["string", "null"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

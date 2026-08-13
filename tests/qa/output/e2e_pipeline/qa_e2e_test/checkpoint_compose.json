@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "project_id": "qa_e2e_test",
+  "pipeline_type": "animated-explainer",
+  "stage": "compose",
+  "status": "completed",
+  "timestamp": "2026-08-08T08:51:56.242271+00:00",
+  "checkpoint_policy": "guided",
+  "human_approval_required": false,
+  "human_approved": false,
+  "artifacts": {
+    "render_report": {
+      "version": "1.0",
+      "outputs": [
+        {
+          "path": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_final_output.mp4",
+          "format": "mp4",
+          "codec": "h264",
+          "audio_codec": "aac",
+          "resolution": "1920x1080",
+          "fps": 30,
+          "duration_seconds": 60.02,
+          "file_size_bytes": 720921,
+          "platform_target": "youtube"
+        }
+      ],
+      "render_time_seconds": 13.24
+    }
+  },
+  "cost_snapshot": {
+    "total_spent_usd": 0.0,
+    "total_reserved_usd": 0,
+    "budget_remaining_usd": 5.0
+  }
+}

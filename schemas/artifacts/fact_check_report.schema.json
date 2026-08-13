@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fact Check Report",
+  "type": "object",
+  "required": [
+    "version",
+    "claim_checks",
+    "hard_blockers",
+    "unsupported_publishable_claims",
+    "credential_leak_detected"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "claim_checks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "hard_blockers": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "unsupported_publishable_claims": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risk_summary": {
+      "type": "object"
+    },
+    "credential_leak_detected": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": true
+}

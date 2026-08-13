@@ -1,0 +1,312 @@
+name: news-studio
+version: "1.0"
+description: >
+  Source-first 3-5 minute news broadcast pipeline. Starting from a user's topic direction,
+  it researches current coverage, builds a claim/source ledger, writes a citation-grounded
+  Mandarin news script, and edits real source material: original photos, article screenshots,
+  social-platform/report screenshots, and short clips cut from original videos. Narration is
+  generated through the online Kokoro HTTP TTS provider using the Chinese Xiaoxiao voice
+  (zf_xiaoxiao). Background music defaults to a user-selected local track from music_library/.
+  AI-generated depictions of real news events are not part of the default visual grammar.
+category: documentary
+stability: beta
+default_checkpoint_policy: guided
+
+reference_input:
+  supported: true
+  analysis_depth: standard
+  analysis_tools:
+    - video_analyzer
+    - transcript_fetcher
+    - video_downloader
+    - scene_detect
+    - frame_sampler
+
+metadata:
+  display_name: "News Studio / 新闻播报室"
+  default_duration_seconds: 240
+  min_duration_seconds: 180
+  max_duration_seconds: 300
+  default_language: zh-CN
+  default_playbook: news-broadcast
+  source_visual_policy: real-source-only
+  default_voice_provider: kokoro_http
+  default_voice_id: zf_xiaoxiao
+  default_voice_model: Kokoro-82M
+  default_music_source: user_library
+  generated_event_visuals_allowed: false
+
+orchestration:
+  mode: executive-producer
+  skill: pipelines/news-studio/executive-producer
+  budget_default_usd: 0.50
+  max_revisions_per_stage: 3
+  max_send_backs: 3
+  max_wall_time_minutes: 35
+
+extensions:
+  custom_scripts: true
+  custom_playbooks: true
+  custom_skills: true
+  custom_tools: true
+
+required_skills:
+  - pipelines/news-studio/executive-producer
+  - pipelines/news-studio/research-director
+  - pipelines/news-studio/proposal-director
+  - pipelines/news-studio/script-director
+  - pipelines/news-studio/scene-director
+  - pipelines/news-studio/asset-director
+  - pipelines/news-studio/edit-director
+  - pipelines/news-studio/compose-director
+  - pipelines/news-studio/publish-director
+  - meta/reviewer
+  - meta/checkpoint-protocol
+  - meta/voice-performance-director
+
+compatible_playbooks:
+  recommended:
+    - news-broadcast
+    - clean-professional
+  also_works: []
+  custom_allowed: true
+
+stages:
+  - name: research
+    skill: pipelines/news-studio/research-director
+    produces:
+      - research_brief
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Research date and publication timestamps are explicit; freshness matches the news topic
+      - At least 5 credible sources are cited and important claims prefer primary sources
+      - Material disagreements between credible sources are preserved instead of silently reconciled
+      - research_brief.metadata.claim_ledger maps factual claims to supporting source URLs
+      - research_brief.metadata.source_candidates includes article/photo/video/platform candidates for visual sourcing
+      - Unverified or contested claims are clearly marked and never presented as established fact
+    success_criteria:
+      - Schema-valid research_brief artifact
+      - At least 3 data_points and at least 5 sources
+      - At least 3 angles_discovered grounded in research findings
+      - metadata.claim_ledger and metadata.source_candidates are present
+
+  - name: proposal
+    skill: pipelines/news-studio/proposal-director
+    required_artifacts_in:
+      - research_brief
+    produces:
+      - proposal_packet
+      - decision_log
+    required_tools:
+      - music_library
+      - tts_selector
+      - video_compose
+    tools_available:
+      - music_library
+      - tts_selector
+      - video_compose
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - At least 3 genuinely different editorial angles are offered
+      - Selected concept targets 180-300 seconds and uses source-led delivery
+      - Production plan locks pipeline=news-studio and render_runtime=remotion
+      - Voice selection is kokoro_http with voice_id=zf_xiaoxiao unless user explicitly changes it
+      - Music source is user_library and the exact local track path is recorded before production
+      - Cost and tool availability are explicit; no silent provider/runtime substitution is permitted
+    success_criteria:
+      - Schema-valid proposal_packet and decision_log
+      - proposal_packet.production_plan.pipeline is news-studio
+      - selected concept duration is between 180 and 300 seconds
+      - approval.status is approved or approved_with_changes before proceeding
+    sub_stages:
+      - name: voice_sample
+        description: "Generate a short Mandarin anchor-style Kokoro Xiaoxiao voice sample before batch narration."
+        condition: kokoro_http_available
+        human_approval_default: true
+        tools_available:
+          - tts_selector
+        review_focus:
+          - Voice identity is zf_xiaoxiao
+          - Delivery is neutral, clear, factual, and broadcast-paced
+          - Proper nouns and numbers are intelligible
+
+  - name: script
+    skill: pipelines/news-studio/script-director
+    required_artifacts_in:
+      - proposal_packet
+      - research_brief
+    produces:
+      - script
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Every factual section carries source_ref pointing to a claim/source in research_brief
+      - Script distinguishes verified facts, reported allegations, interpretation, and uncertainty
+      - No fabricated quotations, fabricated consensus, or unsupported causal claims
+      - Script is written for spoken Mandarin and targets 3-5 minutes at the approved delivery pace
+      - Long source text is paraphrased; on-screen screenshots provide evidence without turning the narration into verbatim reproduction
+      - Voice-performance cues are concrete enough for Kokoro Xiaoxiao generation
+    success_criteria:
+      - Schema-valid script artifact
+      - total_duration_seconds is between 180 and 300
+      - Every factual section has source_ref
+
+  - name: scene_plan
+    skill: pipelines/news-studio/scene-director
+    required_artifacts_in:
+      - script
+      - research_brief
+    optional_artifacts_in:
+      - proposal_packet
+    produces:
+      - scene_plan
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Visual evidence tracks the spoken claim rather than merely decorating it
+      - Primary visual mix favors real photos, article screenshots, report/platform screenshots, and original video clips
+      - No AI-generated reenactment is used to depict a real event as if it were documentary evidence
+      - Screenshot plans preserve source identity, headline/date/context, and avoid misleading crops
+      - Original video clip slots specify source URL plus intended source_in/source_out timestamps
+      - Every scene is linked to a script section and a source/claim reference
+    success_criteria:
+      - Schema-valid scene_plan artifact
+      - Full script duration is covered with no material gaps
+      - metadata.news_source_slots is present with per-scene provenance/capture instructions
+
+  - name: assets
+    skill: pipelines/news-studio/asset-director
+    required_artifacts_in:
+      - scene_plan
+      - script
+      - research_brief
+      - proposal_packet
+    produces:
+      - asset_manifest
+    required_tools:
+      - news_web_capture
+      - tts_selector
+      - subtitle_gen
+      - music_library
+    optional_tools:
+      - video_downloader
+      - video_trimmer
+      - frame_sampler
+    tools_available:
+      - news_web_capture
+      - tts_selector
+      - subtitle_gen
+      - music_library
+      - video_downloader
+      - video_trimmer
+      - frame_sampler
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Every sourced visual has original_url, provider/source_tool, and provenance notes
+      - Web screenshots have capture sidecars with final URL, title, timestamp, and content hash
+      - Video clips are cut from the cited original media and timestamps match the scene plan
+      - Narration was generated with preferred_provider=kokoro_http and voice_id=zf_xiaoxiao
+      - Local background music exactly matches the approved music_library track
+      - Rights/license status is recorded; unknown rights are surfaced instead of guessed
+      - Storyboard/contact sheet is reviewable before compose begins
+    success_criteria:
+      - Schema-valid asset_manifest artifact
+      - All required asset paths resolve on disk
+      - metadata.source_ledger and metadata.rights_review are present
+      - Narration, subtitles, local music, and planned source visuals are present
+
+  - name: edit
+    skill: pipelines/news-studio/edit-director
+    required_artifacts_in:
+      - scene_plan
+      - asset_manifest
+      - script
+    optional_artifacts_in:
+      - proposal_packet
+      - research_brief
+    produces:
+      - edit_decisions
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Timeline covers the complete narration with no gaps or misleading visual substitutions
+      - Source labels/attribution remain legible on screenshots and source clips where needed
+      - Still screenshots use restrained motion; crops do not remove qualifiers, dates, or source identity
+      - Original video clip audio is muted or intentionally mixed so it never conflicts with narration unless explicitly planned
+      - Local music is ducked under narration and loudness target matches the target platform
+      - Subtitles are enabled and readable
+      - renderer_family and render_runtime match the approved proposal
+    success_criteria:
+      - Schema-valid edit_decisions artifact
+      - Planned duration remains between 180 and 300 seconds
+      - audio.narration, audio.music, and subtitles are configured
+
+  - name: compose
+    skill: pipelines/news-studio/compose-director
+    required_artifacts_in:
+      - edit_decisions
+      - asset_manifest
+      - script
+      - proposal_packet
+    optional_artifacts_in:
+      - scene_plan
+      - research_brief
+    produces:
+      - render_report
+      - final_review
+    required_tools:
+      - video_compose
+      - audio_mixer
+    optional_tools:
+      - video_trimmer
+    tools_available:
+      - video_compose
+      - audio_mixer
+      - video_trimmer
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Output exists, is playable, and passes ffprobe validation
+      - Final duration is between 180 and 300 seconds unless the user approved a documented exception
+      - Narration is intelligible and local background music remains subordinate through ducking
+      - Source screenshots are readable at delivery resolution and video clips correspond to the intended source moments
+      - Subtitles are present and synchronized
+      - Runtime remains remotion; silent runtime swap is a critical governance violation
+      - Any unresolved factual, provenance, or rights critical is a hard publish blocker
+    success_criteria:
+      - Schema-valid render_report and final_review artifacts
+      - Output file exists and passes technical validation
+      - final_review records factual/provenance/rights status
+
+  - name: publish
+    skill: pipelines/news-studio/publish-director
+    required_artifacts_in:
+      - render_report
+      - final_review
+      - asset_manifest
+    optional_artifacts_in:
+      - proposal_packet
+      - research_brief
+    produces:
+      - publish_log
+    required_tools:
+      - export_bundle
+    tools_available:
+      - export_bundle
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Export package contains final video, platform metadata, and thumbnail concept
+      - Source ledger and rights review are preserved as sidecar documentation
+      - Headline/description distinguish confirmed facts from uncertainty and avoid unsupported sensational claims
+      - Final publish gate is blocked by unresolved factual/provenance/rights critical findings
+    success_criteria:
+      - Schema-valid publish_log artifact
+      - Export directory contains final video and metadata package

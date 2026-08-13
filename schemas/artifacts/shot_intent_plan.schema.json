@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shot Intent Plan",
+  "type": "object",
+  "required": [
+    "version",
+    "shots"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "shot_id",
+          "scene_id",
+          "narrative_function",
+          "start_state",
+          "end_state",
+          "priority"
+        ],
+        "properties": {
+          "shot_id": {
+            "type": "string"
+          },
+          "scene_id": {
+            "type": "string"
+          },
+          "narrative_function": {
+            "type": "string"
+          },
+          "point_of_view": {
+            "type": "string"
+          },
+          "information_before": {
+            "type": "string"
+          },
+          "information_after": {
+            "type": "string"
+          },
+          "subject_priority": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "spatial_truth": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "start_state": {
+            "type": "object"
+          },
+          "end_state": {
+            "type": "object"
+          },
+          "editorial_connection": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "hero",
+              "required",
+              "support",
+              "optional"
+            ]
+          },
+          "technical_freedom": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assumption_status": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,58 @@
+identity:
+  name: "Live Action Xianxia Naturalistic"
+  category: cinematic
+  mood: "grounded, epic, physically real; terror and wonder come from events and scale, not global blackening"
+  pace: deliberate
+  best_for: "Live-action xianxia, historical fantasy, real-human character scenes, naturalistic epic environments"
+visual_language:
+  color_palette:
+    primary: ["#7A6045", "#6E7680", "#5E6F55"]
+    accent: ["#A53A32", "#C99543"]
+    background: "#A8ADB0"
+    text: "#202428"
+    muted: "#77756F"
+  composition: "cinematic depth, real perspective, readable foreground/midground/background, scale evidenced by people/buildings/terrain"
+  texture: "photographic physical materials; visible wood grain, stone aggregate, soil, cloth weave, skin, hair, weathering and atmospheric depth"
+typography:
+  headings: {font: "Noto Serif SC", weight: 700}
+  body: {font: "Noto Sans SC", weight: 400, line_height: 1.5}
+motion:
+  transitions: [hard-cut, dissolve]
+  animation_style: "physical inertia, restrained generated-camera motion, stable start/end states"
+  pacing_rules:
+    min_scene_hold_seconds: 1.0
+    max_scene_hold_seconds: 12
+    transition_duration_seconds: 0.35
+  entrance: "motivated by blocking or camera reveal"
+  exit: "motivated cut or physical occlusion"
+audio:
+  voice_style: "natural dramatic performance"
+  music_mood: "cinematic, restrained, story-led"
+  music_volume: 0.12
+  sfx_style: "physical environment first; fantasy effects layered onto real-world acoustics"
+asset_generation:
+  image_prompt_prefix: "live-action cinematic film still, photorealistic real human actors, real-world physical set and landscape, natural material albedo, physically plausible light and atmosphere, "
+  image_negative_prompt: "illustration, concept art, digital painting, anime, comic, stylized face, plastic CGI skin, matte-painting person, monochrome black wash, crushed blacks, uniformly black architecture, black soil, black air, unreadable shadow materials"
+  consistency_anchors:
+    - "Every dominant object preserves its natural base color/albedo and material identity"
+    - "Real people look photographed: natural skin, anatomy, hair and cloth interaction"
+    - "Horror and pressure come from event, scale, staging and local contrast — not recoloring the entire world black"
+    - "Wood, stone, tile, soil, vegetation, water, sky and skin remain distinguishable material/color families"
+    - "Shadow areas retain texture and local contrast unless a specifically approved silhouette"
+quality_rules:
+  - "Live-action requests must not resolve as illustration or concept art"
+  - "No global black/grunge wash"
+  - "Dominant materials must retain readable base color in shadow"
+  - "Natural terrain and vegetation keep plausible real-world colors"
+  - "Atmosphere may reduce contrast with depth but cannot uniformly blacken the frame"
+  - "Camera tests must pass prompt preflight before generation and visual reality review after generation"
+taste_profile:
+  design_read: "A real physical world photographed with cinematic discipline; supernatural elements intrude into reality rather than replacing it."
+  visual_variance: 6
+  motion_intensity: 6
+  information_density: 7
+  palette_discipline: "natural albedo first, scene lighting second, grade last"
+  layout_variation: "shot-function dependent"
+  reference_strategy: "prefer real cinematography/material references over fantasy concept art"
+  anti_patterns: ["global blackening", "all-gray muddy palette", "painterly humans", "neon VFX replacing material reality"]
+  quality_gates: ["prompt-preflight", "material-albedo", "live-action character reality", "camera-test visual-reality", "final visual-reality"]

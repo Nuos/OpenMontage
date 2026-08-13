@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/analysis_delivery_report",
+  "title": "analysis_delivery_report",
+  "type": "object",
+  "required": [
+    "version",
+    "release_status",
+    "artifacts",
+    "validation",
+    "reproduction"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "release_status": {
+      "enum": [
+        "pass",
+        "pass_with_known_limits",
+        "block"
+      ]
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "path",
+          "sha256",
+          "schema_valid"
+        ]
+      }
+    },
+    "validation": {
+      "type": "object"
+    },
+    "reproduction": {
+      "type": "object"
+    },
+    "known_limits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_issues": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

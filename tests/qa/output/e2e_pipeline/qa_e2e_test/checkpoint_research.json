@@ -1,0 +1,130 @@
+{
+  "version": "1.0",
+  "project_id": "qa_e2e_test",
+  "pipeline_type": "animated-explainer",
+  "stage": "research",
+  "status": "completed",
+  "timestamp": "2026-08-08T08:51:37.614287+00:00",
+  "checkpoint_policy": "guided",
+  "human_approval_required": false,
+  "human_approved": false,
+  "artifacts": {
+    "research_brief": {
+      "version": "1.0",
+      "topic": "AI Video Production",
+      "research_date": "2026-04-02",
+      "landscape": {
+        "existing_content": [
+          {
+            "title": "AI Video Tools Explained",
+            "source": "youtube",
+            "angle": "tutorial",
+            "what_it_covers": "Tool comparison",
+            "what_it_misses": "End-to-end pipeline"
+          },
+          {
+            "title": "Making Videos with AI",
+            "source": "blog",
+            "angle": "overview",
+            "what_it_covers": "Market landscape",
+            "what_it_misses": "Hands-on workflow"
+          },
+          {
+            "title": "AI Content Creation Guide",
+            "source": "youtube",
+            "angle": "how-to",
+            "what_it_covers": "Individual tools",
+            "what_it_misses": "Orchestration concept"
+          }
+        ],
+        "saturated_angles": [
+          "basic tool demos",
+          "AI will replace editors"
+        ],
+        "underserved_gaps": [
+          "End-to-end orchestration pipeline",
+          "Cost vs quality tradeoffs"
+        ]
+      },
+      "data_points": [
+        {
+          "claim": "AI video market growing 25% YoY",
+          "source_url": "https://example.com/report",
+          "credibility": "primary_source"
+        },
+        {
+          "claim": "70% of creators want automated editing",
+          "source_url": "https://example.com/survey",
+          "credibility": "primary_source"
+        },
+        {
+          "claim": "Average production time drops 80% with AI",
+          "source_url": "https://example.com/study",
+          "credibility": "secondary_source"
+        }
+      ],
+      "audience_insights": {
+        "common_questions": [
+          "Can AI really make professional-looking videos?",
+          "How much does AI video production cost?",
+          "What tools do I need to get started?"
+        ],
+        "misconceptions": [
+          {
+            "myth": "AI videos always look robotic",
+            "reality": "Modern AI produces broadcast-quality output"
+          }
+        ],
+        "knowledge_level": "Familiar with basic editing but not AI-specific tools"
+      },
+      "angles_discovered": [
+        {
+          "name": "60-Second Studio",
+          "hook": "Your entire production team in a single prompt",
+          "type": "trending",
+          "why_now": "AI orchestration tools just reached production quality"
+        },
+        {
+          "name": "Quality Democratization",
+          "hook": "Pro-grade video without pro skills",
+          "type": "evergreen",
+          "why_now": "Creator economy growing, skill gap remains"
+        },
+        {
+          "name": "The Hidden Cost Myth",
+          "hook": "AI video costs pennies, not thousands",
+          "type": "contrarian",
+          "why_now": "Most creators still think AI video is expensive"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://example.com/ai-video",
+          "title": "AI Video Production Overview",
+          "used_for": "landscape"
+        },
+        {
+          "url": "https://example.com/ai-tools",
+          "title": "Top AI Video Tools 2026",
+          "used_for": "data_points"
+        },
+        {
+          "url": "https://example.com/workflow",
+          "title": "Automated Video Workflows",
+          "used_for": "angles"
+        },
+        {
+          "url": "https://example.com/creators",
+          "title": "Creator Economy Report",
+          "used_for": "audience_insights"
+        },
+        {
+          "url": "https://example.com/market",
+          "title": "AI Video Market Analysis",
+          "used_for": "landscape"
+        }
+      ]
+    }
+  },
+  "style_playbook": "clean-professional"
+}

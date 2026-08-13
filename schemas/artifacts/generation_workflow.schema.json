@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/generation_workflow",
+  "title": "Script-to-video generation workflow ledger",
+  "type": "object",
+  "required": ["version", "project_id", "pipeline", "phases", "provider_policy", "traceability"],
+  "properties": {
+    "version": {"type": "string"},
+    "project_id": {"type": "string", "minLength": 1},
+    "pipeline": {"const": "script-to-video"},
+    "provider_policy": {
+      "type": "object",
+      "required": ["selection", "secrets_policy"],
+      "properties": {
+        "selection": {"enum": ["auto", "user_preferred", "locked"]},
+        "preferred_provider": {"type": ["string", "null"]},
+        "locked_provider": {"type": ["string", "null"]},
+        "locked_model": {"type": ["string", "null"]},
+        "secrets_policy": {"const": "environment_only"}
+      },
+      "additionalProperties": true
+    },
+    "phases": {
+      "type": "object",
+      "required": ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15"],
+      "additionalProperties": false,
+      "properties": {
+        "00": {"$ref": "#/$defs/phase"}, "01": {"$ref": "#/$defs/phase"},
+        "02": {"$ref": "#/$defs/phase"}, "03": {"$ref": "#/$defs/phase"},
+        "04": {"$ref": "#/$defs/phase"}, "05": {"$ref": "#/$defs/phase"},
+        "06": {"$ref": "#/$defs/phase"}, "07": {"$ref": "#/$defs/phase"},
+        "08": {"$ref": "#/$defs/phase"}, "09": {"$ref": "#/$defs/phase"},
+        "10": {"$ref": "#/$defs/phase"}, "11": {"$ref": "#/$defs/phase"},
+        "12": {"$ref": "#/$defs/phase"}, "13": {"$ref": "#/$defs/phase"},
+        "14": {"$ref": "#/$defs/phase"}, "15": {"$ref": "#/$defs/phase"}
+      }
+    },
+    "traceability": {
+      "type": "object",
+      "required": ["prompt_hashes", "payload_hashes", "task_ids", "gate_report_refs"],
+      "properties": {
+        "prompt_hashes": {"type": "array", "items": {"type": "string"}},
+        "payload_hashes": {"type": "array", "items": {"type": "string"}},
+        "task_ids": {"type": "array", "items": {"type": "string"}},
+        "gate_report_refs": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "phase": {
+      "type": "object",
+      "required": ["status", "todos", "outputs", "exit_criteria_met"],
+      "properties": {
+        "status": {"enum": ["NOT_STARTED", "IN_PROGRESS", "BLOCKED", "READY", "PASS", "FAIL", "WAIVED"]},
+        "todos": {"type": "array", "items": {"type": "object", "required": ["id", "done"], "properties": {"id": {"type": "string"}, "done": {"type": "boolean"}, "evidence": {}}, "additionalProperties": true}},
+        "outputs": {"type": "array", "items": {"type": "string"}},
+        "exit_criteria_met": {"type": "boolean"},
+        "blockers": {"type": "array", "items": {"type": "string"}},
+        "updated_at": {"type": "string"}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "PASS"}}}, "then": {"properties": {"exit_criteria_met": {"const": true}}}}
+      ],
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

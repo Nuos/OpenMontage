@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Casting Reality Contract v2",
+  "type": "object",
+  "required": [
+    "version",
+    "visual_medium",
+    "actor_representation",
+    "real_skin_required",
+    "natural_anatomy_required",
+    "forbidden_styles",
+    "characters"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "visual_medium": {
+      "type": "string",
+      "const": "live_action"
+    },
+    "actor_representation": {
+      "type": "string",
+      "const": "real_human"
+    },
+    "real_skin_required": {
+      "type": "boolean",
+      "const": true
+    },
+    "natural_anatomy_required": {
+      "type": "boolean",
+      "const": true
+    },
+    "forbidden_styles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 4
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "character_id",
+          "age_band",
+          "identity_anchors",
+          "skin_reality",
+          "hair_reality"
+        ],
+        "properties": {
+          "character_id": {
+            "type": "string"
+          },
+          "age_band": {
+            "type": "string"
+          },
+          "identity_anchors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2
+          },
+          "skin_reality": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2
+          },
+          "hair_reality": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "body_proportions": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false
+}

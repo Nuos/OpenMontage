@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Article Proposal",
+  "type": "object",
+  "required": [
+    "version",
+    "surface_topic",
+    "mid_level_topic",
+    "deep_topic",
+    "core_question",
+    "central_judgment",
+    "options",
+    "selected_direction"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "surface_topic": {
+      "type": "string"
+    },
+    "mid_level_topic": {
+      "type": "string"
+    },
+    "deep_topic": {
+      "type": "string"
+    },
+    "target_reader": {
+      "type": "object"
+    },
+    "core_question": {
+      "type": "string"
+    },
+    "central_judgment": {
+      "type": "string"
+    },
+    "options": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "angle"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "angle": {
+            "type": "string"
+          },
+          "title_candidates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "selected_direction": {
+      "type": "string"
+    },
+    "cover_concept": {
+      "type": "object"
+    },
+    "body_exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "approved",
+            "approved_with_changes",
+            "rejected"
+          ]
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

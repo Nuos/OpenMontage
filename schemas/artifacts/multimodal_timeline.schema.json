@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/multimodal_timeline",
+  "title": "multimodal_timeline",
+  "type": "object",
+  "required": [
+    "version",
+    "duration_seconds",
+    "beats",
+    "relations",
+    "uncertainty_register"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "duration_seconds": {
+      "type": "number"
+    },
+    "beats": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "beat_id",
+          "start",
+          "end",
+          "narrative_function",
+          "evidence_refs"
+        ],
+        "properties": {
+          "beat_id": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "scene_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dialogue_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "music_segment_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "narrative_function": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "confidence": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "uncertainty_register": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

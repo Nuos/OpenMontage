@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exposure Color Plan v2",
+  "type": "object",
+  "required": [
+    "version",
+    "scenes"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "profile",
+          "exposure_reference",
+          "white_balance_kelvin",
+          "max_crushed_black_percent",
+          "max_deep_shadow_percent",
+          "max_highlight_clip_percent",
+          "shadow_floor_policy",
+          "global_wash_forbidden",
+          "color_families"
+        ],
+        "properties": {
+          "scene_id": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "day",
+              "dawn_dusk",
+              "night",
+              "custom"
+            ]
+          },
+          "exposure_reference": {
+            "type": "string"
+          },
+          "white_balance_kelvin": {
+            "type": "integer",
+            "minimum": 1500,
+            "maximum": 12000
+          },
+          "max_crushed_black_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "max_deep_shadow_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 70
+          },
+          "max_highlight_clip_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "shadow_floor_policy": {
+            "type": "string",
+            "enum": [
+              "preserve_detail",
+              "intentional_silhouette"
+            ]
+          },
+          "skin_priority": {
+            "type": "string"
+          },
+          "midtone_priority": {
+            "type": "string"
+          },
+          "global_wash_forbidden": {
+            "type": "boolean",
+            "const": true
+          },
+          "color_families": {
+            "type": "object",
+            "required": [
+              "base",
+              "secondary",
+              "accent",
+              "neutral"
+            ],
+            "properties": {
+              "base": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "secondary": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "accent": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "neutral": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "saturation_policy": {
+            "type": "string"
+          },
+          "exception_reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false
+}

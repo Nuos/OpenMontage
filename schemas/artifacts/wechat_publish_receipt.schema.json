@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WeChat Publish Receipt",
+  "type": "object",
+  "required": [
+    "version",
+    "publish_id",
+    "submitted_media_id",
+    "approval_fingerprint",
+    "stale_approval_detected"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "publish_id": {
+      "type": "string"
+    },
+    "submitted_media_id": {
+      "type": "string"
+    },
+    "approval_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "idempotency_key": {
+      "type": "string"
+    },
+    "submitted_at": {
+      "type": "string"
+    },
+    "stale_approval_detected": {
+      "type": "boolean",
+      "const": false
+    }
+  },
+  "additionalProperties": true
+}

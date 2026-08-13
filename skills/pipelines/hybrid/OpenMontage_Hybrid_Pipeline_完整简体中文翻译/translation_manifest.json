@@ -1,0 +1,219 @@
+{
+  "source_archive": "pipeline-hybrid.zip",
+  "language": "zh-CN",
+  "file_count": 8,
+  "translation_policy": {
+    "translated": "标题、正文、表格内容、检查项、质量门、示例说明与代码注释",
+    "preserved": "文件名、目录路径、命令、JSON/YAML 字段、枚举值、工具名、API 标识与可执行代码"
+  },
+  "files": [
+    {
+      "source_file": "executive-producer.md",
+      "translated_file": "translated_markdown/executive-producer.md",
+      "role_zh": "执行制片人",
+      "source_sha256": "d0c90145f4c68329c865a1fc7101f9bd869dc1ff226d3f8c3febfe770c704a12",
+      "translated_sha256": "23629852ccf32254789fbe9900238989475e69a733d3a124025b8ee0136c0a24",
+      "source": {
+        "lines": 129,
+        "chars": 4334,
+        "headings": 14,
+        "code_fences": 14,
+        "table_rows": 23
+      },
+      "translation": {
+        "lines": 129,
+        "chars": 2477,
+        "headings": 14,
+        "code_fences": 14,
+        "table_rows": 23
+      },
+      "structure_check": {
+        "heading_count_matches": true,
+        "code_fence_count_matches": true,
+        "table_row_count_matches": true
+      }
+    },
+    {
+      "source_file": "idea-director.md",
+      "translated_file": "translated_markdown/idea-director.md",
+      "role_zh": "创意总监",
+      "source_sha256": "4896a392e7809d290cc5a129d60710ec229bca1c7a5ef95b70e830f3c8f4b082",
+      "translated_sha256": "6b3a62304defdc72cfd068c90176deed316b36262321a7846b6ad107c177b93b",
+      "source": {
+        "lines": 95,
+        "chars": 3209,
+        "headings": 12,
+        "code_fences": 0,
+        "table_rows": 0
+      },
+      "translation": {
+        "lines": 95,
+        "chars": 1960,
+        "headings": 12,
+        "code_fences": 0,
+        "table_rows": 0
+      },
+      "structure_check": {
+        "heading_count_matches": true,
+        "code_fence_count_matches": true,
+        "table_row_count_matches": true
+      }
+    },
+    {
+      "source_file": "script-director.md",
+      "translated_file": "translated_markdown/script-director.md",
+      "role_zh": "脚本总监",
+      "source_sha256": "429c7443d0717618e05043179440dae2aaaee3c7204825ae5dc5dc339c0e2c02",
+      "translated_sha256": "a21a05d3f832b4a8be8f7bffc3918d546d5580ad314b35d0ae561ae4a579e075",
+      "source": {
+        "lines": 79,
+        "chars": 2684,
+        "headings": 12,
+        "code_fences": 0,
+        "table_rows": 5
+      },
+      "translation": {
+        "lines": 79,
+        "chars": 1429,
+        "headings": 12,
+        "code_fences": 0,
+        "table_rows": 5
+      },
+      "structure_check": {
+        "heading_count_matches": true,
+        "code_fence_count_matches": true,
+        "table_row_count_matches": true
+      }
+    },
+    {
+      "source_file": "scene-director.md",
+      "translated_file": "translated_markdown/scene-director.md",
+      "role_zh": "场景总监",
+      "source_sha256": "1cf15d94dbdb21cc00174f8d73670fa43e775d5183c45c6675e687085d3ead0e",
+      "translated_sha256": "feb72d25d30f8b6c35f75031b9a7780dacfe18eadf1adf207595b6fb8fe28034",
+      "source": {
+        "lines": 71,
+        "chars": 2076,
+        "headings": 11,
+        "code_fences": 0,
+        "table_rows": 6
+      },
+      "translation": {
+        "lines": 71,
+        "chars": 1195,
+        "headings": 11,
+        "code_fences": 0,
+        "table_rows": 6
+      },
+      "structure_check": {
+        "heading_count_matches": true,
+        "code_fence_count_matches": true,
+        "table_row_count_matches": true
+      }
+    },
+    {
+      "source_file": "asset-director.md",
+      "translated_file": "translated_markdown/asset-director.md",
+      "role_zh": "素材总监",
+      "source_sha256": "25bda6db12626d7b542f92e257a2fdd6ff87f7880f6b530365a36dd1f289206d",
+      "translated_sha256": "0d402fe36c53de4b9e0121b0a9131b3bcaccbc0344ef65379a6a4d1bd61e9504",
+      "source": {
+        "lines": 109,
+        "chars": 4514,
+        "headings": 14,
+        "code_fences": 0,
+        "table_rows": 6
+      },
+      "translation": {
+        "lines": 108,
+        "chars": 2413,
+        "headings": 14,
+        "code_fences": 0,
+        "table_rows": 6
+      },
+      "structure_check": {
+        "heading_count_matches": true,
+        "code_fence_count_matches": true,
+        "table_row_count_matches": true
+      }
+    },
+    {
+      "source_file": "edit-director.md",
+      "translated_file": "translated_markdown/edit-director.md",
+      "role_zh": "剪辑总监",
+      "source_sha256": "df4c477f39efd1481981d1dc5cb0164cb69b15b46180aac2c6363e22d2b6d74c",
+      "translated_sha256": "afaa1f8e304291e675caa6f81904d646f806b18b28042917534c8b9a9d9604bc",
+      "source": {
+        "lines": 55,
+        "chars": 1621,
+        "headings": 10,
+        "code_fences": 0,
+        "table_rows": 5
+      },
+      "translation": {
+        "lines": 55,
+        "chars": 909,
+        "headings": 10,
+        "code_fences": 0,
+        "table_rows": 5
+      },
+      "structure_check": {
+        "heading_count_matches": true,
+        "code_fence_count_matches": true,
+        "table_row_count_matches": true
+      }
+    },
+    {
+      "source_file": "compose-director.md",
+      "translated_file": "translated_markdown/compose-director.md",
+      "role_zh": "合成总监",
+      "source_sha256": "30c5151eae38038764d13543a70a135019f8a5ca21284b8735b5381775442a9a",
+      "translated_sha256": "613a3a00ef83ff8065fff52a91f82a0b19aef471f9d329da5be6619d13df0561",
+      "source": {
+        "lines": 60,
+        "chars": 2411,
+        "headings": 10,
+        "code_fences": 0,
+        "table_rows": 6
+      },
+      "translation": {
+        "lines": 60,
+        "chars": 1502,
+        "headings": 10,
+        "code_fences": 0,
+        "table_rows": 6
+      },
+      "structure_check": {
+        "heading_count_matches": true,
+        "code_fence_count_matches": true,
+        "table_row_count_matches": true
+      }
+    },
+    {
+      "source_file": "publish-director.md",
+      "translated_file": "translated_markdown/publish-director.md",
+      "role_zh": "发布总监",
+      "source_sha256": "e7b8d7283f7b74b0d6d86022b2b4fd23e2f13b92e7fb1f822fc7e067aee60214",
+      "translated_sha256": "095138e2848efc73a215985609cbeda5c1f5b04a23fd9bd73a331c38645c0f13",
+      "source": {
+        "lines": 59,
+        "chars": 1864,
+        "headings": 10,
+        "code_fences": 0,
+        "table_rows": 5
+      },
+      "translation": {
+        "lines": 59,
+        "chars": 1130,
+        "headings": 10,
+        "code_fences": 0,
+        "table_rows": 5
+      },
+      "structure_check": {
+        "heading_count_matches": true,
+        "code_fence_count_matches": true,
+        "table_row_count_matches": true
+      }
+    }
+  ]
+}

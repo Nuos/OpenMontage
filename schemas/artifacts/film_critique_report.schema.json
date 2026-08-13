@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/film_critique_report",
+  "title": "film_critique_report",
+  "type": "object",
+  "required": [
+    "version",
+    "synopsis",
+    "critique_sections",
+    "classic_plots",
+    "evidence_index"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "synopsis": {
+      "type": "string"
+    },
+    "critique_sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "observed_facts",
+          "interpretation",
+          "evaluation",
+          "evidence_refs"
+        ]
+      }
+    },
+    "classic_plots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "start",
+          "end",
+          "summary",
+          "why_classic",
+          "evidence_refs"
+        ]
+      }
+    },
+    "evidence_index": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

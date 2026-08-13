@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Continuity Contract",
+  "type": "object",
+  "required": [
+    "version",
+    "shots"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "global_locks": {
+      "type": "object"
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "shot_id",
+          "incoming_locks",
+          "permitted_changes",
+          "outgoing_state"
+        ],
+        "properties": {
+          "shot_id": {
+            "type": "string"
+          },
+          "incoming_locks": {
+            "type": "object"
+          },
+          "permitted_changes": {
+            "type": "object"
+          },
+          "outgoing_state": {
+            "type": "object"
+          },
+          "transition_reason": {
+            "type": "string"
+          },
+          "risk_flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

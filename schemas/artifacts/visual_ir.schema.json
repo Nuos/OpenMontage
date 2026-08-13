@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/visual_ir",
+  "title": "Visual Intermediate Representation",
+  "type": "object",
+  "required": ["version", "target_media", "narrative", "subjects", "environment", "spatial_layout", "actions", "overlays", "uncertainties"],
+  "properties": {
+    "version": {"type": "string", "const": "1.0"},
+    "target_media": {"type": "string", "enum": ["image", "video_clip"]},
+    "narrative": {
+      "type": "object",
+      "required": ["shot_intent", "primary_visual_event", "emotional_beat"],
+      "properties": {
+        "shot_intent": {"type": "string"},
+        "primary_visual_event": {"type": "string"},
+        "emotional_beat": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "importance", "required_visibility", "appearance_facts", "state_or_action"],
+        "properties": {
+          "id": {"type": "string"},
+          "category": {"type": "string"},
+          "importance": {"type": "string", "enum": ["primary", "secondary", "support", "scale_reference"]},
+          "required_visibility": {"type": "string", "enum": ["full", "partial_allowed", "silhouette_allowed", "not_applicable"]},
+          "appearance_facts": {"type": "array", "items": {"type": "string"}},
+          "state_or_action": {"type": "string"},
+          "identity_anchors": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "environment": {
+      "type": "object",
+      "required": ["location", "time", "weather", "world_facts"],
+      "properties": {
+        "location": {"type": "string"},
+        "time": {"type": "string"},
+        "weather": {"type": "string"},
+        "world_facts": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "spatial_layout": {
+      "type": "object",
+      "required": ["foreground", "midground", "background", "offscreen_space", "relations", "scale_relations"],
+      "properties": {
+        "foreground": {"type": "array", "items": {"type": "string"}},
+        "midground": {"type": "array", "items": {"type": "string"}},
+        "background": {"type": "array", "items": {"type": "string"}},
+        "offscreen_space": {"type": "array", "items": {"type": "string"}},
+        "relations": {"type": "array", "items": {"type": "string"}},
+        "scale_relations": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["actor", "verb", "target", "direction", "result"],
+        "properties": {
+          "actor": {"type": "string"},
+          "verb": {"type": "string"},
+          "target": {"type": "string"},
+          "direction": {"type": "string"},
+          "result": {"type": "string"},
+          "order": {"type": "integer", "minimum": 0}
+        },
+        "additionalProperties": false
+      }
+    },
+    "overlays": {"type": "array", "items": {"type": "string"}},
+    "style_constraints": {"type": "array", "items": {"type": "string"}},
+    "uncertainties": {"type": "array", "items": {"type": "string"}},
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": false
+}

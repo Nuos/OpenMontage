@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WeChat Publish Preview",
+  "type": "object",
+  "required": [
+    "version",
+    "account_alias",
+    "draft_media_id",
+    "bundle_hash",
+    "draft_content_hash",
+    "approval_fingerprint"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "account_alias": {
+      "type": "string"
+    },
+    "appid_fingerprint": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "digest": {
+      "type": "string"
+    },
+    "cover_ref": {
+      "type": "string"
+    },
+    "draft_media_id": {
+      "type": "string"
+    },
+    "bundle_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "draft_content_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "approval_fingerprint": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  },
+  "additionalProperties": true
+}

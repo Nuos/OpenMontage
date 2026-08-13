@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Character Reality Contract v2",
+  "type": "object",
+  "required": [
+    "version",
+    "casting_ref",
+    "costumes",
+    "hair_makeup",
+    "body_state",
+    "gate_status"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "casting_ref": {
+      "type": "string"
+    },
+    "costumes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 1
+    },
+    "hair_makeup": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "body_state": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "gate_status": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "REPAIR"
+      ]
+    },
+    "failures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,376 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/creative_intake",
+  "title": "Creative Intake",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "input_mode",
+    "raw_seed",
+    "source_material",
+    "output_target",
+    "fidelity",
+    "constraints",
+    "missing_information",
+    "assumptions",
+    "content_boundaries",
+    "intake_status"
+  ],
+  "properties": {
+    "version": {
+      "const": "2.0"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "input_mode": {
+      "enum": [
+        "new_idea_seed",
+        "philosophical_text",
+        "philosophical_fable",
+        "thought_experiment",
+        "short_story",
+        "existing_screenplay",
+        "mixed_material"
+      ]
+    },
+    "raw_seed": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_material": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "authority"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "user_text",
+              "primary_source",
+              "secondary_source",
+              "reference_work",
+              "existing_draft",
+              "other"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "content_or_ref": {
+            "type": "string"
+          },
+          "authority": {
+            "enum": [
+              "binding",
+              "context",
+              "inspiration",
+              "unknown"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "output_target": {
+      "type": "object",
+      "required": [
+        "medium",
+        "language",
+        "audience"
+      ],
+      "properties": {
+        "medium": {
+          "enum": [
+            "short_film",
+            "episode",
+            "feature",
+            "web_short",
+            "stage_scene",
+            "screenplay_only",
+            "unspecified"
+          ]
+        },
+        "target_runtime_minutes": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0.1
+        },
+        "language": {
+          "type": "string"
+        },
+        "audience": {
+          "type": "string"
+        },
+        "rating_or_boundary": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "fidelity": {
+      "type": "object",
+      "required": [
+        "mode",
+        "source_authority"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "original",
+            "strict_source",
+            "faithful_adaptation",
+            "structural_adaptation",
+            "inspired_by",
+            "unspecified"
+          ]
+        },
+        "source_authority": {
+          "type": "string"
+        },
+        "allowed_invention": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "strength",
+          "origin"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "strength": {
+            "enum": [
+              "immutable",
+              "preference",
+              "open_choice"
+            ]
+          },
+          "origin": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "missing_information": {
+      "type": "object",
+      "required": [
+        "blocking",
+        "recommended",
+        "optional"
+      ],
+      "properties": {
+        "blocking": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "question",
+              "why_needed",
+              "proceed_without"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "why_needed": {
+                "type": "string",
+                "minLength": 1
+              },
+              "default": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "proceed_without": {
+                "type": "boolean"
+              },
+              "impact_if_defaulted": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "recommended": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "question",
+              "why_needed",
+              "proceed_without"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "why_needed": {
+                "type": "string",
+                "minLength": 1
+              },
+              "default": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "proceed_without": {
+                "type": "boolean"
+              },
+              "impact_if_defaulted": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "optional": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "question",
+              "why_needed",
+              "proceed_without"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "why_needed": {
+                "type": "string",
+                "minLength": 1
+              },
+              "default": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "proceed_without": {
+                "type": "boolean"
+              },
+              "impact_if_defaulted": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "assumption",
+          "risk"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "assumption": {
+            "type": "string"
+          },
+          "risk": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "reversible": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "content_boundaries": {
+      "type": "object",
+      "required": [
+        "must_keep",
+        "must_not_add",
+        "must_not_change"
+      ],
+      "properties": {
+        "must_keep": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "must_not_add": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "must_not_change": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "intake_status": {
+      "enum": [
+        "ready_for_analysis",
+        "needs_clarification_at_proposal"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

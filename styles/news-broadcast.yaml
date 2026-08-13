@@ -1,0 +1,106 @@
+identity:
+  name: "News Broadcast / 新闻播报室"
+  category: custom
+  mood: factual, clear, restrained, current
+  pace: moderate
+  best_for: "3-5 minute source-led news reports using real screenshots, photos, reports, and original video clips"
+
+visual_language:
+  color_palette:
+    primary: ["#153A66", "#1F4E79"]
+    accent: ["#C62828", "#D97706"]
+    background: "#F7F8FA"
+    text: "#111827"
+    muted: "#6B7280"
+  composition: source-first; preserve publisher identity and documentary context; lower-thirds only when useful
+  texture: clean broadcast; no synthetic film grain on screenshots or documents
+
+typography:
+  headings:
+    font: "Noto Sans SC"
+    weight: 700
+    tracking: "-0.01em"
+  body:
+    font: "Noto Sans SC"
+    weight: 400
+    line_height: 1.45
+  code:
+    font: "JetBrains Mono"
+    weight: 400
+  stat_card:
+    font: "Noto Sans SC"
+    weight: 700
+    size_multiplier: 2.4
+  scale_system: "major_third"
+  weight_matrix:
+    title: 800
+    heading: 700
+    body: 400
+    caption: 400
+
+motion:
+  transitions: [cut, dissolve, fade]
+  animation_style: "restrained; evidence remains readable; no bounce"
+  pacing_rules:
+    min_scene_hold_seconds: 3.0
+    max_scene_hold_seconds: 12
+    text_card_hold_seconds: 3.5
+    stat_card_hold_seconds: 4.0
+    transition_duration_seconds: 0.25
+  entrance: "fast fade or direct cut"
+  exit: "cut or short dissolve"
+
+audio:
+  voice_style: "neutral Mandarin news anchor; clear, measured, authoritative without theatricality"
+  music_mood: "subtle newsroom/ambient bed; user-selected local track"
+  music_volume: 0.06
+  sfx_style: "minimal; avoid dramatic trailer impacts"
+  ducking_threshold_db: -3
+
+asset_generation:
+  image_prompt_prefix: "SOURCE-LED NEWS: generated depictions of real events are disabled by default. "
+  image_negative_prompt: "fake news screenshot, fabricated documentary photo, synthetic evidence, sensational reenactment"
+  diagram_style: "neutral explanatory graphics only; label diagrams as explanatory when not source material"
+  consistency_anchors:
+    - "Real source visuals dominate the timeline"
+    - "Publisher/date/context remains visible where material"
+    - "Source labels are readable and non-obstructive"
+    - "No AI-generated depiction is presented as documentary evidence"
+
+overlays:
+  stat_card:
+    bg: "#FFFFFF"
+    border: "#1F4E79"
+    radius: 4
+    shadow: "0 2px 8px rgba(0,0,0,0.08)"
+  key_term:
+    bg: "#EAF2F8"
+    text: "#153A66"
+    radius: 3
+  code_block:
+    bg: "#111827"
+    text: "#F3F4F6"
+    highlight: "#D97706"
+
+quality_rules:
+  - "Every factual spoken section must be traceable to a source_ref"
+  - "Do not generate fake screenshots, posts, photos, or event reenactments as evidence"
+  - "Preserve source identity, dates, qualifiers, chart axes/legends, and material context"
+  - "Do not crop or sequence authentic visuals in a way that materially changes their meaning"
+  - "Every sourced asset records original_url and provenance; unknown rights remain explicitly unknown"
+  - "Narration uses the approved Kokoro Xiaoxiao voice unless the user explicitly approves a change"
+  - "Background music uses the approved local track and remains subordinate to narration"
+  - "Text and source details must be readable at the final delivery resolution"
+  - "Transitions must not distract from evidence readability"
+
+chart_palette:
+  - "#1F4E79"
+  - "#C62828"
+  - "#D97706"
+  - "#2E7D32"
+  - "#6B7280"
+
+color_rules:
+  harmony_type: "complementary"
+  contrast_validation: true
+  colorblind_safe: true

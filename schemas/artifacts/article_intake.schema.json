@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Article Intake",
+  "type": "object",
+  "required": [
+    "version",
+    "platform",
+    "purpose",
+    "target_audience",
+    "publish_intent"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "platform": {
+      "type": "string",
+      "const": "wechat_official_account"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "target_audience": {
+      "type": "string"
+    },
+    "publish_intent": {
+      "type": "string",
+      "enum": [
+        "local_package",
+        "wechat_draft",
+        "public_publish"
+      ]
+    },
+    "source_materials": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "process_notes_excluded": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

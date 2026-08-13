@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/visual_design_review",
+  "title": "Visual Design Review",
+  "type": "object",
+  "required": ["version", "decision", "round", "dimensions", "revision_plan", "critical_count"],
+  "properties": {
+    "version": {"type": "string", "const": "1.0"},
+    "decision": {"type": "string", "enum": ["PASS", "REVISE", "PASS_WITH_WARNINGS"]},
+    "round": {"type": "integer", "minimum": 1, "maximum": 3},
+    "dimensions": {
+      "type": "object",
+      "required": ["narrative", "composition", "spatial_geometry", "camera", "lens_optics", "focus_depth", "lighting_exposure", "materials_texture", "color", "character_action", "environment_atmosphere", "semantic_constraints", "camera_motion", "subject_motion", "dynamic_composition", "temporal_continuity"],
+      "properties": {
+        "narrative": {"$ref": "#/$defs/reviewDimension"},
+        "composition": {"$ref": "#/$defs/reviewDimension"},
+        "spatial_geometry": {"$ref": "#/$defs/reviewDimension"},
+        "camera": {"$ref": "#/$defs/reviewDimension"},
+        "lens_optics": {"$ref": "#/$defs/reviewDimension"},
+        "focus_depth": {"$ref": "#/$defs/reviewDimension"},
+        "lighting_exposure": {"$ref": "#/$defs/reviewDimension"},
+        "materials_texture": {"$ref": "#/$defs/reviewDimension"},
+        "color": {"$ref": "#/$defs/reviewDimension"},
+        "character_action": {"$ref": "#/$defs/reviewDimension"},
+        "environment_atmosphere": {"$ref": "#/$defs/reviewDimension"},
+        "semantic_constraints": {"$ref": "#/$defs/reviewDimension"},
+        "camera_motion": {"$ref": "#/$defs/reviewDimension"},
+        "subject_motion": {"$ref": "#/$defs/reviewDimension"},
+        "dynamic_composition": {"$ref": "#/$defs/reviewDimension"},
+        "temporal_continuity": {"$ref": "#/$defs/reviewDimension"}
+      },
+      "additionalProperties": false
+    },
+    "revision_plan": {"type": "array", "items": {"type": "string"}},
+    "critical_count": {"type": "integer", "minimum": 0},
+    "metadata": {"type": "object"}
+  },
+  "$defs": {
+    "reviewDimension": {
+      "type": "object",
+      "required": ["status", "findings"],
+      "properties": {
+        "status": {"type": "string", "enum": ["pass", "revise", "fail", "not_applicable"]},
+        "findings": {"type": "array", "items": {"$ref": "#/$defs/finding"}}
+      },
+      "additionalProperties": false
+    },
+    "finding": {
+      "type": "object",
+      "required": ["id", "severity", "field", "issue"],
+      "properties": {
+        "id": {"type": "string"},
+        "severity": {"type": "string", "enum": ["critical", "suggestion", "nitpick", "investigation"]},
+        "field": {"type": "string"},
+        "issue": {"type": "string"},
+        "proposed_fix": {"type": "string"},
+        "proposed_change": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

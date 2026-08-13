@@ -1,0 +1,308 @@
+name: wechat-article
+version: "1.0"
+description: >
+  End-to-end WeChat Official Account article production pipeline.
+  Covers intake, topic evaluation, research, proposal, outline, drafting,
+  fact checking, editorial refinement, visuals, WeChat-compatible packaging,
+  private draft upload, explicit public-publish approval, publish commit,
+  and post-publish verification.
+category: custom
+stability: beta
+
+default_checkpoint_policy: guided
+
+extensions:
+  custom_scripts: true
+  custom_playbooks: true
+  custom_skills: true
+  custom_tools: true
+
+required_skills:
+  - pipelines/wechat-article/executive-editor
+  - pipelines/wechat-article/intake-director
+  - pipelines/wechat-article/topic-director
+  - pipelines/wechat-article/research-director
+  - pipelines/wechat-article/proposal-director
+  - pipelines/wechat-article/outline-director
+  - pipelines/wechat-article/draft-director
+  - pipelines/wechat-article/fact-check-director
+  - pipelines/wechat-article/edit-director
+  - pipelines/wechat-article/visual-director
+  - pipelines/wechat-article/package-director
+  - pipelines/wechat-article/final-review-director
+  - pipelines/wechat-article/wechat-publish-director
+  - meta/reviewer
+  - meta/checkpoint-protocol
+
+orchestration:
+  mode: executive-editor
+  skill: pipelines/wechat-article/executive-editor
+  max_revisions_per_stage: 3
+  max_send_backs: 3
+  max_wall_time_minutes: 60
+
+stages:
+  - name: intake
+    skill: pipelines/wechat-article/intake-director
+    produces: [article_intake]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Scope, platform, audience, goal, article mode and publish intent are explicit
+      - Source materials and production-process notes are separated
+      - Missing information is recorded as uncertainty rather than invented
+    success_criteria:
+      - Schema-valid article_intake
+      - publish_intent is one of local_package, wechat_draft, public_publish
+
+  - name: topic
+    skill: pipelines/wechat-article/topic-director
+    required_artifacts_in: [article_intake]
+    produces: [topic_evaluation, decision_log]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Admission filtering completed before scoring
+      - Fact level and risk vetoes are explicit
+      - Eight-module score uses the correct topic-type weights
+      - Leak topics apply an evidence coefficient
+      - Recommended angle matches account positioning and production window
+    success_criteria:
+      - Schema-valid topic_evaluation
+      - admission decision is not reject
+      - selected topic and content format are explicit
+
+  - name: research
+    skill: pipelines/wechat-article/research-director
+    required_artifacts_in: [article_intake, topic_evaluation]
+    produces: [article_research_brief]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Claims are separated into verified fact, attributed claim, inference and opinion
+      - Primary sources are preferred and source-to-claim mapping exists
+      - Conflicting sources and unresolved questions are preserved
+      - Recent facts use exact dates whenever available
+    success_criteria:
+      - Schema-valid article_research_brief
+      - Every publishable factual claim has at least one source reference
+      - No unresolved critical factual contradiction is marked publishable
+
+  - name: proposal
+    skill: pipelines/wechat-article/proposal-director
+    required_artifacts_in: [article_intake, topic_evaluation, article_research_brief]
+    produces: [article_proposal, decision_log]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Surface, mid-level and deep topic are distinguished
+      - Core question and central judgment are specific
+      - At least three genuinely different title/angle directions are considered
+      - Reader model and terminology density are explicit
+      - Cover concept expresses the central contradiction instead of being decorative
+    success_criteria:
+      - Schema-valid article_proposal
+      - selected_direction references one proposal option
+      - approval status is approved or approved_with_changes before proceeding
+
+  - name: outline
+    skill: pipelines/wechat-article/outline-director
+    required_artifacts_in: [article_proposal, article_research_brief]
+    produces: [article_outline]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Every module has one unique function
+      - Fact opening, thesis, mechanism, evidence, risks and close do not duplicate each other
+      - Each section defines question, claim, evidence and reader-state change
+      - Visual/table decisions are content-driven
+    success_criteria:
+      - Schema-valid article_outline
+      - No duplicate module function
+      - Every major claim maps to research evidence or is explicitly analytical
+
+  - name: draft
+    skill: pipelines/wechat-article/draft-director
+    required_artifacts_in: [article_outline, article_proposal, article_research_brief]
+    produces: [article_draft]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Draft follows approved outline and central judgment
+      - Process notes, Skill names, prompt instructions and packaging notes do not enter the body
+      - Facts, attributed claims, inference and opinion remain distinguishable
+      - Semantic repetition is controlled
+    success_criteria:
+      - Schema-valid article_draft
+      - Every outline module is covered
+      - Body contains no prohibited production-process metadata
+
+  - name: fact_check
+    skill: pipelines/wechat-article/fact-check-director
+    required_artifacts_in: [article_draft, article_research_brief]
+    produces: [fact_check_report]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Claim ledger covers factual assertions, dates, names, roles, numbers and quotations
+      - Each publishable fact is supported by a source that actually entails the wording
+      - Privacy, defamation, misinformation and copyright risks are classified
+      - Unverified personnel changes and unsupported accusations are blocked
+    success_criteria:
+      - Schema-valid fact_check_report
+      - hard_blockers count equals 0
+      - unsupported_publishable_claims count equals 0
+      - credential_leak_detected is false
+
+  - name: edit
+    skill: pipelines/wechat-article/edit-director
+    required_artifacts_in: [article_draft, fact_check_report, article_outline]
+    optional_artifacts_in: [article_proposal]
+    produces: [editorial_article]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Macro, meso and micro editing preserve verified meaning
+      - Core conclusion appears early without repeating the full fact table
+      - Summary, directory, body and closing have distinct functions
+      - Continuous negative-formula openings and boilerplate AI prose are removed
+    success_criteria:
+      - Schema-valid editorial_article
+      - All critical fact-check corrections are applied
+      - Duplicate-content scan passes
+
+  - name: visuals
+    skill: pipelines/wechat-article/visual-director
+    required_artifacts_in: [editorial_article, article_proposal, article_outline]
+    produces: [article_visual_plan]
+    optional_tools: [image_selector, diagram_gen]
+    tools_available: [image_selector, diagram_gen]
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - 4:3 cover concept is present
+      - Every internal visual has an information role
+      - No more than four horizontal information nodes per row
+      - Visual assets are bright, legible and free of overlapping text/elements
+      - Copyright/provenance status is recorded
+    success_criteria:
+      - Schema-valid article_visual_plan
+      - Cover asset or approved cover production instruction exists
+      - No visual asset has unknown critical provenance status
+
+  - name: package
+    skill: pipelines/wechat-article/package-director
+    required_artifacts_in: [editorial_article, article_visual_plan, fact_check_report]
+    produces: [wechat_publish_bundle]
+    required_tools: [wechat_html_packager]
+    tools_available: [wechat_html_packager]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - WeChat HTML/CSS compatibility scan passes
+      - All body text is within size rules and normal body paragraphs are indented
+      - No forbidden HTML elements, unsafe attributes or hyperlinks exist in final body
+      - All local images use assets relative paths
+      - Bundle contains body fragment, payload template, media manifest, trace map and quality report
+    success_criteria:
+      - Schema-valid wechat_publish_bundle
+      - bundle_hash is present
+      - quality_report hard_failures count equals 0
+      - all required bundle files exist
+
+  - name: final_review
+    skill: pipelines/wechat-article/final-review-director
+    required_artifacts_in: [wechat_publish_bundle, fact_check_report, editorial_article]
+    produces: [article_final_review]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Final package preserves approved thesis and article scope
+      - Critical fact, source, legal/privacy, copyright and HTML issues are all closed
+      - Title, digest, cover and first-screen content are coherent
+      - Bundle hash shown to the human matches the package that will be uploaded
+    success_criteria:
+      - Schema-valid article_final_review
+      - hard_blockers count equals 0
+      - reviewed_bundle_hash equals wechat_publish_bundle.bundle_hash
+
+  - name: draft_upload
+    skill: pipelines/wechat-article/wechat-publish-director
+    required_artifacts_in: [wechat_publish_bundle, article_final_review]
+    produces: [wechat_draft_record]
+    required_tools: [wechat_official_account]
+    tools_available: [wechat_official_account]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - API preflight succeeds without exposing credentials or access tokens
+      - Inline images are mapped to WeChat CDN URLs
+      - Cover resolves to thumb_media_id
+      - Draft media_id is returned and content hash matches approved bundle
+    success_criteria:
+      - Schema-valid wechat_draft_record
+      - draft media_id exists
+      - uploaded_bundle_hash equals approved bundle hash
+      - secret_redaction_passed is true
+
+  - name: publish_preview
+    skill: pipelines/wechat-article/wechat-publish-director
+    required_artifacts_in: [wechat_draft_record, wechat_publish_bundle, article_final_review]
+    produces: [wechat_publish_preview]
+    tools_available: [wechat_official_account]
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Exact title, digest, author, cover, draft media_id and content hash are shown
+      - Preview hash equals approved bundle and uploaded draft
+      - Publication capability and account target are explicit
+      - No unresolved platform error or credential warning exists
+    success_criteria:
+      - Schema-valid wechat_publish_preview
+      - approval_fingerprint is present
+      - bundle_hash and draft_content_hash match
+
+  - name: publish_commit
+    skill: pipelines/wechat-article/wechat-publish-director
+    required_artifacts_in: [wechat_publish_preview, wechat_draft_record]
+    produces: [wechat_publish_receipt]
+    required_tools: [wechat_official_account]
+    tools_available: [wechat_official_account]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Prior publish_preview checkpoint is completed with human_approved true
+      - Approval fingerprint, bundle hash and draft media_id still match
+      - Publish submission is idempotency-guarded
+      - API response contains a publish_id or a terminal error
+    success_criteria:
+      - Schema-valid wechat_publish_receipt
+      - publish_id exists
+      - stale_approval_detected is false
+
+  - name: publish_verify
+    skill: pipelines/wechat-article/wechat-publish-director
+    required_artifacts_in: [wechat_publish_receipt, wechat_publish_preview]
+    produces: [wechat_publish_report]
+    required_tools: [wechat_official_account]
+    tools_available: [wechat_official_account]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Publication status is polled with bounded retries and resumable checkpoint state
+      - Final article_id/URL is captured when available
+      - Published metadata and approved preview are compared
+      - No secret or access token appears in the report
+    success_criteria:
+      - Schema-valid wechat_publish_report
+      - status is published or terminal_failed
+      - verification summary is explicit

@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "project_id": "qa_e2e_test",
+  "pipeline_type": "animated-explainer",
+  "stage": "publish",
+  "status": "completed",
+  "timestamp": "2026-08-08T08:51:56.254181+00:00",
+  "checkpoint_policy": "guided",
+  "human_approval_required": true,
+  "human_approved": true,
+  "artifacts": {
+    "publish_log": {
+      "version": "1.0",
+      "entries": [
+        {
+          "platform": "youtube",
+          "status": "exported",
+          "timestamp": "2026-08-08T08:51:56.250903+00:00",
+          "export_path": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_export",
+          "metadata_used": {
+            "title": "AI Video Production in 60 Seconds",
+            "description": "See how AI orchestrates an entire video production pipeline.",
+            "hashtags": [
+              "#AI",
+              "#VideoProduction",
+              "#OpenMontage"
+            ],
+            "chapters": [
+              {
+                "time": "0:00",
+                "label": "Hook"
+              },
+              {
+                "time": "0:08",
+                "label": "The Problem"
+              },
+              {
+                "time": "0:20",
+                "label": "The Solution"
+              },
+              {
+                "time": "0:38",
+                "label": "OpenMontage"
+              },
+              {
+                "time": "0:50",
+                "label": "Try It"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,378 @@
+name: cinematography
+version: '2.0'
+description: DP production-control pipeline v2. Adds Production Design and Character Reality contracts,
+  numeric lighting/exposure rules, mandatory Prompt Preflight before any generated test, and Visual Reality
+  QA after test generation.
+category: cinematic
+stability: beta
+default_checkpoint_policy: guided
+reference_input:
+  supported: true
+  analysis_depth: deep
+  analysis_tools:
+  - video_analyzer
+  - transcript_fetcher
+  - video_downloader
+  - scene_detect
+  - frame_sampler
+orchestration:
+  mode: director-of-photography
+  skill: pipelines/cinematography/director-of-photography
+  budget_default_usd: 1.5
+  max_revisions_per_stage: 3
+  max_send_backs: 3
+  max_wall_time_minutes: 22
+extensions:
+  custom_scripts: true
+  custom_playbooks: true
+  custom_skills: true
+  custom_tools: true
+required_skills:
+- pipelines/cinematography/director-of-photography
+- pipelines/production-common/brief-lock
+- pipelines/production-common/scene-state-model
+- pipelines/production-design/production-designer
+- pipelines/character-visual/character-visual-director
+- pipelines/production-common/shot-intent-contract
+- pipelines/cinematography/visual-strategy-director
+- pipelines/cinematography/camera-lens-director
+- pipelines/cinematography/lighting-director
+- pipelines/cinematography/exposure-color-director
+- pipelines/cinematography/movement-director
+- pipelines/cinematography/technical-shot-director
+- pipelines/production-common/continuity-contract
+- pipelines/production-common/prompt-preflight-gate
+- pipelines/cinematography/camera-test-director
+- pipelines/production-common/visual-reality-reviewer
+- pipelines/production-common/prompt-compiler
+- pipelines/cinematography/handoff-director
+- meta/reviewer
+- meta/checkpoint-protocol
+compatible_playbooks:
+  recommended:
+  - live-action-xianxia
+  custom_allowed: true
+stages:
+- name: brief_lock
+  skill: pipelines/production-common/brief-lock
+  produces:
+  - production_brief
+  tools_available:
+  - video_analyzer
+  - transcript_fetcher
+  - frame_sampler
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - Live-action/realism and hard locks explicit
+  success_criteria:
+  - Schema-valid production_brief
+- name: scene_state_model
+  skill: pipelines/production-common/scene-state-model
+  required_artifacts_in:
+  - production_brief
+  optional_artifacts_in:
+  - director_handoff
+  produces:
+  - scene_state_model
+  tools_available:
+  - frame_sampler
+  checkpoint_required: true
+  human_approval_default: false
+  review_focus:
+  - Scene physical state explicit before styling
+  success_criteria:
+  - Schema-valid scene_state_model
+- name: production_design
+  skill: pipelines/production-design/production-designer
+  required_artifacts_in:
+  - production_brief
+  - scene_state_model
+  optional_artifacts_in:
+  - director_handoff
+  produces:
+  - production_design_contract
+  - material_albedo_contract
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - Architecture, terrain, vegetation, props and atmosphere keep distinct real materials/base colors
+  success_criteria:
+  - Schema-valid production_design_contract
+  - Schema-valid material_albedo_contract
+  - Production Design gate PASS
+- name: character_reality
+  skill: pipelines/character-visual/character-visual-director
+  required_artifacts_in:
+  - production_brief
+  - scene_state_model
+  optional_artifacts_in:
+  - director_handoff
+  produces:
+  - casting_reality_contract
+  - character_reality_contract
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - Real-human identity/costume/HMU/body-state contract blocks illustration/mannequin look
+  success_criteria:
+  - Schema-valid casting_reality_contract
+  - Schema-valid character_reality_contract
+  - Character Reality gate PASS
+- name: shot_intent
+  skill: pipelines/production-common/shot-intent-contract
+  required_artifacts_in:
+  - scene_state_model
+  optional_artifacts_in:
+  - director_handoff
+  produces:
+  - shot_intent_plan
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - Narrative intent not silently rewritten
+  success_criteria:
+  - Schema-valid shot_intent_plan
+- name: visual_strategy
+  skill: pipelines/cinematography/visual-strategy-director
+  required_artifacts_in:
+  - production_brief
+  - scene_state_model
+  - shot_intent_plan
+  - production_design_contract
+  - character_reality_contract
+  produces:
+  - cinematography_bible
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - Photographic strategy protects physical world and real-human truth
+  success_criteria:
+  - Schema-valid cinematography_bible
+- name: camera_lens
+  skill: pipelines/cinematography/camera-lens-director
+  required_artifacts_in:
+  - cinematography_bible
+  - shot_intent_plan
+  - scene_state_model
+  produces:
+  - camera_plan
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: false
+  review_focus:
+  - Camera geometry can produce requested scale/framing
+  success_criteria:
+  - Schema-valid camera_plan
+- name: lighting
+  skill: pipelines/cinematography/lighting-director
+  required_artifacts_in:
+  - cinematography_bible
+  - camera_plan
+  - scene_state_model
+  - material_albedo_contract
+  - casting_reality_contract
+  produces:
+  - lighting_plan
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - Motivated sources and material/skin readability targets explicit
+  success_criteria:
+  - Schema-valid lighting_plan
+- name: exposure_color
+  skill: pipelines/cinematography/exposure-color-director
+  required_artifacts_in:
+  - cinematography_bible
+  - camera_plan
+  - lighting_plan
+  - material_albedo_contract
+  - casting_reality_contract
+  produces:
+  - exposure_color_plan
+  tools_available:
+  - color_grade
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - Numeric crushed-black/deep-shadow/highlight limits explicit; no global wash
+  success_criteria:
+  - Schema-valid exposure_color_plan
+- name: camera_movement
+  skill: pipelines/cinematography/movement-director
+  required_artifacts_in:
+  - shot_intent_plan
+  - camera_plan
+  - scene_state_model
+  produces:
+  - camera_movement_plan
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: false
+  review_focus:
+  - One dominant coherent move per generated beat
+  success_criteria:
+  - Schema-valid camera_movement_plan
+- name: technical_shot_plan
+  skill: pipelines/cinematography/technical-shot-director
+  required_artifacts_in:
+  - shot_intent_plan
+  - camera_plan
+  - lighting_plan
+  - exposure_color_plan
+  - camera_movement_plan
+  - material_albedo_contract
+  - casting_reality_contract
+  produces:
+  - technical_shot_plan
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - Per-shot implementation preserves world/character truth
+  success_criteria:
+  - Schema-valid technical_shot_plan
+- name: continuity
+  skill: pipelines/production-common/continuity-contract
+  required_artifacts_in:
+  - scene_state_model
+  - shot_intent_plan
+  - technical_shot_plan
+  produces:
+  - continuity_contract
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: false
+  review_focus:
+  - Material/light/exposure/identity continuity tracked
+  success_criteria:
+  - Schema-valid continuity_contract
+- name: prompt_preflight
+  skill: pipelines/production-common/prompt-preflight-gate
+  required_artifacts_in:
+  - production_brief
+  - scene_state_model
+  - shot_intent_plan
+  - production_design_contract
+  - material_albedo_contract
+  - casting_reality_contract
+  - character_reality_contract
+  - camera_plan
+  - lighting_plan
+  - exposure_color_plan
+  - camera_movement_plan
+  - technical_shot_plan
+  - continuity_contract
+  produces:
+  - prompt_preflight_report
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - All 16 dimensions PASS before any generated media
+  success_criteria:
+  - Schema-valid prompt_preflight_report
+  - gate_status PASS
+- name: camera_test
+  skill: pipelines/cinematography/camera-test-director
+  required_artifacts_in:
+  - prompt_preflight_report
+  - cinematography_bible
+  - technical_shot_plan
+  - continuity_contract
+  produces:
+  - camera_test_report
+  required_tools:
+  - visual_reality_qa
+  tools_available:
+  - image_selector
+  - video_selector
+  - frame_sampler
+  - color_grade
+  - visual_reality_qa
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - First generated media occurs only after Prompt Preflight PASS
+  success_criteria:
+  - Schema-valid camera_test_report
+  - camera_test_report.gate_status PASS
+  - Every reviewed test has a concrete media output path
+- name: visual_reality_review
+  skill: pipelines/production-common/visual-reality-reviewer
+  required_artifacts_in:
+  - camera_test_report
+  - prompt_preflight_report
+  - material_albedo_contract
+  - casting_reality_contract
+  - exposure_color_plan
+  produces:
+  - visual_reality_report
+  required_tools:
+  - visual_reality_qa
+  tools_available:
+  - visual_reality_qa
+  - frame_sampler
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - No global blackening, concept-art humans or lost material albedo
+  success_criteria:
+  - Schema-valid visual_reality_report
+  - visual_reality_report.gate_status PASS
+  - No technical or semantic hard failure remains
+- name: prompt_package
+  skill: pipelines/production-common/prompt-compiler
+  required_artifacts_in:
+  - production_brief
+  - scene_state_model
+  - shot_intent_plan
+  - material_albedo_contract
+  - casting_reality_contract
+  - character_reality_contract
+  - lighting_plan
+  - exposure_color_plan
+  - camera_plan
+  - technical_shot_plan
+  - continuity_contract
+  - prompt_preflight_report
+  - visual_reality_report
+  produces:
+  - storyboard_prompt_package
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: false
+  review_focus:
+  - Compiler preserves approved live-action/albedo/exposure locks
+  success_criteria:
+  - Schema-valid storyboard_prompt_package
+  - preflight_gate_status PASS
+  - visual_reality_gate_status PASS
+- name: handoff
+  skill: pipelines/cinematography/handoff-director
+  required_artifacts_in:
+  - cinematography_bible
+  - camera_plan
+  - lighting_plan
+  - exposure_color_plan
+  - camera_movement_plan
+  - technical_shot_plan
+  - continuity_contract
+  - prompt_preflight_report
+  - camera_test_report
+  - visual_reality_report
+  - storyboard_prompt_package
+  produces:
+  - cinematography_handoff
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - Only test-backed generation-ready package handed off
+  success_criteria:
+  - Schema-valid cinematography_handoff

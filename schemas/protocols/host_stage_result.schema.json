@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/protocols/host_stage_result",
+  "title": "OpenMontage Host Stage Result",
+  "description": "Versioned StageResult the host agent submits after completing a stage. The kernel re-validates facts from this result — it never trusts natural-language claims. Derived from the AIMontage Host-Agent-first protocol design (protocol_version 1.0).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "stage_run_id",
+    "decision",
+    "outputs_written",
+    "media_created",
+    "tool_run_ids",
+    "findings",
+    "requested_transition"
+  ],
+  "properties": {
+    "protocol_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "stage_run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["submit", "blocked", "cancelled"]
+    },
+    "outputs_written": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["artifact", "path", "sha256"],
+        "properties": {
+          "artifact": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "SHA-256 of the file the host claims to have written; the kernel re-hashes and must match"
+          }
+        }
+      }
+    },
+    "media_created": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "kind"],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["video", "image", "audio", "subtitle", "other"]
+          },
+          "duration_sec": {
+            "type": ["number", "null"]
+          },
+          "probe": {
+            "type": ["object", "null"]
+          }
+        }
+      }
+    },
+    "tool_run_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      },
+      "description": "Provenance ids returned by invoke-tool; all must exist in the project's tool-run ledger"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Self-review findings (category: critical/suggestion/nitpick)"
+    },
+    "blocked_reason": {
+      "type": ["string", "null"]
+    },
+    "requested_transition": {
+      "type": "string",
+      "enum": ["validating", "blocked"]
+    }
+  }
+}

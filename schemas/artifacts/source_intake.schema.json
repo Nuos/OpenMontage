@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/source_intake",
+  "title": "source_intake",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "source",
+    "analysis_contract",
+    "privacy"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "type",
+        "uri",
+        "fingerprint",
+        "status"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "youtube",
+            "shorts",
+            "instagram",
+            "tiktok",
+            "other_url",
+            "local_file"
+          ]
+        },
+        "uri": {
+          "type": "string"
+        },
+        "fingerprint": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ready",
+            "blocked",
+            "degraded"
+          ]
+        }
+      }
+    },
+    "analysis_contract": {
+      "type": "object",
+      "required": [
+        "depth",
+        "outputs",
+        "language"
+      ],
+      "properties": {
+        "depth": {
+          "enum": [
+            "standard",
+            "deep"
+          ]
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "language": {
+          "type": "string"
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "mode",
+        "cloud_upload_allowed"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "local_only",
+            "cloud_allowed"
+          ]
+        },
+        "cloud_upload_allowed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

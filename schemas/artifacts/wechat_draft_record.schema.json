@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WeChat Draft Record",
+  "type": "object",
+  "required": [
+    "version",
+    "account_alias",
+    "appid_fingerprint",
+    "draft_media_id",
+    "uploaded_bundle_hash",
+    "draft_content_hash",
+    "secret_redaction_passed"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "account_alias": {
+      "type": "string"
+    },
+    "appid_fingerprint": {
+      "type": "string"
+    },
+    "draft_media_id": {
+      "type": "string"
+    },
+    "thumb_media_id": {
+      "type": "string"
+    },
+    "inline_image_map": {
+      "type": "object"
+    },
+    "uploaded_bundle_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "draft_content_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "secret_redaction_passed": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": true
+}

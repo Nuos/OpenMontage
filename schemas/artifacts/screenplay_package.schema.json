@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/screenplay_package",
+  "title": "screenplay_package",
+  "type": "object",
+  "required": [
+    "version",
+    "mode",
+    "logline",
+    "scenes",
+    "shots",
+    "continuity"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "mode": {
+      "enum": [
+        "analysis_reconstruction",
+        "condensed_adaptation",
+        "original_variation"
+      ]
+    },
+    "logline": {
+      "type": "string"
+    },
+    "theme": {
+      "type": "string"
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_no",
+          "heading",
+          "objective",
+          "conflict",
+          "turn",
+          "asset_refs"
+        ]
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "shot_no",
+          "scene_no",
+          "duration",
+          "framing",
+          "camera",
+          "action",
+          "asset_refs"
+        ]
+      }
+    },
+    "continuity": {
+      "type": "object"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

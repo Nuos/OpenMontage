@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Camera Test Report v2",
+  "type": "object",
+  "required": [
+    "version",
+    "preflight_gate_status",
+    "gate_status",
+    "media_outputs",
+    "tests"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "preflight_gate_status": {
+      "type": "string",
+      "const": "PASS"
+    },
+    "gate_status": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "REPAIR"
+      ]
+    },
+    "media_outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "test_id",
+          "path",
+          "media_type"
+        ],
+        "properties": {
+          "test_id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "media_type": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "frame_sample"
+            ]
+          },
+          "shot_id": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "test_id",
+          "family",
+          "hypothesis",
+          "result"
+        ],
+        "properties": {
+          "test_id": {
+            "type": "string"
+          },
+          "shot_id": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "hypothesis": {
+            "type": "string"
+          },
+          "variables_held": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "conditional",
+              "not_run"
+            ]
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "recommended_adjustments": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "visual_qa_metrics": {
+            "type": "object"
+          },
+          "semantic_reality_notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "repair_owner": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "gate_status": {
+            "const": "PASS"
+          }
+        },
+        "required": [
+          "gate_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "tests": {
+            "items": {
+              "properties": {
+                "result": {
+                  "enum": [
+                    "pass",
+                    "conditional"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

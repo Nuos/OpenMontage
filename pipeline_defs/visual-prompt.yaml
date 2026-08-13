@@ -1,0 +1,248 @@
+name: visual-prompt
+version: "1.0"
+description: >
+  Prompt-only visual direction pipeline. Converts user-provided story, scene,
+  shot, character, or rough prompt text into production-ready image or short
+  video prompts. Visual design is created and audited before prompt compilation;
+  the compiled prompt is then checked only for fidelity, tag integrity, and
+  semantic consistency. This pipeline never generates images or videos.
+category: custom
+stability: beta
+default_checkpoint_policy: guided
+
+orchestration:
+  mode: executive-producer
+  skill: pipelines/visual-prompt/executive-producer
+  budget_default_usd: 0.0
+  max_revisions_per_stage: 3
+  max_send_backs: 3
+  max_wall_time_minutes: 12
+
+extensions:
+  custom_scripts: true
+  custom_playbooks: true
+  custom_skills: true
+  custom_tools: false
+
+metadata:
+  pipeline_family: visual_prompt
+  output_mode: prompt_only
+  media_generation_allowed: false
+  design_before_prompt: true
+  canonical_prompt_format: tagged
+  max_visual_design_revision_rounds: 3
+  max_prompt_revision_rounds: 3
+  unresolved_critical_policy: complete_with_not_ready_status
+
+required_skills:
+  - pipelines/visual-prompt/executive-producer
+  - pipelines/visual-prompt/intake-director
+  - pipelines/visual-prompt/scene-decomposition-director
+  - pipelines/visual-prompt/visual-design-director
+  - pipelines/visual-prompt/visual-design-review-director
+  - pipelines/visual-prompt/visual-design-revision-director
+  - pipelines/visual-prompt/prompt-compiler-director
+  - pipelines/visual-prompt/prompt-fidelity-audit-director
+  - pipelines/visual-prompt/prompt-revision-director
+  - pipelines/visual-prompt/preflight-director
+  - pipelines/visual-prompt/finalize-director
+  - meta/reviewer
+  - meta/checkpoint-protocol
+
+stages:
+  - name: intake
+    skill: pipelines/visual-prompt/intake-director
+    produces: [visual_prompt_brief]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - User intent, mandatory facts, and requested output medium are captured without reinterpretation drift
+      - Fixed requirements are separated from flexible creative choices
+      - Missing information is recorded as uncertainty instead of silently invented
+      - Image versus video-clip target is explicit
+      - Requested model, aspect ratio, duration, language, and reference roles are recorded when supplied
+    success_criteria:
+      - Schema-valid visual_prompt_brief artifact
+      - target_media is image or video_clip
+      - At least one user_intent statement exists
+      - Fixed and flexible requirements are explicitly separated
+
+  - name: scene_decomposition
+    skill: pipelines/visual-prompt/scene-decomposition-director
+    required_artifacts_in: [visual_prompt_brief]
+    produces: [visual_ir]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Subjects, actions, environment, objects, and spatial relationships are decomposed into observable visual facts
+      - Foreground, midground, background, overlays, and off-screen implications are not conflated
+      - Scale relationships and scene geography are explicit
+      - Narrative beat and primary visual event are identifiable
+      - Source facts, inferred choices, and unresolved uncertainties remain distinguishable
+    success_criteria:
+      - Schema-valid visual_ir artifact
+      - Primary subject or explicit no-subject establishing intent is present
+      - Spatial layout includes foreground midground and background fields
+      - Narrative intent and primary visual event are explicit
+
+  - name: visual_design
+    skill: pipelines/visual-prompt/visual-design-director
+    required_artifacts_in: [visual_prompt_brief, visual_ir]
+    produces: [visual_blueprint_draft]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Composition, camera geometry, lens, focus, lighting, material, color, atmosphere, and subject staging are created before prompt writing
+      - Every design choice serves the narrative intent or an explicit style constraint
+      - Camera distance, shot size, focal length, perspective, and subject scale are mutually coherent
+      - Lighting is defined in world space rather than following the camera arbitrarily
+      - Material identities remain readable under the chosen lighting and atmosphere
+      - Video targets include temporal design for camera motion subject motion focus choreography and continuity
+    success_criteria:
+      - Schema-valid visual_blueprint_draft artifact
+      - All twelve mandatory visual design domains are populated or explicitly marked not_applicable
+      - Video targets contain temporal.enabled true and a start middle end trajectory
+      - Image targets contain temporal.enabled false
+
+  - name: visual_design_review
+    skill: pipelines/visual-prompt/visual-design-review-director
+    required_artifacts_in: [visual_prompt_brief, visual_ir, visual_blueprint_draft]
+    produces: [visual_design_review]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Narrative and subject hierarchy are coherent before prompt compilation
+      - Composition has readable visual hierarchy and deliberate depth layering
+      - Camera geometry and lens choices do not contradict each other
+      - Focus and depth of field support the intended subject hierarchy
+      - Light direction hardness exposure and shadow behavior are coherent
+      - Materials remain physically distinguishable and are not globally blackened by mood adjectives
+      - Color hierarchy preserves important local colors and skin tones
+      - Scene geography scale and occlusion are coherent
+      - Video motion and temporal continuity are physically understandable when enabled
+      - Every critical finding contains a concrete proposed_fix
+    success_criteria:
+      - Schema-valid visual_design_review artifact
+      - Every mandatory review dimension has a status
+      - revision_plan exists even when empty
+      - Critical findings are actionable and localized to blueprint fields
+
+  - name: visual_design_revision
+    skill: pipelines/visual-prompt/visual-design-revision-director
+    required_artifacts_in: [visual_prompt_brief, visual_ir, visual_blueprint_draft, visual_design_review]
+    produces: [visual_blueprint_final]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - All fixable critical findings from visual_design_review are resolved in the final blueprint
+      - Revisions modify the blueprint rather than merely adding prose
+      - Mandatory user constraints and source facts remain unchanged
+      - Final blueprint has no new camera lighting material or spatial contradictions
+      - Any unresolved critical finding is carried forward explicitly with production_ready false
+    success_criteria:
+      - Schema-valid visual_blueprint_final artifact
+      - design_status is approved or approved_with_warnings
+      - revision_history records applied changes
+      - production_ready reflects unresolved critical findings truthfully
+
+  - name: prompt_compile
+    skill: pipelines/visual-prompt/prompt-compiler-director
+    required_artifacts_in: [visual_prompt_brief, visual_ir, visual_blueprint_final]
+    produces: [prompt_draft]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Prompt is compiled from the approved blueprint rather than inventing a new visual design
+      - Canonical prompt uses the required structural tags
+      - Each tag contains concise renderable natural-language instructions instead of keyword soup
+      - Model-adapted prompt preserves all canonical semantics
+      - Invariants and avoid clauses are scoped to the affected subject or region
+      - No image or video generation tool is invoked
+    success_criteria:
+      - Schema-valid prompt_draft artifact
+      - canonical_tagged_prompt exists
+      - tag_map contains every required tag for the selected target media
+      - model_prompt exists
+      - generation_executed is false
+
+  - name: prompt_fidelity_audit
+    skill: pipelines/visual-prompt/prompt-fidelity-audit-director
+    required_artifacts_in: [visual_prompt_brief, visual_blueprint_final, prompt_draft]
+    produces: [prompt_fidelity_review]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Every approved blueprint requirement is represented in the prompt or intentionally omitted with reason
+      - Prompt contains no visual fact that contradicts the final blueprint
+      - Tag boundaries and semantic scope are intact
+      - Negative constraints do not negate required positive content
+      - Model adaptation does not silently alter camera lighting material or temporal instructions
+      - Prompt remains readable and non-redundant
+    success_criteria:
+      - Schema-valid prompt_fidelity_review artifact
+      - Coverage contradiction tag_integrity constraint_scope and model_adaptation dimensions are reviewed
+      - Every critical finding contains a concrete proposed_fix
+      - revision_plan exists
+
+  - name: prompt_revision
+    skill: pipelines/visual-prompt/prompt-revision-director
+    required_artifacts_in: [visual_blueprint_final, prompt_draft, prompt_fidelity_review]
+    produces: [prompt_revision]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Prompt changes are limited to fidelity clarity scope and conflict resolution
+      - Revision does not redesign the approved shot
+      - Required tags remain syntactically complete and correctly ordered
+      - Critical fidelity findings are resolved when possible
+      - Canonical and model-adapted prompts remain semantically equivalent
+    success_criteria:
+      - Schema-valid prompt_revision artifact
+      - revised canonical_tagged_prompt and model_prompt exist
+      - change_log maps fixes to review findings
+      - generation_executed is false
+
+  - name: preflight
+    skill: pipelines/visual-prompt/preflight-director
+    required_artifacts_in: [visual_prompt_brief, visual_blueprint_final, prompt_revision]
+    produces: [visual_prompt_preflight_report]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Final prompt preserves user intent and approved visual design
+      - Required tags are present exactly once and in legal nesting order
+      - No unresolved critical contradiction exists across composition camera lens focus lighting material color scene or temporal design
+      - Counts identities spatial relations and invariants are preserved
+      - Video duration action density and camera motion are compatible when target_media is video_clip
+      - generation_executed remains false
+    success_criteria:
+      - Schema-valid visual_prompt_preflight_report artifact
+      - blocking_critical_count is accurate
+      - production_ready is true only when blocking_critical_count equals zero
+
+  - name: finalize
+    skill: pipelines/visual-prompt/finalize-director
+    required_artifacts_in: [visual_prompt_brief, visual_blueprint_final, prompt_revision, visual_prompt_preflight_report]
+    produces: [final_prompt_packet]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Final packet contains copy-ready canonical tagged prompt and model-adapted prompt
+      - Audit status and unresolved warnings are transparent
+      - Final packet contains no generated image video or media artifact
+      - generation.executed is false
+    success_criteria:
+      - Schema-valid final_prompt_packet artifact
+      - Final status matches preflight production_ready value
+      - Both prompt representations are included
+      - generation.executed is false

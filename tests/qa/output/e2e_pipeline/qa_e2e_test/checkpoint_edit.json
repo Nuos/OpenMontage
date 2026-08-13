@@ -1,0 +1,65 @@
+{
+  "version": "1.0",
+  "project_id": "qa_e2e_test",
+  "pipeline_type": "animated-explainer",
+  "stage": "edit",
+  "status": "completed",
+  "timestamp": "2026-08-08T08:51:42.758216+00:00",
+  "checkpoint_policy": "guided",
+  "human_approval_required": false,
+  "human_approved": false,
+  "artifacts": {
+    "edit_decisions": {
+      "version": "1.0",
+      "render_runtime": "remotion",
+      "cuts": [
+        {
+          "id": "cut_sc1",
+          "source": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/scene_sc1.mp4",
+          "in_seconds": 0,
+          "out_seconds": 8,
+          "speed": 1.0
+        },
+        {
+          "id": "cut_sc2",
+          "source": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/scene_sc2.mp4",
+          "in_seconds": 0,
+          "out_seconds": 12,
+          "speed": 1.0
+        },
+        {
+          "id": "cut_sc3",
+          "source": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/scene_sc3.mp4",
+          "in_seconds": 0,
+          "out_seconds": 18,
+          "speed": 1.0
+        },
+        {
+          "id": "cut_sc4",
+          "source": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/scene_sc4.mp4",
+          "in_seconds": 0,
+          "out_seconds": 12,
+          "speed": 1.0
+        },
+        {
+          "id": "cut_sc5",
+          "source": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/scene_sc5.mp4",
+          "in_seconds": 0,
+          "out_seconds": 10,
+          "speed": 1.0
+        }
+      ],
+      "music": {
+        "asset_id": "a_music",
+        "volume": 0.2,
+        "ducking": true,
+        "fade_in_seconds": 1.0,
+        "fade_out_seconds": 2.0
+      },
+      "subtitles": {
+        "enabled": true,
+        "style": "clean-professional"
+      }
+    }
+  }
+}

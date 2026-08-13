@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/delivery_manifest",
+  "title": "Delivery Manifest",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "generated_at",
+    "package_root",
+    "package_zip",
+    "package_sha256",
+    "files",
+    "exports",
+    "handoff",
+    "provenance",
+    "qa_verdict",
+    "integrity",
+    "final_status"
+  ],
+  "properties": {
+    "version": {
+      "const": "2.0"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "package_root": {
+      "type": "string"
+    },
+    "package_zip": {
+      "type": "string"
+    },
+    "package_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256",
+          "bytes"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "artifact": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "exports": {
+      "type": "object",
+      "required": [
+        "screenplay_json",
+        "screenplay_markdown",
+        "screenplay_fountain",
+        "story_bible",
+        "story_architecture",
+        "qa_review",
+        "handoff",
+        "index"
+      ],
+      "properties": {
+        "screenplay_json": {
+          "type": "string"
+        },
+        "screenplay_markdown": {
+          "type": "string"
+        },
+        "screenplay_fountain": {
+          "type": "string"
+        },
+        "story_bible": {
+          "type": "string"
+        },
+        "story_architecture": {
+          "type": "string"
+        },
+        "qa_review": {
+          "type": "string"
+        },
+        "handoff": {
+          "type": "string"
+        },
+        "index": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "handoff": {
+      "type": "object",
+      "required": [
+        "character_anchors",
+        "world_rules",
+        "visual_motifs",
+        "sound_motifs",
+        "hero_moments",
+        "special_attention",
+        "unresolved_optional"
+      ],
+      "properties": {
+        "character_anchors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "world_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "visual_motifs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "sound_motifs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "hero_moments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "special_attention": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "unresolved_optional": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source_summary",
+        "approved_direction",
+        "approval_evidence"
+      ],
+      "properties": {
+        "source_summary": {
+          "type": "string"
+        },
+        "approved_direction": {
+          "type": "string"
+        },
+        "approval_evidence": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "qa_verdict": {
+      "enum": [
+        "pass",
+        "conditional",
+        "blocked"
+      ]
+    },
+    "integrity": {
+      "type": "object",
+      "required": [
+        "all_files_exist",
+        "checksums_verified"
+      ],
+      "properties": {
+        "all_files_exist": {
+          "type": "boolean"
+        },
+        "checksums_verified": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "final_status": {
+      "enum": [
+        "ready",
+        "conditional",
+        "blocked"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "qa_verdict": {
+            "const": "blocked"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "final_status": {
+            "const": "blocked"
+          }
+        }
+      }
+    }
+  ]
+}

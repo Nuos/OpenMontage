@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Visual Reality Report v2",
+  "type": "object",
+  "required": [
+    "version",
+    "gate_status",
+    "technical_metrics",
+    "semantic_checks",
+    "failures",
+    "repair_owner"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "gate_status": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "REPAIR",
+        "CONDITIONAL"
+      ]
+    },
+    "technical_metrics": {
+      "type": "object"
+    },
+    "semantic_checks": {
+      "type": "object",
+      "required": [
+        "live_action_human",
+        "anatomy_skin_hair",
+        "architecture_materials",
+        "terrain_vegetation_natural_color",
+        "base_albedo_survival",
+        "shadow_detail",
+        "atmosphere_physics",
+        "vfx_integration",
+        "style_medium"
+      ],
+      "properties": {
+        "live_action_human": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "N_A"
+          ]
+        },
+        "anatomy_skin_hair": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "N_A"
+          ]
+        },
+        "architecture_materials": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "N_A"
+          ]
+        },
+        "terrain_vegetation_natural_color": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "N_A"
+          ]
+        },
+        "base_albedo_survival": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "N_A"
+          ]
+        },
+        "shadow_detail": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "N_A"
+          ]
+        },
+        "atmosphere_physics": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "N_A"
+          ]
+        },
+        "vfx_integration": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "N_A"
+          ]
+        },
+        "style_medium": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "N_A"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "failures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "repair_owner": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "repair_cycle": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "gate_status": {
+            "const": "PASS"
+          }
+        },
+        "required": [
+          "gate_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "failures": {
+            "maxItems": 0
+          },
+          "semantic_checks": {
+            "properties": {
+              "live_action_human": {
+                "enum": [
+                  "PASS",
+                  "N_A"
+                ]
+              },
+              "anatomy_skin_hair": {
+                "enum": [
+                  "PASS",
+                  "N_A"
+                ]
+              },
+              "architecture_materials": {
+                "enum": [
+                  "PASS",
+                  "N_A"
+                ]
+              },
+              "terrain_vegetation_natural_color": {
+                "enum": [
+                  "PASS",
+                  "N_A"
+                ]
+              },
+              "base_albedo_survival": {
+                "enum": [
+                  "PASS",
+                  "N_A"
+                ]
+              },
+              "shadow_detail": {
+                "enum": [
+                  "PASS",
+                  "N_A"
+                ]
+              },
+              "atmosphere_physics": {
+                "enum": [
+                  "PASS",
+                  "N_A"
+                ]
+              },
+              "vfx_integration": {
+                "enum": [
+                  "PASS",
+                  "N_A"
+                ]
+              },
+              "style_medium": {
+                "enum": [
+                  "PASS",
+                  "N_A"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

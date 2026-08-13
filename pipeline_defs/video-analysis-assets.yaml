@@ -1,0 +1,220 @@
+name: video-analysis-assets
+version: "1.0"
+description: >
+  Analysis-first pipeline for URL or local video inputs. Reuses OpenMontage's
+  deterministic extraction tools, enriches the result with local-first multimodal
+  understanding, fuses visual/audio/dialogue evidence, and produces film analysis,
+  prompt assets, and screenplay/shot-list assets.
+category: custom
+stability: beta
+default_checkpoint_policy: guided
+
+reference_input:
+  supported: true
+  analysis_depth: deep
+  analysis_tools:
+    - video_analyzer
+    - video_understand_selector
+
+orchestration:
+  mode: executive-producer
+  skill: pipelines/video-analysis-assets/executive-producer
+  budget_default_usd: 1.00
+  max_revisions_per_stage: 3
+  max_send_backs: 3
+  max_wall_time_minutes: 240
+
+extensions:
+  custom_scripts: true
+  custom_playbooks: false
+  custom_skills: true
+  custom_tools: true
+
+required_skills:
+  - pipelines/video-analysis-assets/executive-producer
+  - pipelines/video-analysis-assets/intake-director
+  - pipelines/video-analysis-assets/decompose-director
+  - pipelines/video-analysis-assets/visual-analysis-director
+  - pipelines/video-analysis-assets/audio-analysis-director
+  - pipelines/video-analysis-assets/dialogue-analysis-director
+  - pipelines/video-analysis-assets/fusion-director
+  - pipelines/video-analysis-assets/report-director
+  - pipelines/video-analysis-assets/prompt-assets-director
+  - pipelines/video-analysis-assets/screenplay-director
+  - pipelines/video-analysis-assets/package-director
+  - meta/video-analysis-gateway
+  - meta/reviewer
+  - meta/checkpoint-protocol
+
+compatible_playbooks:
+  custom_allowed: false
+
+stages:
+  - name: intake
+    skill: pipelines/video-analysis-assets/intake-director
+    produces: [source_intake]
+    required_tools: []
+    optional_tools: [video_downloader, video_analyzer]
+    tools_available: [video_downloader, video_analyzer]
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Source is reachable or local file exists
+      - Cloud-upload permission and privacy mode are explicit
+      - Analysis scope, language, budget, and output contract are locked
+    success_criteria:
+      - Schema-valid source_intake artifact
+      - Project directory and initial checkpoint exist
+
+  - name: decompose
+    skill: pipelines/video-analysis-assets/decompose-director
+    required_artifacts_in: [source_intake]
+    produces: [media_inventory, video_analysis_brief]
+    required_tools: [video_analyzer]
+    optional_tools: [scene_detect, frame_sampler, transcriber, transcript_fetcher, audio_probe, audio_energy]
+    tools_available: [video_analyzer, scene_detect, frame_sampler, transcriber, transcript_fetcher, audio_probe, audio_energy]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - ffprobe metadata, scenes, keyframes, audio, and subtitle inventory are complete
+      - Every output has provenance, timestamp coverage, and hash
+      - Original source is never overwritten
+    success_criteria:
+      - Schema-valid media_inventory and video_analysis_brief
+      - Duration and maximum artifact timestamp differ by no more than 0.5 seconds
+      - Every detected scene has at least one representative frame
+
+  - name: visual_analysis
+    skill: pipelines/video-analysis-assets/visual-analysis-director
+    required_artifacts_in: [media_inventory, video_analysis_brief]
+    produces: [visual_analysis]
+    required_tools: [video_understand_selector]
+    optional_tools: [minicpm_video_understand, gemini_video_understand, qwen_video_understand, face_tracker, visual_qa]
+    tools_available: [video_understand_selector, minicpm_video_understand, gemini_video_understand, qwen_video_understand, face_tracker, visual_qa]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Five-aspect visual description exists for every scene
+      - Character and location identities are evidence-grounded
+      - Facts and inferences are separated
+    success_criteria:
+      - Schema-valid visual_analysis
+      - Every conclusion has scene/frame/timestamp evidence
+      - Low-confidence identities are explicitly unresolved
+
+  - name: audio_music_analysis
+    skill: pipelines/video-analysis-assets/audio-analysis-director
+    required_artifacts_in: [media_inventory]
+    produces: [audio_music_analysis]
+    required_tools: [audio_probe, audio_energy]
+    optional_tools: [audio_source_separator, music_analyzer]
+    tools_available: [audio_probe, audio_energy, audio_source_separator, music_analyzer]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Speech, music, ambience, and effects are distinguished
+      - Rhythm, dynamics, instrumentation, and narrative function are timestamped
+      - No unsupported song-title or copyright claim
+    success_criteria:
+      - Schema-valid audio_music_analysis
+      - Full-duration segment coverage or documented degraded mode
+
+  - name: dialogue_analysis
+    skill: pipelines/video-analysis-assets/dialogue-analysis-director
+    required_artifacts_in: [media_inventory]
+    optional_artifacts_in: [audio_music_analysis]
+    produces: [dialogue_analysis]
+    required_tools: [transcriber]
+    optional_tools: [transcript_fetcher, azure_stt, dashscope_asr, subtitle_gen]
+    tools_available: [transcriber, transcript_fetcher, azure_stt, dashscope_asr, subtitle_gen]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Transcript, speaker, timing, and confidence are present
+      - Speaker IDs are aligned to visual character clusters where evidence allows
+      - Classic lines retain context
+    success_criteria:
+      - Schema-valid dialogue_analysis
+      - No silent speaker guesses; unresolved speakers are marked unknown
+
+  - name: multimodal_fusion
+    skill: pipelines/video-analysis-assets/fusion-director
+    required_artifacts_in: [visual_analysis, audio_music_analysis, dialogue_analysis]
+    produces: [multimodal_timeline]
+    required_tools: []
+    optional_tools: [multimodal_timeline_builder]
+    tools_available: [multimodal_timeline_builder]
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Visual, dialogue, music, and event data share one timebase
+      - High-level conclusions have evidence_refs
+      - Contradictions and uncertainty are registered
+    success_criteria:
+      - Schema-valid multimodal_timeline
+      - Timeline coverage is at least 99 percent
+      - Human approves the principal narrative interpretation
+
+  - name: report
+    skill: pipelines/video-analysis-assets/report-director
+    required_artifacts_in: [multimodal_timeline, visual_analysis, audio_music_analysis, dialogue_analysis]
+    produces: [film_critique_report]
+    required_tools: [semantic_analyzer]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Film critique, plot synopsis, and classic plot sections are complete
+      - Observed fact, interpretation, and evaluation are separated
+      - Claims are timestamp-grounded
+    success_criteria:
+      - Schema-valid film_critique_report
+      - Human approves report before asset generation
+
+  - name: prompt_assets
+    skill: pipelines/video-analysis-assets/prompt-assets-director
+    required_artifacts_in: [film_critique_report, multimodal_timeline, visual_analysis]
+    produces: [prompt_asset_manifest]
+    required_tools: []
+    optional_tools: [face_tracker]
+    tools_available: [face_tracker]
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Character, scene, and classic-plot prompts use stable identity anchors
+      - File naming and evidence traceability follow the contract
+      - Source facts and creative extensions are separated
+    success_criteria:
+      - Schema-valid prompt_asset_manifest
+      - Every prompt asset references approved evidence
+
+  - name: screenplay_assets
+    skill: pipelines/video-analysis-assets/screenplay-director
+    required_artifacts_in: [film_critique_report, prompt_asset_manifest, multimodal_timeline]
+    produces: [screenplay_package]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Story, scene, and shot layers are mutually traceable
+      - Character, location, prop, time, and axis continuity pass
+      - Quoted and newly written dialogue are distinguished
+    success_criteria:
+      - Schema-valid screenplay_package
+      - Human approves executable screenplay and shot list
+
+  - name: package
+    skill: pipelines/video-analysis-assets/package-director
+    required_artifacts_in: [film_critique_report, prompt_asset_manifest, screenplay_package]
+    optional_artifacts_in: [source_intake, media_inventory, video_analysis_brief, visual_analysis, audio_music_analysis, dialogue_analysis, multimodal_timeline]
+    produces: [analysis_delivery_report]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - All artifacts are schema-valid and linked from the delivery index
+      - Hashes, model versions, parameters, costs, failures, and rerun instructions exist
+      - Secrets and unnecessary raw media are excluded
+    success_criteria:
+      - Schema-valid analysis_delivery_report
+      - Release status is pass or pass_with_known_limits

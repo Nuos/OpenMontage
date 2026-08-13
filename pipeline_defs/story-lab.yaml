@@ -1,0 +1,204 @@
+name: story-lab
+version: "2.0"
+description: >
+  Creative-development pipeline for turning a new idea seed, philosophical proposition,
+  allegory, thought experiment, short story, mixed source material, or existing dramatic
+  fragment into a reviewed screenplay package. The governing contract is analysis before
+  creation, explicit user consultation before creative commitment, manifest-declared
+  artifacts, traceability from source/constraints to scenes, and a real packaged delivery.
+category: custom
+stability: beta
+default_checkpoint_policy: guided
+
+orchestration:
+  mode: executive-producer
+  skill: pipelines/story-lab/executive-producer
+  budget_default_usd: 0.00
+  max_revisions_per_stage: 3
+  max_send_backs: 3
+  max_wall_time_minutes: 30
+
+extensions:
+  custom_scripts: true
+  custom_playbooks: true
+  custom_skills: true
+  custom_tools: false
+
+required_skills:
+  - pipelines/story-lab/executive-producer
+  - pipelines/story-lab/intake-director
+  - pipelines/story-lab/concept-analyst
+  - pipelines/story-lab/proposal-director
+  - pipelines/story-lab/story-bible-director
+  - pipelines/story-lab/architecture-director
+  - pipelines/story-lab/screenplay-director
+  - pipelines/story-lab/rewrite-director
+  - pipelines/story-lab/qa-director
+  - pipelines/story-lab/delivery-director
+  - pipelines/story-lab/support/philosophy-source-analysis
+  - pipelines/story-lab/support/concept-to-drama
+  - pipelines/story-lab/support/concept-to-cinema
+  - pipelines/story-lab/support/dramaturgy-review
+  - pipelines/story-lab/support/screenplay-format
+  - pipelines/story-lab/support/continuity-traceability
+  - pipelines/story-lab/support/philosophy-fidelity-review
+  - pipelines/story-lab/support/delivery-packager
+  - meta/reviewer
+  - meta/checkpoint-protocol
+
+compatible_playbooks:
+  recommended: []
+  also_works: []
+  custom_allowed: true
+
+stages:
+  - name: intake
+    skill: pipelines/story-lab/intake-director
+    produces: [creative_intake]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Literal user material is preserved without premature invention
+      - Constraints are separated into immutable, preference, and open-choice classes
+      - Missing information is classified as blocking, recommended, or optional
+      - No scene, beat, dialogue, or fabricated source claim was created
+    success_criteria:
+      - Schema-valid creative_intake artifact
+      - Every blocking gap states why it blocks and what exact user input resolves it
+      - All explicit user constraints have stable IDs
+
+  - name: analysis
+    skill: pipelines/story-lab/concept-analyst
+    required_artifacts_in: [creative_intake]
+    produces: [concept_analysis]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Source claims, interpretations, and inventions are explicitly separated
+      - Philosophical structure is analyzed when applicable
+      - Narrative and cinematic engines are evaluated independently
+      - At least three development levers are concrete rather than cosmetic
+    success_criteria:
+      - Schema-valid concept_analysis artifact
+      - Every analysis score contains evidence and reasoning
+      - Major misreading and adaptation risks are surfaced
+
+  - name: creative_proposal
+    skill: pipelines/story-lab/proposal-director
+    required_artifacts_in: [creative_intake, concept_analysis]
+    produces: [creative_proposal]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - The user receives diagnosis, missing-information report, safe-change boundary, and possible methods
+      - Proposal-ready mode contains at least three structurally different directions
+      - Clarification-required mode does not fabricate details merely to fill the proposal
+      - Approval resolution faithfully records the user's actual choice, mix, modifications, and new constraints
+    success_criteria:
+      - Schema-valid creative_proposal artifact
+      - Pipeline cannot advance until approval.status is approved
+      - Approved proposal contains canonical_direction_summary and approval_evidence
+
+  - name: story_bible
+    skill: pipelines/story-lab/story-bible-director
+    required_artifacts_in: [creative_intake, concept_analysis, creative_proposal]
+    produces: [story_bible]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Approved direction is translated into stable character/world/theme constraints
+      - Philosophy is encoded as dramatic mechanics rather than lecture text
+      - Every immutable constraint is represented in the constraint ledger
+      - Deviations from the approved proposal are surfaced explicitly
+    success_criteria:
+      - Schema-valid story_bible artifact
+      - No unresolved silent contradiction between character, world rules, and ending promise
+
+  - name: architecture
+    skill: pipelines/story-lab/architecture-director
+    required_artifacts_in: [story_bible, creative_proposal]
+    produces: [story_architecture]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Beat chain is causal and escalating
+      - Every beat changes story state and has a consequence
+      - Climax resolves the central dramatic question through action/choice
+      - Philosophical movement is embodied in dramatic movement where applicable
+    success_criteria:
+      - Schema-valid story_architecture artifact
+      - Every declared beat is covered by causality and estimated runtime
+      - User approves architecture before screenplay drafting
+
+  - name: screenplay
+    skill: pipelines/story-lab/screenplay-director
+    required_artifacts_in: [story_architecture, story_bible]
+    produces: [screenplay_draft]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Screenplay uses ordered screenplay blocks rather than scene-summary fields
+      - Every scene maps to approved architecture beats
+      - Dialogue is dramatic action, not thematic exposition by default
+      - Runtime, continuity, knowledge state, and constraints remain coherent
+    success_criteria:
+      - Schema-valid screenplay_draft artifact
+      - Every architecture beat has scene coverage
+      - No scene exists solely to explain the theme unless explicitly approved
+
+  - name: rewrite
+    skill: pipelines/story-lab/rewrite-director
+    required_artifacts_in: [screenplay_draft, story_architecture, story_bible, creative_proposal]
+    produces: [screenplay_final, rewrite_report]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - All eight rewrite passes contain evidence and concrete changes
+      - Score changes are justified, not self-awarded
+      - Final screenplay preserves traceability to approved architecture and constraints
+      - Remaining issues are explicit
+    success_criteria:
+      - Schema-valid screenplay_final artifact
+      - Schema-valid rewrite_report artifact
+      - Every rewrite pass is present with before/after evidence
+
+  - name: final_qa
+    skill: pipelines/story-lab/qa-director
+    required_artifacts_in: [screenplay_final, rewrite_report, story_architecture, story_bible, creative_proposal, creative_intake]
+    produces: [creative_final_review]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Twelve required QA axes are scored with evidence
+      - User constraints and approved direction are audited item by item
+      - Source/interpretation/invention boundaries remain correct
+      - Critical findings cannot be hidden behind an overall score
+    success_criteria:
+      - Schema-valid creative_final_review artifact
+      - verdict=pass implies zero open critical findings
+      - Blocked work is sent back or explicitly accepted by the user after revision limit
+
+  - name: delivery
+    skill: pipelines/story-lab/delivery-director
+    required_artifacts_in: [screenplay_final, story_bible, story_architecture, creative_final_review, creative_proposal]
+    optional_artifacts_in: [rewrite_report, concept_analysis, creative_intake]
+    produces: [delivery_manifest]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Delivery ZIP actually exists and contains JSON, Markdown, Fountain, QA, provenance, and handoff files
+      - File hashes and byte sizes match the manifest
+      - Downstream handoff contains continuity anchors and production risks
+      - Final package status matches QA verdict
+    success_criteria:
+      - Schema-valid delivery_manifest artifact
+      - Package ZIP exists and checksum verification passes

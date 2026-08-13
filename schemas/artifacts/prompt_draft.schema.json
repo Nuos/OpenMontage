@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/prompt_draft",
+  "title": "Prompt Draft",
+  "type": "object",
+  "required": ["version", "target_media", "prompt_version", "tag_schema", "canonical_tagged_prompt", "model_prompt", "tag_map", "compiler_notes", "generation_executed"],
+  "properties": {
+    "version": {"type": "string", "const": "1.0"},
+    "target_media": {"type": "string", "enum": ["image", "video_clip"]},
+    "prompt_version": {"type": "string"},
+    "tag_schema": {"type": "string", "const": "canonical-visual-tags/1.0"},
+    "canonical_tagged_prompt": {"type": "string", "minLength": 1},
+    "model_prompt": {"type": "string", "minLength": 1},
+    "tag_map": {"type": "object", "additionalProperties": {"type": "string"}},
+    "compiler_notes": {"type": "array", "items": {"type": "string"}},
+    "generation_executed": {"type": "boolean", "const": false},
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": false
+}

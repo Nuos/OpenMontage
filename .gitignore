@@ -1,0 +1,141 @@
+# =============================================================================
+# OpenMontage — GitHub 提交圣经（提交红线）
+# -----------------------------------------------------------------------------
+# 只提交与项目工程相关的文件。以下七类一律禁止提交：
+#   1. 中间文件    —— 构建产物 / 缓存 / 运行时状态 / 生成的工作区
+#   2. 临时文件    —— 系统垃圾 / 编辑器 / 日志
+#   3. 二进制文件  —— 图片 / 音视频 / 压缩包 / 字体 / 二进制库
+#   4. 用户相关信息 —— .env 等含个人数据、密钥的文件
+#   5. API key 信息 —— 任何含真实密钥的配置（密钥仅存环境变量/.env）
+#   6. HTML 格式文件 —— *.html / *.htm
+#   7. 隐藏文件    —— 点开头的文件与目录
+#
+#   白名单（隐藏项中仍提交）：.gitignore、.agents/（Layer-3 技能库）、
+#   .story_lab_install/（安装回执）、.pytest_cache/（测试缓存）。
+# =============================================================================
+
+
+# ---- 7. 隐藏文件（点开头，白名单之外一律排除）----
+.env
+.env.*
+*.env
+*.env.example
+.venv/
+.DS_Store
+.hermes/
+.claude/
+.codex/
+.cursor/
+.windsurfrules
+.gitattributes
+.python-version
+.backlot/
+.openmontage-visual-production-v2-backup/
+.openmontage-visual-production-v2-install.json
+
+
+# ---- 1. 中间文件 / 构建产物 / 缓存 / 运行时状态 ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.egg/
+.mypy_cache/
+.ruff_cache/
+.nox/
+.tox/
+dist/
+build/
+*.tsbuildinfo
+node_modules/
+
+# 运行时检查点状态（JSON schema 定义保留，checkpoints 为运行态）
+schemas/checkpoints/
+
+# 生成的生产工作区（可再生成）
+projects/
+
+# 归档的历史检查点与决策日志
+dont-look-back/
+
+
+# ---- 2. 临时文件 ----
+.DS_Store
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+*.bak
+*.orig
+Thumbs.db
+*.session
+__MACOSX*
+__MACOSX/
+
+
+# ---- 3. 二进制文件 ----
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.ico
+*.avif
+*.svg
+*.bmp
+*.tiff
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.mp3
+*.wav
+*.flac
+*.ogg
+*.m4a
+*.aac
+*.wma
+*.pdf
+*.zip
+*.tar
+*.gz
+*.tgz
+*.bz2
+*.7z
+*.rar
+*.ttf
+*.otf
+*.woff
+*.woff2
+*.wasm
+*.dylib
+*.so
+*.bin
+*.pak
+*.dat
+*.exe
+*.dmg
+*.whl
+*.node
+*.pb
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+
+# 生成的媒体素材目录（图片/视频/音频/字体）
+assets/
+music_library/
+remotion-composer/public/
+remotion-composer/projects/
+remotion/
+
+
+# ---- 6. HTML 格式文件 ----
+*.html
+*.htm

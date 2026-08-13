@@ -1,0 +1,187 @@
+name: director
+version: '2.0'
+description: Director-led preproduction v2. Owns narrative interpretation, department
+  alignment, physical scene state, blocking, shot intent and continuity. It never
+  calls image/video generation tools; generation permission belongs downstream to
+  Prompt Preflight and Visual Reality gates.
+category: cinematic
+stability: beta
+default_checkpoint_policy: guided
+reference_input:
+  supported: true
+  analysis_depth: deep
+  analysis_tools:
+  - video_analyzer
+  - transcript_fetcher
+  - video_downloader
+  - scene_detect
+  - frame_sampler
+orchestration:
+  mode: executive-director
+  skill: pipelines/director/executive-director
+  budget_default_usd: 1.0
+  max_revisions_per_stage: 3
+  max_send_backs: 3
+  max_wall_time_minutes: 15
+extensions:
+  custom_scripts: true
+  custom_playbooks: true
+  custom_skills: true
+  custom_tools: true
+required_skills:
+- pipelines/director/executive-director
+- pipelines/production-common/brief-lock
+- pipelines/director/script-breakdown-director
+- pipelines/director/directorial-concept-director
+- pipelines/director/department-alignment-director
+- pipelines/production-common/scene-state-model
+- pipelines/director/performance-blocking-director
+- pipelines/production-common/shot-intent-contract
+- pipelines/production-common/continuity-contract
+- pipelines/director/handoff-director
+- meta/reviewer
+- meta/checkpoint-protocol
+compatible_playbooks:
+  recommended:
+  - live-action-xianxia
+  custom_allowed: true
+stages:
+- name: brief_lock
+  skill: pipelines/production-common/brief-lock
+  produces:
+  - production_brief
+  tools_available:
+  - video_analyzer
+  - transcript_fetcher
+  - frame_sampler
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - Visual medium, canon and hard locks explicit
+  success_criteria:
+  - Schema-valid production_brief
+- name: script_breakdown
+  skill: pipelines/director/script-breakdown-director
+  required_artifacts_in:
+  - production_brief
+  produces:
+  - dramatic_breakdown
+  tools_available:
+  - transcriber
+  checkpoint_required: true
+  human_approval_default: false
+  review_focus:
+  - Every scene has objective, conflict, turn, reveal and state change
+  success_criteria:
+  - Schema-valid dramatic_breakdown
+- name: directorial_concept
+  skill: pipelines/director/directorial-concept-director
+  required_artifacts_in:
+  - production_brief
+  - dramatic_breakdown
+  produces:
+  - directorial_concept
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - Mood and theme are observable screen rules, not global recoloring instructions
+  success_criteria:
+  - Schema-valid directorial_concept
+- name: department_alignment
+  skill: pipelines/director/department-alignment-director
+  required_artifacts_in:
+  - production_brief
+  - dramatic_breakdown
+  - directorial_concept
+  produces:
+  - department_alignment_plan
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: false
+  review_focus:
+  - Production Design, Character Visual and DP ownership explicit
+  success_criteria:
+  - Schema-valid department_alignment_plan
+- name: scene_state_model
+  skill: pipelines/production-common/scene-state-model
+  required_artifacts_in:
+  - production_brief
+  - dramatic_breakdown
+  - directorial_concept
+  - department_alignment_plan
+  produces:
+  - scene_state_model
+  tools_available:
+  - frame_sampler
+  checkpoint_required: true
+  human_approval_default: false
+  review_focus:
+  - Physical objects, relationships, dimensions and states explicit
+  success_criteria:
+  - Schema-valid scene_state_model
+- name: performance_blocking
+  skill: pipelines/director/performance-blocking-director
+  required_artifacts_in:
+  - dramatic_breakdown
+  - scene_state_model
+  - directorial_concept
+  produces:
+  - blocking_plan
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - Blocking is dramatic and physically motivated
+  success_criteria:
+  - Schema-valid blocking_plan
+- name: shot_intent
+  skill: pipelines/production-common/shot-intent-contract
+  required_artifacts_in:
+  - dramatic_breakdown
+  - scene_state_model
+  - blocking_plan
+  - directorial_concept
+  produces:
+  - shot_intent_plan
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - Each shot states WHY, reveal and end state
+  success_criteria:
+  - Schema-valid shot_intent_plan
+- name: continuity
+  skill: pipelines/production-common/continuity-contract
+  required_artifacts_in:
+  - scene_state_model
+  - blocking_plan
+  - shot_intent_plan
+  produces:
+  - continuity_contract
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: false
+  review_focus:
+  - Identity, world, body and state continuity explicit
+  success_criteria:
+  - Schema-valid continuity_contract
+- name: handoff
+  skill: pipelines/director/handoff-director
+  required_artifacts_in:
+  - production_brief
+  - directorial_concept
+  - department_alignment_plan
+  - scene_state_model
+  - blocking_plan
+  - shot_intent_plan
+  - continuity_contract
+  produces:
+  - director_handoff
+  tools_available: []
+  checkpoint_required: true
+  human_approval_default: true
+  review_focus:
+  - Narrative locks separated from downstream technical freedoms
+  success_criteria:
+  - Schema-valid director_handoff

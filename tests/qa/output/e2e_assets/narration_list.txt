@@ -1,0 +1,5 @@
+file '/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/tts_s1_hook.mp3'
+file '/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/tts_s2_setup.mp3'
+file '/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/tts_s3_build.mp3'
+file '/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/tts_s4_climax.mp3'
+file '/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/tts_s5_landing.mp3'

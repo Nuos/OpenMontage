@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WeChat Publish Bundle",
+  "type": "object",
+  "required": [
+    "version",
+    "export_dir",
+    "body_fragment_path",
+    "draft_payload_path",
+    "media_manifest_path",
+    "quality_report",
+    "bundle_hash",
+    "file_hashes"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "export_dir": {
+      "type": "string"
+    },
+    "body_fragment_path": {
+      "type": "string"
+    },
+    "draft_payload_path": {
+      "type": "string"
+    },
+    "media_manifest_path": {
+      "type": "string"
+    },
+    "trace_map_path": {
+      "type": "string"
+    },
+    "quality_report": {
+      "type": "object",
+      "required": [
+        "hard_failures"
+      ],
+      "properties": {
+        "hard_failures": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "bundle_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "file_hashes": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

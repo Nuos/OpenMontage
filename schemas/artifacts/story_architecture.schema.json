@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/story_architecture",
+  "title": "Story Architecture",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "structure_model",
+    "target_runtime_minutes",
+    "central_dramatic_question",
+    "beat_sequence",
+    "causality_edges",
+    "reversals",
+    "climax",
+    "ending",
+    "repeated_action_semantics",
+    "scene_budget",
+    "coverage"
+  ],
+  "properties": {
+    "version": {
+      "const": "2.0"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "structure_model": {
+      "type": "string"
+    },
+    "target_runtime_minutes": {
+      "type": "number",
+      "minimum": 0.1
+    },
+    "central_dramatic_question": {
+      "type": "string"
+    },
+    "beat_sequence": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "phase",
+          "objective",
+          "obstacle",
+          "action",
+          "turn",
+          "consequence",
+          "information_change",
+          "power_change",
+          "relationship_change",
+          "thematic_function",
+          "philosophy_function",
+          "constraint_refs",
+          "estimated_duration_seconds"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "objective": {
+            "type": "string"
+          },
+          "obstacle": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "turn": {
+            "type": "string"
+          },
+          "consequence": {
+            "type": "string"
+          },
+          "information_change": {
+            "type": "string"
+          },
+          "power_change": {
+            "type": "string"
+          },
+          "relationship_change": {
+            "type": "string"
+          },
+          "thematic_function": {
+            "type": "string"
+          },
+          "philosophy_function": {
+            "type": "string"
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          },
+          "constraint_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          },
+          "estimated_duration_seconds": {
+            "type": "number",
+            "minimum": 0.1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "causality_edges": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "because"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "because": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "reversals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "beat_id",
+          "reversal",
+          "new_state"
+        ],
+        "properties": {
+          "beat_id": {
+            "type": "string"
+          },
+          "reversal": {
+            "type": "string"
+          },
+          "new_state": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "climax": {
+      "type": "object",
+      "required": [
+        "beat_id",
+        "choice_or_action",
+        "cost",
+        "resolution"
+      ],
+      "properties": {
+        "beat_id": {
+          "type": "string"
+        },
+        "choice_or_action": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "string"
+        },
+        "resolution": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ending": {
+      "type": "object",
+      "required": [
+        "state_change",
+        "image_or_action",
+        "meaning_change"
+      ],
+      "properties": {
+        "state_change": {
+          "type": "string"
+        },
+        "image_or_action": {
+          "type": "string"
+        },
+        "meaning_change": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "repeated_action_semantics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "action",
+          "early_meaning",
+          "late_meaning",
+          "change_trigger"
+        ],
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "early_meaning": {
+            "type": "string"
+          },
+          "late_meaning": {
+            "type": "string"
+          },
+          "change_trigger": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "scene_budget": {
+      "type": "object",
+      "required": [
+        "estimated_scene_count",
+        "seconds_per_scene_target",
+        "compression_risk"
+      ],
+      "properties": {
+        "estimated_scene_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "seconds_per_scene_target": {
+          "type": "number",
+          "minimum": 1
+        },
+        "compression_risk": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "constraint_ids",
+        "world_rule_ids",
+        "character_ids"
+      ],
+      "properties": {
+        "constraint_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "world_rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "character_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

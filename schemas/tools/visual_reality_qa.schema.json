@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "visual_reality_qa tool contract",
+  "type": "object",
+  "properties": {
+    "input": {"type":"object","required":["image_path"],"properties":{"image_path":{"type":"string"},"profile":{"type":"string","enum":["day","dawn_dusk","night","custom"]},"thresholds":{"type":"object"}}},
+    "output": {"type":"object","required":["pass","metrics","thresholds","failures","semantic_review_required"]}
+  }
+}

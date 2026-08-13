@@ -1,0 +1,691 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/rewrite_report",
+  "title": "Rewrite Report",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "passes",
+    "scorecard_before",
+    "scorecard_after",
+    "change_log",
+    "continuity_audit",
+    "philosophy_audit",
+    "unresolved_issues",
+    "final_readiness"
+  ],
+  "properties": {
+    "version": {
+      "const": "2.0"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "passes": {
+      "type": "object",
+      "required": [
+        "structure",
+        "character",
+        "theme_philosophy",
+        "scene",
+        "dialogue",
+        "audiovisual",
+        "originality",
+        "continuity"
+      ],
+      "properties": {
+        "structure": {
+          "type": "object",
+          "required": [
+            "before_score",
+            "after_score",
+            "evidence",
+            "changes",
+            "remaining_issues"
+          ],
+          "properties": {
+            "before_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "after_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "changes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            },
+            "remaining_issues": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "character": {
+          "type": "object",
+          "required": [
+            "before_score",
+            "after_score",
+            "evidence",
+            "changes",
+            "remaining_issues"
+          ],
+          "properties": {
+            "before_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "after_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "changes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            },
+            "remaining_issues": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "theme_philosophy": {
+          "type": "object",
+          "required": [
+            "before_score",
+            "after_score",
+            "evidence",
+            "changes",
+            "remaining_issues"
+          ],
+          "properties": {
+            "before_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "after_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "changes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            },
+            "remaining_issues": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "scene": {
+          "type": "object",
+          "required": [
+            "before_score",
+            "after_score",
+            "evidence",
+            "changes",
+            "remaining_issues"
+          ],
+          "properties": {
+            "before_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "after_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "changes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            },
+            "remaining_issues": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "dialogue": {
+          "type": "object",
+          "required": [
+            "before_score",
+            "after_score",
+            "evidence",
+            "changes",
+            "remaining_issues"
+          ],
+          "properties": {
+            "before_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "after_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "changes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            },
+            "remaining_issues": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "audiovisual": {
+          "type": "object",
+          "required": [
+            "before_score",
+            "after_score",
+            "evidence",
+            "changes",
+            "remaining_issues"
+          ],
+          "properties": {
+            "before_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "after_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "changes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            },
+            "remaining_issues": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "originality": {
+          "type": "object",
+          "required": [
+            "before_score",
+            "after_score",
+            "evidence",
+            "changes",
+            "remaining_issues"
+          ],
+          "properties": {
+            "before_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "after_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "changes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            },
+            "remaining_issues": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "continuity": {
+          "type": "object",
+          "required": [
+            "before_score",
+            "after_score",
+            "evidence",
+            "changes",
+            "remaining_issues"
+          ],
+          "properties": {
+            "before_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "after_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "changes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            },
+            "remaining_issues": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "scorecard_before": {
+      "type": "object",
+      "required": [
+        "premise_clarity",
+        "causal_structure",
+        "character_agency",
+        "conflict_intensity",
+        "philosophical_integration",
+        "cinematic_potential",
+        "dialogue",
+        "pacing",
+        "originality",
+        "ending_payoff"
+      ],
+      "properties": {
+        "premise_clarity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "causal_structure": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "character_agency": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "conflict_intensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "philosophical_integration": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "cinematic_potential": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "dialogue": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "pacing": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "originality": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "ending_payoff": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "additionalProperties": false
+    },
+    "scorecard_after": {
+      "type": "object",
+      "required": [
+        "premise_clarity",
+        "causal_structure",
+        "character_agency",
+        "conflict_intensity",
+        "philosophical_integration",
+        "cinematic_potential",
+        "dialogue",
+        "pacing",
+        "originality",
+        "ending_payoff"
+      ],
+      "properties": {
+        "premise_clarity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "causal_structure": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "character_agency": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "conflict_intensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "philosophical_integration": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "cinematic_potential": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "dialogue": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "pacing": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "originality": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "ending_payoff": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "additionalProperties": false
+    },
+    "change_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "category",
+          "before_issue",
+          "change",
+          "rationale"
+        ],
+        "properties": {
+          "scene_id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "before_issue": {
+            "type": "string"
+          },
+          "change": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "continuity_audit": {
+      "type": "object",
+      "required": [
+        "world_rules",
+        "knowledge_state",
+        "time",
+        "props_motifs"
+      ],
+      "properties": {
+        "world_rules": {
+          "enum": [
+            "pass",
+            "issues_fixed",
+            "issues_open"
+          ]
+        },
+        "knowledge_state": {
+          "enum": [
+            "pass",
+            "issues_fixed",
+            "issues_open"
+          ]
+        },
+        "time": {
+          "enum": [
+            "pass",
+            "issues_fixed",
+            "issues_open"
+          ]
+        },
+        "props_motifs": {
+          "enum": [
+            "pass",
+            "issues_fixed",
+            "issues_open"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "philosophy_audit": {
+      "type": "object",
+      "required": [
+        "source_boundary",
+        "embodiment",
+        "didacticism",
+        "meaning_drift"
+      ],
+      "properties": {
+        "source_boundary": {
+          "enum": [
+            "pass",
+            "issues_fixed",
+            "issues_open",
+            "not_applicable"
+          ]
+        },
+        "embodiment": {
+          "enum": [
+            "pass",
+            "issues_fixed",
+            "issues_open",
+            "not_applicable"
+          ]
+        },
+        "didacticism": {
+          "enum": [
+            "pass",
+            "issues_fixed",
+            "issues_open",
+            "not_applicable"
+          ]
+        },
+        "meaning_drift": {
+          "enum": [
+            "pass",
+            "issues_fixed",
+            "issues_open",
+            "not_applicable"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "unresolved_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "severity",
+          "issue",
+          "impact",
+          "recommended_action"
+        ],
+        "properties": {
+          "severity": {
+            "enum": [
+              "critical",
+              "major",
+              "minor"
+            ]
+          },
+          "issue": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "recommended_action": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "final_readiness": {
+      "enum": [
+        "ready_for_qa",
+        "conditional",
+        "not_ready"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

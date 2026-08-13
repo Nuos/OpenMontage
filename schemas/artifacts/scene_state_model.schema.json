@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scene State Model",
+  "type": "object",
+  "required": [
+    "version",
+    "scenes"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "world",
+          "subjects",
+          "geometry",
+          "spatial_graph",
+          "state_in",
+          "state_out"
+        ],
+        "properties": {
+          "scene_id": {
+            "type": "string"
+          },
+          "world": {
+            "type": "object"
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [],
+              "properties": {},
+              "additionalProperties": true
+            }
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [],
+              "properties": {},
+              "additionalProperties": true
+            }
+          },
+          "geometry": {
+            "type": "object"
+          },
+          "spatial_graph": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [],
+              "properties": {},
+              "additionalProperties": true
+            }
+          },
+          "materials": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [],
+              "properties": {},
+              "additionalProperties": true
+            }
+          },
+          "light_environment": {
+            "type": "object"
+          },
+          "atmosphere": {
+            "type": "object"
+          },
+          "state_in": {
+            "type": "object"
+          },
+          "state_out": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

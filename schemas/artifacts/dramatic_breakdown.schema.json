@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Dramatic Breakdown",
+  "type": "object",
+  "required": [
+    "version",
+    "scenes"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "objective",
+          "beats",
+          "state_in",
+          "state_out"
+        ],
+        "properties": {
+          "scene_id": {
+            "type": "string"
+          },
+          "objective": {
+            "type": "string"
+          },
+          "conflict": {
+            "type": "string"
+          },
+          "beats": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [],
+              "properties": {},
+              "additionalProperties": true
+            }
+          },
+          "turn": {
+            "type": "string"
+          },
+          "reveal": {
+            "type": "string"
+          },
+          "emotion_change": {
+            "type": "string"
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "spectacle_consequence": {
+            "type": "string"
+          },
+          "state_in": {
+            "type": "object"
+          },
+          "state_out": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

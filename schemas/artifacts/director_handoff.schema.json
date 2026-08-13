@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Director Handoff",
+  "type": "object",
+  "required": [
+    "version",
+    "locked_by_director",
+    "open_to_cinematography",
+    "artifact_refs"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "locked_by_director": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_to_cinematography": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [],
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "hero_shots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "artifact_refs": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

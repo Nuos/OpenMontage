@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/prompt_revision",
+  "title": "Prompt Revision",
+  "type": "object",
+  "required": ["version", "target_media", "canonical_tagged_prompt", "model_prompt", "change_log", "generation_executed"],
+  "properties": {
+    "version": {"type": "string", "const": "1.0"},
+    "target_media": {"type": "string", "enum": ["image", "video_clip"]},
+    "canonical_tagged_prompt": {"type": "string", "minLength": 1},
+    "model_prompt": {"type": "string", "minLength": 1},
+    "change_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["finding_id", "tag", "change"],
+        "properties": {
+          "finding_id": {"type": "string"},
+          "tag": {"type": "string"},
+          "change": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "generation_executed": {"type": "boolean", "const": false},
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": false
+}

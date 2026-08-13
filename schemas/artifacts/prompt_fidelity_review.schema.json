@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/prompt_fidelity_review",
+  "title": "Prompt Fidelity Review",
+  "type": "object",
+  "required": ["version", "decision", "round", "design_send_back", "dimensions", "revision_plan", "critical_count"],
+  "properties": {
+    "version": {"type": "string", "const": "1.0"},
+    "decision": {"type": "string", "enum": ["PASS", "REVISE", "PASS_WITH_WARNINGS"]},
+    "round": {"type": "integer", "minimum": 1, "maximum": 3},
+    "design_send_back": {"type": "boolean"},
+    "dimensions": {
+      "type": "object",
+      "required": ["coverage", "contradiction", "tag_integrity", "constraint_scope", "model_adaptation", "redundancy", "temporal_fidelity"],
+      "properties": {
+        "coverage": {"$ref": "#/$defs/dim"},
+        "contradiction": {"$ref": "#/$defs/dim"},
+        "tag_integrity": {"$ref": "#/$defs/dim"},
+        "constraint_scope": {"$ref": "#/$defs/dim"},
+        "model_adaptation": {"$ref": "#/$defs/dim"},
+        "redundancy": {"$ref": "#/$defs/dim"},
+        "temporal_fidelity": {"$ref": "#/$defs/dim"}
+      },
+      "additionalProperties": false
+    },
+    "revision_plan": {"type": "array", "items": {"type": "string"}},
+    "critical_count": {"type": "integer", "minimum": 0}
+  },
+  "$defs": {
+    "dim": {
+      "type": "object",
+      "required": ["status", "findings"],
+      "properties": {
+        "status": {"type": "string", "enum": ["pass", "revise", "fail", "not_applicable"]},
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "severity", "issue"],
+            "properties": {
+              "id": {"type": "string"},
+              "severity": {"type": "string", "enum": ["critical", "suggestion", "nitpick", "investigation"]},
+              "prompt_location": {"type": "string"},
+              "blueprint_source": {"type": "string"},
+              "issue": {"type": "string"},
+              "proposed_fix": {"type": "string"},
+              "proposed_change": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

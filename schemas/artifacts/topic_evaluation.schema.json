@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Topic Evaluation",
+  "type": "object",
+  "required": [
+    "version",
+    "topic_name",
+    "topic_type",
+    "admission",
+    "scores",
+    "risk",
+    "final_score",
+    "grade"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "topic_name": {
+      "type": "string"
+    },
+    "topic_type": {
+      "type": "string",
+      "enum": [
+        "news",
+        "gossip",
+        "leak",
+        "evergreen",
+        "analysis"
+      ]
+    },
+    "fact_level": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "NA"
+      ]
+    },
+    "admission": {
+      "type": "object",
+      "required": [
+        "passed",
+        "mode"
+      ],
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "controversy_analysis",
+            "reject"
+          ]
+        },
+        "veto_items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_gaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "scores": {
+      "type": "object"
+    },
+    "weights": {
+      "type": "object"
+    },
+    "base_score": {
+      "type": "number"
+    },
+    "evidence_coefficient": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "risk": {
+      "type": "object",
+      "required": [
+        "total"
+      ],
+      "properties": {
+        "total": {
+          "type": "number"
+        }
+      }
+    },
+    "final_score": {
+      "type": "number"
+    },
+    "grade": {
+      "type": "string",
+      "enum": [
+        "S",
+        "A",
+        "B",
+        "C",
+        "D",
+        "reject"
+      ]
+    },
+    "recommendation": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

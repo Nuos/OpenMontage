@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blocking Plan",
+  "type": "object",
+  "required": [
+    "version",
+    "scenes"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "beats"
+        ],
+        "properties": {
+          "scene_id": {
+            "type": "string"
+          },
+          "axis": {
+            "type": "string"
+          },
+          "beats": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [],
+              "properties": {},
+              "additionalProperties": true
+            }
+          },
+          "injury_continuity": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "prop_continuity": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

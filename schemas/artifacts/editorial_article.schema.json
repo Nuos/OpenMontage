@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Editorial Article",
+  "type": "object",
+  "required": [
+    "version",
+    "title",
+    "digest",
+    "body_markdown"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "title": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "digest": {
+      "type": "string"
+    },
+    "body_markdown": {
+      "type": "string"
+    },
+    "word_count": {
+      "type": "integer"
+    },
+    "dedup_report": {
+      "type": "object",
+      "required": [
+        "passed"
+      ],
+      "properties": {
+        "passed": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

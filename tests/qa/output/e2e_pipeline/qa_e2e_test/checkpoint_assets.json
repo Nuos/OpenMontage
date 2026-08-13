@@ -1,0 +1,101 @@
+{
+  "version": "1.0",
+  "project_id": "qa_e2e_test",
+  "pipeline_type": "animated-explainer",
+  "stage": "assets",
+  "status": "completed",
+  "timestamp": "2026-08-08T08:51:38.712553+00:00",
+  "checkpoint_policy": "guided",
+  "human_approval_required": true,
+  "human_approved": true,
+  "artifacts": {
+    "asset_manifest": {
+      "version": "1.0",
+      "assets": [
+        {
+          "id": "a_tts_s1_hook",
+          "type": "narration",
+          "path": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/tts_s1_hook.mp3",
+          "source_tool": "elevenlabs_tts",
+          "scene_id": "sc1"
+        },
+        {
+          "id": "a_img_sc1",
+          "type": "image",
+          "path": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/img_sc1.png",
+          "source_tool": "image_selector",
+          "scene_id": "sc1"
+        },
+        {
+          "id": "a_tts_s2_setup",
+          "type": "narration",
+          "path": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/tts_s2_setup.mp3",
+          "source_tool": "elevenlabs_tts",
+          "scene_id": "sc2"
+        },
+        {
+          "id": "a_img_sc2",
+          "type": "image",
+          "path": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/img_sc2.png",
+          "source_tool": "image_selector",
+          "scene_id": "sc2"
+        },
+        {
+          "id": "a_tts_s3_build",
+          "type": "narration",
+          "path": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/tts_s3_build.mp3",
+          "source_tool": "elevenlabs_tts",
+          "scene_id": "sc3"
+        },
+        {
+          "id": "a_img_sc3",
+          "type": "image",
+          "path": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/img_sc3.png",
+          "source_tool": "image_selector",
+          "scene_id": "sc3"
+        },
+        {
+          "id": "a_tts_s4_climax",
+          "type": "narration",
+          "path": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/tts_s4_climax.mp3",
+          "source_tool": "elevenlabs_tts",
+          "scene_id": "sc4"
+        },
+        {
+          "id": "a_img_sc4",
+          "type": "image",
+          "path": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/img_sc4.png",
+          "source_tool": "image_selector",
+          "scene_id": "sc4"
+        },
+        {
+          "id": "a_tts_s5_landing",
+          "type": "narration",
+          "path": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/tts_s5_landing.mp3",
+          "source_tool": "elevenlabs_tts",
+          "scene_id": "sc5"
+        },
+        {
+          "id": "a_img_sc5",
+          "type": "image",
+          "path": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/img_sc5.png",
+          "source_tool": "image_selector",
+          "scene_id": "sc5"
+        },
+        {
+          "id": "a_music",
+          "type": "music",
+          "path": "/Users/aufhebung/dev-workspace/openclaw-projects/OpenMontage/tests/qa/output/e2e_assets/music_bg.mp3",
+          "source_tool": "music_gen",
+          "scene_id": "sc1"
+        }
+      ],
+      "total_cost_usd": 0.0
+    }
+  },
+  "cost_snapshot": {
+    "total_spent_usd": 0.0,
+    "total_reserved_usd": 0,
+    "budget_remaining_usd": 5.0
+  }
+}

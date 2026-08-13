@@ -1,0 +1,179 @@
+name: script-to-video
+version: "1.0"
+description: >
+  Compile a user-supplied base script into a complete short video through the
+  deterministic 00-15 generation workflow, provider-aware execution, Gate
+  01/02/03 review, minimal repair, regression, composition, and archive.
+category: generated
+stability: beta
+default_checkpoint_policy: guided
+
+reference_input:
+  supported: true
+  analysis_depth: standard
+  analysis_tools: [video_analyzer, transcript_fetcher, video_downloader, scene_detect, frame_sampler]
+
+extensions:
+  custom_scripts: false
+  custom_playbooks: true
+  custom_skills: false
+  custom_tools: false
+
+required_skills:
+  - pipelines/script-to-video/workflow
+  - pipelines/script-to-video/executive-producer
+  - pipelines/script-to-video/idea-director
+  - pipelines/script-to-video/proposal-director
+  - pipelines/script-to-video/script-director
+  - pipelines/script-to-video/scene-director
+  - pipelines/script-to-video/asset-director
+  - pipelines/script-to-video/edit-director
+  - pipelines/script-to-video/compose-director
+  - pipelines/script-to-video/publish-director
+  - meta/reviewer
+  - meta/checkpoint-protocol
+  - meta/voice-performance-director
+
+orchestration:
+  mode: executive-producer
+  skill: pipelines/script-to-video/executive-producer
+  budget_default_usd: 5.00
+  max_revisions_per_stage: 3
+  max_send_backs: 3
+  max_wall_time_minutes: 120
+
+compatible_playbooks:
+  recommended: [clean-professional, premium-minimalist]
+  also_works: [flat-motion-graphics, minimalist-diagram, anime-ghibli]
+  custom_allowed: true
+
+stages:
+  - name: idea
+    skill: pipelines/script-to-video/idea-director
+    produces: [brief, generation_workflow]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Phase 00 provider documents are current and source-linked
+      - Phase 01 brief has no empty field that affects story, cost, model, safety, or delivery
+      - Secrets are environment-only and never copied into artifacts
+    success_criteria:
+      - Schema-valid brief and generation_workflow
+      - Phase 00 and Phase 01 are PASS
+
+  - name: proposal
+    skill: pipelines/script-to-video/proposal-director
+    required_artifacts_in: [brief, generation_workflow]
+    produces: [proposal_packet, decision_log, generation_workflow]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Provider menu reflects live registry status
+      - Preferred provider, model, sample path, cost, music, runtime, and authoring mode are explicit
+      - Remotion and HyperFrames were both presented when available
+    success_criteria:
+      - Schema-valid proposal_packet and decision_log
+      - User explicitly approved provider/model/runtime and sample plan
+
+  - name: script
+    skill: pipelines/script-to-video/script-director
+    required_artifacts_in: [brief, proposal_packet, generation_workflow]
+    produces: [script, generation_workflow]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Phase 02 L0-L2 semantics and character motivations are protected
+      - Base script meaning is preserved while timing becomes production-ready
+      - Audio, dialogue, narration, and subtitle intent are explicit
+    success_criteria:
+      - Schema-valid script
+      - Phase 02 is PASS with semantic protected fields recorded
+
+  - name: scene_plan
+    skill: pipelines/script-to-video/scene-director
+    required_artifacts_in: [script, proposal_packet, generation_workflow]
+    produces: [scene_plan, shot_contracts, generation_workflow]
+    tools_available: []
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Phases 03-07 all meet Exit Criteria
+      - Every shot has one main action, one main camera move, interfaces, references, and measurable acceptance checks
+      - Semantic readiness is PASS before prompts are compiled
+      - Per-shot provider routing uses live capabilities and a declared fallback that requires approval
+    success_criteria:
+      - Schema-valid scene_plan and shot_contracts
+      - Phases 03, 04, 05, 06, and 07 are PASS
+
+  - name: assets
+    skill: pipelines/script-to-video/asset-director
+    required_artifacts_in: [scene_plan, shot_contracts, proposal_packet, generation_workflow]
+    produces: [asset_manifest, gate_review, generation_workflow]
+    required_tools: [video_selector]
+    optional_tools: [image_selector, tts_selector, music_gen, frame_sampler, visual_qa]
+    tools_available: [video_selector, image_selector, tts_selector, music_gen, frame_sampler, visual_qa]
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Gate 01 passes before any corresponding video submission
+      - Payloads use current provider fields and save prompt/payload hashes
+      - Async IDs, status history, downloads, metadata, and retries are traceable
+      - A representative paid sample is approved before batch generation
+    success_criteria:
+      - Schema-valid asset_manifest and gate_review
+      - Phases 08, 09, and 10 are PASS
+      - Every generated shot has a Gate 01 PASS or a documented not-applicable reason
+
+  - name: edit
+    skill: pipelines/script-to-video/edit-director
+    required_artifacts_in: [scene_plan, shot_contracts, asset_manifest, gate_review, generation_workflow]
+    produces: [edit_decisions, gate_review, prompt_patch, generation_workflow]
+    tools_available: [frame_sampler, visual_qa, video_stitch, video_trimmer]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Gate 02 includes normal-speed and sampled/step-frame evidence
+      - Gate 03 declares transition type and validates persistent state vectors
+      - Repairs are minimal and preserve L0-L2 semantics
+      - Defect, new-defect, semantic, and continuity regression all pass
+    success_criteria:
+      - Schema-valid edit_decisions, gate_review, and prompt_patch
+      - Phases 11, 12, 13, and 14 are PASS
+      - No unresolved P0 or P1
+
+  - name: compose
+    skill: pipelines/script-to-video/compose-director
+    required_artifacts_in: [edit_decisions, asset_manifest, gate_review, generation_workflow]
+    produces: [render_report, final_review, generation_workflow]
+    required_tools: [video_compose, audio_mixer]
+    optional_tools: [video_stitch, subtitle_gen]
+    tools_available: [video_compose, hyperframes_compose, video_stitch, audio_mixer, subtitle_gen]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Only Gate-passed shot versions enter the final timeline
+      - render_runtime matches the approved decision without silent swap
+      - HyperFrames or Remotion validation succeeds when selected
+      - Final video is playable and meets delivery, audio, subtitle, continuity, and semantic contracts
+    success_criteria:
+      - Schema-valid render_report and final_review
+      - Phase 15 is PASS
+      - Final output exists and passes ffprobe validation
+
+  - name: publish
+    skill: pipelines/script-to-video/publish-director
+    required_artifacts_in: [render_report, final_review, generation_workflow]
+    produces: [publish_log]
+    tools_available: [export_bundle]
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Export excludes credentials and redacts sensitive provider response fields
+      - Archive contains prompts, payload hashes, IDs, gates, patches, regressions, and media provenance
+      - Published video is exactly the approved final render
+    success_criteria:
+      - Schema-valid publish_log
+      - Export bundle is complete, traceable, and secret-free

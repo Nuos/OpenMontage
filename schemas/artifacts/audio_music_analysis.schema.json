@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/audio_music_analysis",
+  "title": "audio_music_analysis",
+  "type": "object",
+  "required": [
+    "version",
+    "technical",
+    "segments",
+    "coverage"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "technical": {
+      "type": "object"
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "layers",
+          "evidence"
+        ],
+        "properties": {
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "bpm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "key_candidates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "instrumentation": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mood": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "narrative_function": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "object"
+          },
+          "confidence": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

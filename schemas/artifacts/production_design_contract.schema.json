@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Production Design Contract v2",
+  "type": "object",
+  "required": [
+    "version",
+    "world_identity",
+    "environments",
+    "architecture",
+    "terrain_vegetation",
+    "props",
+    "atmosphere",
+    "material_contract_ref",
+    "gate_status"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "world_identity": {
+      "type": "string"
+    },
+    "environments": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 1
+    },
+    "architecture": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 1
+    },
+    "terrain_vegetation": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 1
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "atmosphere": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "material_contract_ref": {
+      "type": "string"
+    },
+    "gate_status": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "REPAIR"
+      ]
+    },
+    "failures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

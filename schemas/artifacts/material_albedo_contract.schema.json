@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Material Albedo Contract v2",
+  "type": "object",
+  "required": [
+    "version",
+    "scene_scope",
+    "global_black_wash_forbidden",
+    "materials"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "scene_scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "global_black_wash_forbidden": {
+      "type": "boolean",
+      "const": true
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "material_id",
+          "object_id",
+          "material_class",
+          "base_color",
+          "roughness",
+          "condition",
+          "must_remain_readable_in_shadow",
+          "mood_may_override_albedo"
+        ],
+        "properties": {
+          "material_id": {
+            "type": "string"
+          },
+          "object_id": {
+            "type": "string"
+          },
+          "material_class": {
+            "type": "string"
+          },
+          "base_color": {
+            "type": "string"
+          },
+          "representative_srgb": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "roughness": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "reflectance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "opacity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "transmission": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "texture": {
+            "type": "string"
+          },
+          "texture_scale": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "must_remain_readable_in_shadow": {
+            "type": "boolean",
+            "const": true
+          },
+          "mood_may_override_albedo": {
+            "type": "boolean",
+            "const": false
+          },
+          "approved_silhouette_exception": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

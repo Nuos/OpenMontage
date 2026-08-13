@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lighting Plan v2",
+  "type": "object",
+  "required": [
+    "version",
+    "shots"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "shot_id",
+          "lighting_condition",
+          "sources",
+          "key_fill_strategy",
+          "shadow_direction",
+          "material_readability_targets",
+          "global_black_wash_forbidden"
+        ],
+        "properties": {
+          "shot_id": {
+            "type": "string"
+          },
+          "lighting_condition": {
+            "type": "string",
+            "enum": [
+              "day",
+              "dawn_dusk",
+              "night",
+              "interior_mixed",
+              "custom"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "source_id",
+                "source_type",
+                "direction",
+                "softness",
+                "color_temperature_family",
+                "relative_intensity"
+              ],
+              "properties": {
+                "source_id": {
+                  "type": "string"
+                },
+                "source_type": {
+                  "type": "string"
+                },
+                "direction": {
+                  "type": "string"
+                },
+                "softness": {
+                  "type": "string",
+                  "enum": [
+                    "hard",
+                    "medium",
+                    "soft",
+                    "diffuse"
+                  ]
+                },
+                "color_temperature_family": {
+                  "type": "string"
+                },
+                "relative_intensity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 10
+                },
+                "motivation": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "key_fill_strategy": {
+            "type": "string"
+          },
+          "shadow_direction": {
+            "type": "string"
+          },
+          "reflection_logic": {
+            "type": "string"
+          },
+          "approved_silhouette_regions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "material_readability_targets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "global_black_wash_forbidden": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false
+}

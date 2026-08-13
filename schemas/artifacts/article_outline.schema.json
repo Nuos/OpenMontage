@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Article Outline",
+  "type": "object",
+  "required": [
+    "version",
+    "modules"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "module_id",
+          "title",
+          "unique_function",
+          "reader_question",
+          "claim_ids",
+          "reader_state_change"
+        ],
+        "properties": {
+          "module_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "unique_function": {
+            "type": "string"
+          },
+          "reader_question": {
+            "type": "string"
+          },
+          "claim_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reader_state_change": {
+            "type": "string"
+          },
+          "visual_need": {
+            "type": "string",
+            "enum": [
+              "necessary",
+              "optional",
+              "none"
+            ]
+          },
+          "must_not_repeat": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

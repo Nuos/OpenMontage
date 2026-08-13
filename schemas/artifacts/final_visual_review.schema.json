@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Final Visual Review v2",
+  "type": "object",
+  "required": [
+    "version",
+    "gate_status",
+    "asset_results",
+    "unresolved_defects"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "gate_status": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "REPAIR"
+      ]
+    },
+    "asset_results": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 1
+    },
+    "unresolved_defects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "gate_status": {
+            "const": "PASS"
+          }
+        },
+        "required": [
+          "gate_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "unresolved_defects": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ]
+}

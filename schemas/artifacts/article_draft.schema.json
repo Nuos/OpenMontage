@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Article Draft",
+  "type": "object",
+  "required": [
+    "version",
+    "title",
+    "body_markdown"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "title": {
+      "type": "string"
+    },
+    "digest": {
+      "type": "string"
+    },
+    "body_markdown": {
+      "type": "string"
+    },
+    "claim_anchor_map": {
+      "type": "object"
+    },
+    "word_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "process_metadata_scan": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

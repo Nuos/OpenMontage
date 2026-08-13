@@ -1,0 +1,24 @@
+# Immutable clip review policy — Host-Agent protocol (policy_id: clip-review-v1)
+#
+# This policy is the Kernel's, not the host agent's. The host may NOT lower
+# thresholds, raise revision limits, or skip review cycles via tool calls or
+# prompt text (agent_overrides_allowed: false). It governs the composite
+# per-shot generate -> review -> revise -> regenerate loop that formal
+# generated clips must pass before they may enter an asset manifest.
+#
+# Source: AIMontage Host-Agent-first protocol design (templates/clip-review-policy.yaml).
+
+policy_id: clip-review-v1
+protocol_version: "1.0"
+mode: generate-review-revise-regenerate
+scope: per_shot
+review_timing: immediately_after_each_generated_clip
+max_prompt_revision_cycles_per_shot: 4
+initial_generation_counts_as_revision_cycle: false
+max_total_generation_attempts_per_shot: 5
+review_model: ollama:minicpm-v4.6
+alignment_threshold: 0.86
+preserve_passed_shots: true
+advance_only_after_review_pass: true
+on_limit_exhausted: blocked_requires_human
+agent_overrides_allowed: false

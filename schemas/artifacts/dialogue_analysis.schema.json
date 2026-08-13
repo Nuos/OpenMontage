@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/dialogue_analysis",
+  "title": "dialogue_analysis",
+  "type": "object",
+  "required": [
+    "version",
+    "segments",
+    "speakers",
+    "classic_line_candidates"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "speaker_id",
+          "raw_text",
+          "normalized_text",
+          "confidence"
+        ],
+        "properties": {
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "speaker_id": {
+            "type": "string"
+          },
+          "raw_text": {
+            "type": "string"
+          },
+          "normalized_text": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number"
+          },
+          "speech_act": {
+            "type": "string"
+          },
+          "plot_function": {
+            "type": "string"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "speakers": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "classic_line_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

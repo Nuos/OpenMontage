@@ -1,0 +1,6 @@
+{
+  "tests/contracts/test_runtime_presentation_contract.py::test_planning_skill_mentions_runtime_contract[video-analysis-assets]": true,
+  "tests/contracts/test_runtime_presentation_contract.py::test_planning_skill_mentions_runtime_contract[wechat-article]": true,
+  "tests/contracts/test_director_cinematography_pipelines.py::test_director_pipeline_contract": true,
+  "tests/contracts/test_director_cinematography_pipelines.py::test_overlap_is_shared_single_source": true
+}

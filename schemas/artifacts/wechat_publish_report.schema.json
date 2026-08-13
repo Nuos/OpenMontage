@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WeChat Publish Report",
+  "type": "object",
+  "required": [
+    "version",
+    "status",
+    "publish_id",
+    "verification"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "published",
+        "terminal_failed",
+        "pending"
+      ]
+    },
+    "publish_id": {
+      "type": "string"
+    },
+    "article_id": {
+      "type": "string"
+    },
+    "article_url": {
+      "type": "string"
+    },
+    "verification": {
+      "type": "object"
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "secret_redaction_passed": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": true
+}

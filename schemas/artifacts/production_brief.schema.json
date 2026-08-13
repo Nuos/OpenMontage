@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Production Brief v2",
+  "type": "object",
+  "required": [
+    "version",
+    "project",
+    "story_goal",
+    "hard_locks",
+    "visual_medium",
+    "natural_albedo_preservation_required",
+    "illustration_concept_art_forbidden"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "project": {
+      "type": "string"
+    },
+    "story_goal": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string"
+    },
+    "runtime_seconds": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "aspect_ratio": {
+      "type": "string"
+    },
+    "visual_medium": {
+      "type": "string",
+      "enum": [
+        "live_action",
+        "photorealistic",
+        "stylized",
+        "mixed"
+      ]
+    },
+    "real_human_actors_required": {
+      "type": "boolean"
+    },
+    "physical_materials_required": {
+      "type": "boolean"
+    },
+    "natural_albedo_preservation_required": {
+      "type": "boolean"
+    },
+    "illustration_concept_art_forbidden": {
+      "type": "boolean"
+    },
+    "source_material": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "hard_locks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "forbidden_changes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reference_roles": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "technical_assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "visual_medium": {
+            "const": "live_action"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "real_human_actors_required",
+          "physical_materials_required"
+        ],
+        "properties": {
+          "real_human_actors_required": {
+            "const": true
+          },
+          "physical_materials_required": {
+            "const": true
+          },
+          "natural_albedo_preservation_required": {
+            "const": true
+          },
+          "illustration_concept_art_forbidden": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}

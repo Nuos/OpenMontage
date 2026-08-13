@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/story_bible",
+  "title": "Story Bible",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "approved_direction_summary",
+    "logline",
+    "thematic_question",
+    "characters",
+    "opposition",
+    "world_rules",
+    "philosophy_mechanism",
+    "motif_system",
+    "tone_contract",
+    "escalation_rules",
+    "ending_promise",
+    "constraint_ledger",
+    "assumptions",
+    "deviation_report"
+  ],
+  "properties": {
+    "version": {
+      "const": "2.0"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "approved_direction_summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "logline": {
+      "type": "string"
+    },
+    "thematic_question": {
+      "type": "string"
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "function",
+          "desire",
+          "need",
+          "contradiction",
+          "agency_rule",
+          "arc"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "function": {
+            "type": "string"
+          },
+          "desire": {
+            "type": "string"
+          },
+          "need": {
+            "type": "string"
+          },
+          "contradiction": {
+            "type": "string"
+          },
+          "agency_rule": {
+            "type": "string"
+          },
+          "arc": {
+            "type": "string"
+          },
+          "relationships": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "opposition": {
+      "type": "object",
+      "required": [
+        "type",
+        "description",
+        "pressure_mechanism",
+        "escalation_rule"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "person",
+            "system",
+            "environment",
+            "self",
+            "metaphysical",
+            "mixed"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "pressure_mechanism": {
+          "type": "string"
+        },
+        "escalation_rule": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "world_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rule",
+          "dramatic_consequence",
+          "violation_consequence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string"
+          },
+          "dramatic_consequence": {
+            "type": "string"
+          },
+          "violation_consequence": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "philosophy_mechanism": {
+      "type": "object",
+      "required": [
+        "applicable",
+        "source_proposition",
+        "embodied_mechanics",
+        "forbidden_shortcuts"
+      ],
+      "properties": {
+        "applicable": {
+          "type": "boolean"
+        },
+        "source_proposition": {
+          "type": "string"
+        },
+        "embodied_mechanics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "forbidden_shortcuts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "motif_system": {
+      "type": "object",
+      "required": [
+        "visual",
+        "sound",
+        "object",
+        "space"
+      ],
+      "properties": {
+        "visual": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "sound": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "object": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "space": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "tone_contract": {
+      "type": "object",
+      "required": [
+        "genre",
+        "tone",
+        "do",
+        "avoid"
+      ],
+      "properties": {
+        "genre": {
+          "type": "string"
+        },
+        "tone": {
+          "type": "string"
+        },
+        "do": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "avoid": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "escalation_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "ending_promise": {
+      "type": "string",
+      "minLength": 1
+    },
+    "constraint_ledger": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "constraint_id",
+          "text",
+          "status",
+          "implementation"
+        ],
+        "properties": {
+          "constraint_id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "immutable",
+              "preference",
+              "approved_default",
+              "rejected_default"
+            ]
+          },
+          "implementation": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "deviation_report": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from_approved",
+          "to_new",
+          "reason",
+          "user_visibility"
+        ],
+        "properties": {
+          "from_approved": {
+            "type": "string"
+          },
+          "to_new": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "user_visibility": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

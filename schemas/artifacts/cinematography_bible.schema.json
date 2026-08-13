@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cinematography Bible",
+  "type": "object",
+  "required": [
+    "version",
+    "aspect_ratio",
+    "lens_philosophy",
+    "lighting_philosophy",
+    "color_strategy"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "aspect_ratio": {
+      "type": "string"
+    },
+    "capture_format": {
+      "type": "string"
+    },
+    "depth_strategy": {
+      "type": "string"
+    },
+    "lens_philosophy": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "camera_height_philosophy": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contrast_strategy": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "color_strategy": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "texture_strategy": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "atmosphere_strategy": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "lighting_philosophy": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "movement_philosophy": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dramatic_exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [],
+        "properties": {},
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

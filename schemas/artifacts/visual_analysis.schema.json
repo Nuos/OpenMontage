@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/visual_analysis",
+  "title": "visual_analysis",
+  "type": "object",
+  "required": [
+    "version",
+    "backend",
+    "scenes",
+    "characters",
+    "locations",
+    "uncertainties"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "backend": {
+      "type": "object"
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scene_id",
+          "start",
+          "end",
+          "five_aspects",
+          "evidence_refs"
+        ],
+        "properties": {
+          "scene_id": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number"
+          },
+          "end": {
+            "type": "number"
+          },
+          "five_aspects": {
+            "type": "object",
+            "required": [
+              "subject",
+              "subject_motion",
+              "scene",
+              "spatial_framing",
+              "camera"
+            ]
+          },
+          "observed_facts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "interpretations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

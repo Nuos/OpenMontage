@@ -1,0 +1,95 @@
+{
+  "version": "1.0",
+  "project_id": "qa_e2e_test",
+  "pipeline_type": "animated-explainer",
+  "stage": "script",
+  "status": "completed",
+  "timestamp": "2026-08-08T08:51:37.731694+00:00",
+  "checkpoint_policy": "guided",
+  "human_approval_required": true,
+  "human_approved": true,
+  "artifacts": {
+    "script": {
+      "version": "1.0",
+      "title": "AI Video Production in 60 Seconds",
+      "total_duration_seconds": 60,
+      "sections": [
+        {
+          "id": "s1_hook",
+          "label": "Hook",
+          "text": "What if creating a professional video took less time than making your morning coffee?",
+          "start_seconds": 0,
+          "end_seconds": 8,
+          "speaker_directions": "Confident, engaging tone",
+          "enhancement_cues": [
+            {
+              "type": "overlay",
+              "description": "Visual for Hook section",
+              "timestamp_seconds": 2
+            }
+          ]
+        },
+        {
+          "id": "s2_setup",
+          "label": "Setup",
+          "text": "Traditional video production involves scripting, filming, editing, and post-production. It takes days, sometimes weeks.",
+          "start_seconds": 8,
+          "end_seconds": 20,
+          "speaker_directions": "Confident, engaging tone",
+          "enhancement_cues": [
+            {
+              "type": "overlay",
+              "description": "Visual for Setup section",
+              "timestamp_seconds": 10
+            }
+          ]
+        },
+        {
+          "id": "s3_build",
+          "label": "Build",
+          "text": "Now imagine an AI that handles all of that. You type a topic, and it writes the script, generates visuals, creates narration, mixes audio, and delivers a finished video.",
+          "start_seconds": 20,
+          "end_seconds": 38,
+          "speaker_directions": "Confident, engaging tone",
+          "enhancement_cues": [
+            {
+              "type": "overlay",
+              "description": "Visual for Build section",
+              "timestamp_seconds": 22
+            }
+          ]
+        },
+        {
+          "id": "s4_climax",
+          "label": "Climax",
+          "text": "This is not science fiction. OpenMontage is an open-source platform that orchestrates AI tools into a complete video pipeline.",
+          "start_seconds": 38,
+          "end_seconds": 50,
+          "speaker_directions": "Confident, engaging tone",
+          "enhancement_cues": [
+            {
+              "type": "overlay",
+              "description": "Visual for Climax section",
+              "timestamp_seconds": 40
+            }
+          ]
+        },
+        {
+          "id": "s5_landing",
+          "label": "Landing",
+          "text": "The future of video creation is open, automated, and available right now. Try it yourself.",
+          "start_seconds": 50,
+          "end_seconds": 60,
+          "speaker_directions": "Confident, engaging tone",
+          "enhancement_cues": [
+            {
+              "type": "overlay",
+              "description": "Visual for Landing section",
+              "timestamp_seconds": 52
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

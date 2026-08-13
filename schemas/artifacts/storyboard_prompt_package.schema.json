@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Storyboard Prompt Package v2",
+  "type": "object",
+  "required": [
+    "version",
+    "preflight_gate_status",
+    "visual_reality_gate_status",
+    "shots"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "preflight_gate_status": {
+      "type": "string",
+      "const": "PASS"
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "shot_id",
+          "positive_prompt",
+          "negative_prompt",
+          "inherited_locks"
+        ],
+        "properties": {
+          "shot_id": {
+            "type": "string"
+          },
+          "positive_prompt": {
+            "type": "string"
+          },
+          "negative_prompt": {
+            "type": "string"
+          },
+          "inherited_locks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "video_motion_contract": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "visual_reality_gate_status": {
+      "type": "string",
+      "const": "PASS"
+    }
+  },
+  "additionalProperties": false
+}

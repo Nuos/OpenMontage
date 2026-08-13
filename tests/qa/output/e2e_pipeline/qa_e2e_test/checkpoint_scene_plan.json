@@ -1,0 +1,119 @@
+{
+  "version": "1.0",
+  "project_id": "qa_e2e_test",
+  "pipeline_type": "animated-explainer",
+  "stage": "scene_plan",
+  "status": "completed",
+  "timestamp": "2026-08-08T08:51:37.798174+00:00",
+  "checkpoint_policy": "guided",
+  "human_approval_required": true,
+  "human_approved": true,
+  "artifacts": {
+    "scene_plan": {
+      "version": "1.0",
+      "style_playbook": "clean-professional",
+      "scenes": [
+        {
+          "id": "sc1",
+          "type": "text_card",
+          "description": "Scene for Hook section",
+          "start_seconds": 0,
+          "end_seconds": 8,
+          "script_section_id": "s1_hook",
+          "required_assets": [
+            {
+              "type": "narration",
+              "description": "TTS narration for Hook",
+              "source": "generate"
+            },
+            {
+              "type": "image",
+              "description": "Visual for Hook",
+              "source": "generate"
+            }
+          ]
+        },
+        {
+          "id": "sc2",
+          "type": "diagram",
+          "description": "Scene for Setup section",
+          "start_seconds": 8,
+          "end_seconds": 20,
+          "script_section_id": "s2_setup",
+          "required_assets": [
+            {
+              "type": "narration",
+              "description": "TTS narration for Setup",
+              "source": "generate"
+            },
+            {
+              "type": "image",
+              "description": "Visual for Setup",
+              "source": "generate"
+            }
+          ]
+        },
+        {
+          "id": "sc3",
+          "type": "animation",
+          "description": "Scene for Build section",
+          "start_seconds": 20,
+          "end_seconds": 38,
+          "script_section_id": "s3_build",
+          "required_assets": [
+            {
+              "type": "narration",
+              "description": "TTS narration for Build",
+              "source": "generate"
+            },
+            {
+              "type": "image",
+              "description": "Visual for Build",
+              "source": "generate"
+            }
+          ]
+        },
+        {
+          "id": "sc4",
+          "type": "generated",
+          "description": "Scene for Climax section",
+          "start_seconds": 38,
+          "end_seconds": 50,
+          "script_section_id": "s4_climax",
+          "required_assets": [
+            {
+              "type": "narration",
+              "description": "TTS narration for Climax",
+              "source": "generate"
+            },
+            {
+              "type": "image",
+              "description": "Visual for Climax",
+              "source": "generate"
+            }
+          ]
+        },
+        {
+          "id": "sc5",
+          "type": "text_card",
+          "description": "Scene for Landing section",
+          "start_seconds": 50,
+          "end_seconds": 60,
+          "script_section_id": "s5_landing",
+          "required_assets": [
+            {
+              "type": "narration",
+              "description": "TTS narration for Landing",
+              "source": "generate"
+            },
+            {
+              "type": "image",
+              "description": "Visual for Landing",
+              "source": "generate"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

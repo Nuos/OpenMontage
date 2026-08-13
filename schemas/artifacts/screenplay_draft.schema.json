@@ -1,0 +1,471 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/screenplay_draft",
+  "title": "Screenplay Draft",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "title",
+    "format",
+    "target_runtime_minutes",
+    "estimated_runtime_minutes",
+    "logline",
+    "characters",
+    "scenes",
+    "traceability",
+    "unresolved_issues"
+  ],
+  "properties": {
+    "version": {
+      "const": "2.0"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "format": {
+      "enum": [
+        "short_film",
+        "episode",
+        "feature",
+        "web_short",
+        "screenplay_only",
+        "other"
+      ]
+    },
+    "target_runtime_minutes": {
+      "type": "number",
+      "minimum": 0.1
+    },
+    "estimated_runtime_minutes": {
+      "type": "number",
+      "minimum": 0.1
+    },
+    "logline": {
+      "type": "string"
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "beat_refs",
+          "slugline",
+          "characters",
+          "scene_objective",
+          "conflict_pressure",
+          "turn",
+          "consequence",
+          "blocks",
+          "knowledge_state_changes",
+          "constraint_refs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "beat_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "slugline": {
+            "type": "object",
+            "required": [
+              "int_ext",
+              "location",
+              "time"
+            ],
+            "properties": {
+              "int_ext": {
+                "enum": [
+                  "INT",
+                  "EXT",
+                  "INT/EXT",
+                  "EXT/INT"
+                ]
+              },
+              "location": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "characters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          },
+          "scene_objective": {
+            "type": "string"
+          },
+          "conflict_pressure": {
+            "type": "string"
+          },
+          "turn": {
+            "type": "string"
+          },
+          "consequence": {
+            "type": "string"
+          },
+          "blocks": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/action"
+                },
+                {
+                  "$ref": "#/$defs/dialogue"
+                },
+                {
+                  "$ref": "#/$defs/sound"
+                },
+                {
+                  "$ref": "#/$defs/silence"
+                },
+                {
+                  "$ref": "#/$defs/transition"
+                },
+                {
+                  "$ref": "#/$defs/super"
+                },
+                {
+                  "$ref": "#/$defs/insert"
+                },
+                {
+                  "$ref": "#/$defs/shot"
+                }
+              ]
+            }
+          },
+          "knowledge_state_changes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          },
+          "motif_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          },
+          "constraint_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "traceability": {
+      "type": "object",
+      "required": [
+        "architecture_coverage",
+        "constraint_coverage",
+        "philosophy_coverage"
+      ],
+      "properties": {
+        "architecture_coverage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "beat_id",
+              "scene_ids"
+            ],
+            "properties": {
+              "beat_id": {
+                "type": "string"
+              },
+              "scene_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "constraint_coverage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "constraint_id",
+              "scene_ids",
+              "implementation"
+            ],
+            "properties": {
+              "constraint_id": {
+                "type": "string"
+              },
+              "scene_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 0
+              },
+              "implementation": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "philosophy_coverage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "concept_or_movement",
+              "scene_ids",
+              "embodiment"
+            ],
+            "properties": {
+              "concept_or_movement": {
+                "type": "string"
+              },
+              "scene_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 0
+              },
+              "embodiment": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "unresolved_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "severity",
+          "issue",
+          "scene_ids"
+        ],
+        "properties": {
+          "severity": {
+            "enum": [
+              "critical",
+              "major",
+              "minor"
+            ]
+          },
+          "issue": {
+            "type": "string"
+          },
+          "scene_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "action": {
+      "type": "object",
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "action"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "dialogue": {
+      "type": "object",
+      "required": [
+        "type",
+        "character",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "dialogue"
+        },
+        "character": {
+          "type": "string"
+        },
+        "parenthetical": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "sound": {
+      "type": "object",
+      "required": [
+        "type",
+        "text",
+        "diegetic"
+      ],
+      "properties": {
+        "type": {
+          "const": "sound"
+        },
+        "text": {
+          "type": "string"
+        },
+        "diegetic": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "silence": {
+      "type": "object",
+      "required": [
+        "type",
+        "dramatic_function"
+      ],
+      "properties": {
+        "type": {
+          "const": "silence"
+        },
+        "duration_hint_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "dramatic_function": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "transition": {
+      "type": "object",
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "transition"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "super": {
+      "type": "object",
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "super"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "insert": {
+      "type": "object",
+      "required": [
+        "type",
+        "text"
+      ],
+      "properties": {
+        "type": {
+          "const": "insert"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "shot": {
+      "type": "object",
+      "required": [
+        "type",
+        "text",
+        "justification"
+      ],
+      "properties": {
+        "type": {
+          "const": "shot"
+        },
+        "text": {
+          "type": "string"
+        },
+        "justification": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/visual_prompt_brief",
+  "title": "Visual Prompt Brief",
+  "type": "object",
+  "required": ["version", "target_media", "source_text", "user_intent", "fixed_requirements", "flexible_requirements", "avoid_requirements", "uncertainties"],
+  "properties": {
+    "version": {"type": "string", "const": "1.0"},
+    "target_media": {"type": "string", "enum": ["image", "video_clip"]},
+    "source_text": {"type": "string", "minLength": 1},
+    "user_intent": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "fixed_requirements": {"type": "array", "items": {"type": "string"}},
+    "flexible_requirements": {"type": "array", "items": {"type": "string"}},
+    "avoid_requirements": {"type": "array", "items": {"type": "string"}},
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role"],
+        "properties": {
+          "id": {"type": "string"},
+          "description": {"type": "string"},
+          "role": {"type": "array", "items": {"type": "string", "enum": ["identity", "costume", "environment", "pose", "composition", "lighting", "palette", "material", "style", "motion", "other"]}, "minItems": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "output_preferences": {
+      "type": "object",
+      "properties": {
+        "target_model": {"type": "string"},
+        "aspect_ratio": {"type": "string"},
+        "duration_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "prompt_language": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "uncertainties": {"type": "array", "items": {"type": "string"}},
+    "metadata": {"type": "object"}
+  },
+  "additionalProperties": false
+}

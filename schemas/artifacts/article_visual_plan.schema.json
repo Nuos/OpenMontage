@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Article Visual Plan",
+  "type": "object",
+  "required": [
+    "version",
+    "cover",
+    "illustrations"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "cover": {
+      "type": "object",
+      "required": [
+        "aspect_ratio",
+        "status"
+      ],
+      "properties": {
+        "aspect_ratio": {
+          "type": "string",
+          "const": "4:3"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "concept",
+            "ready",
+            "approved"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "prompt_direction": {
+          "type": "string"
+        },
+        "provenance": {
+          "type": "string"
+        }
+      }
+    },
+    "illustrations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

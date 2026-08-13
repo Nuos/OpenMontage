@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Directorial Concept",
+  "type": "object",
+  "required": [
+    "version",
+    "central_proposition",
+    "performance_rules",
+    "staging_rules",
+    "reveal_rules"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "central_proposition": {
+      "type": "string"
+    },
+    "viewer_position": {
+      "type": "string"
+    },
+    "tone": {
+      "type": "string"
+    },
+    "performance_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "staging_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "spectacle_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reveal_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rhythm_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sound_intent": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "visual_motifs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "forbidden_shortcuts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,604 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/creative_proposal",
+  "title": "Creative Proposal",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "mode",
+    "diagnosis",
+    "missing_information",
+    "invariant_elements",
+    "safe_to_change",
+    "method_suggestions",
+    "directions",
+    "recommendation",
+    "required_user_decisions",
+    "approval"
+  ],
+  "properties": {
+    "version": {
+      "const": "2.0"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "clarification_required",
+        "proposal_ready"
+      ]
+    },
+    "diagnosis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "missing_information": {
+      "type": "object",
+      "required": [
+        "blocking",
+        "recommended",
+        "optional"
+      ],
+      "properties": {
+        "blocking": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "question",
+              "why_needed",
+              "proceed_without"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "why_needed": {
+                "type": "string",
+                "minLength": 1
+              },
+              "default": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "proceed_without": {
+                "type": "boolean"
+              },
+              "impact_if_defaulted": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "recommended": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "question",
+              "why_needed",
+              "proceed_without"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "why_needed": {
+                "type": "string",
+                "minLength": 1
+              },
+              "default": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "proceed_without": {
+                "type": "boolean"
+              },
+              "impact_if_defaulted": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "optional": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "question",
+              "why_needed",
+              "proceed_without"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "why_needed": {
+                "type": "string",
+                "minLength": 1
+              },
+              "default": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "proceed_without": {
+                "type": "boolean"
+              },
+              "impact_if_defaulted": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "invariant_elements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "safe_to_change": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "method_suggestions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "method",
+          "fit",
+          "limitation"
+        ],
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "fit": {
+            "type": "string"
+          },
+          "limitation": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "directions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "core_method",
+          "premise_transformation",
+          "protagonist_model",
+          "conflict_engine",
+          "pov",
+          "setting_ontology",
+          "temporal_structure",
+          "ending_logic",
+          "tone",
+          "dramatic_mechanism",
+          "cinematic_mechanism",
+          "advantages",
+          "tradeoffs",
+          "fidelity_risk",
+          "originality_risk",
+          "feasibility_score"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "core_method": {
+            "type": "string"
+          },
+          "premise_transformation": {
+            "type": "string"
+          },
+          "protagonist_model": {
+            "type": "string"
+          },
+          "conflict_engine": {
+            "type": "string"
+          },
+          "pov": {
+            "type": "string"
+          },
+          "setting_ontology": {
+            "type": "string"
+          },
+          "temporal_structure": {
+            "type": "string"
+          },
+          "ending_logic": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string"
+          },
+          "dramatic_mechanism": {
+            "type": "string"
+          },
+          "cinematic_mechanism": {
+            "type": "string"
+          },
+          "advantages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "tradeoffs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "fidelity_risk": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "originality_risk": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "feasibility_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "required": [
+        "direction_id",
+        "rationale",
+        "confidence"
+      ],
+      "properties": {
+        "direction_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "required_user_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "prompt",
+          "blocking",
+          "options",
+          "default"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "blocking": {
+            "type": "boolean"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          },
+          "default": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": [
+        "status",
+        "selection_mode",
+        "selected_direction_ids",
+        "canonical_direction_summary",
+        "user_modifications",
+        "new_constraints",
+        "accepted_defaults",
+        "rejected_defaults",
+        "approval_evidence"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "approved",
+            "revise"
+          ]
+        },
+        "selection_mode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "single",
+            "mixed",
+            "custom",
+            null
+          ]
+        },
+        "selected_direction_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "canonical_direction_summary": {
+          "type": "string"
+        },
+        "user_modifications": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "new_constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "text",
+              "strength",
+              "origin"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "strength": {
+                "enum": [
+                  "immutable",
+                  "preference",
+                  "open_choice"
+                ]
+              },
+              "origin": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "accepted_defaults": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "rejected_defaults": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 0
+        },
+        "approval_evidence": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "proposal_ready"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "directions": {
+            "minItems": 3
+          }
+        },
+        "required": [
+          "directions"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "clarification_required"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "directions": {
+            "maxItems": 0
+          },
+          "recommendation": {
+            "properties": {
+              "direction_id": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "selection_mode": {
+                "type": "string"
+              },
+              "canonical_direction_summary": {
+                "minLength": 1
+              },
+              "approval_evidence": {
+                "minLength": 1
+              }
+            },
+            "required": [
+              "selection_mode",
+              "canonical_direction_summary",
+              "approval_evidence"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              },
+              "selection_mode": {
+                "const": "single"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "selected_direction_ids": {
+                "minItems": 1,
+                "maxItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              },
+              "selection_mode": {
+                "const": "mixed"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approval": {
+            "properties": {
+              "selected_direction_ids": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

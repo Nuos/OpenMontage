@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/shot_contracts",
+  "title": "Shot contracts",
+  "type": "object",
+  "required": ["version", "project_id", "shots"],
+  "properties": {
+    "version": {"type": "string"},
+    "project_id": {"type": "string"},
+    "shots": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/shot"}}
+  },
+  "$defs": {
+    "shot": {
+      "type": "object",
+      "required": ["shot_id", "shot_function", "theme_lock_refs", "start_state", "main_action", "end_state", "fixed_variables", "allowed_changes", "forbidden_changes", "camera", "previous_interface", "next_interface", "acceptance_thresholds"],
+      "properties": {
+        "shot_id": {"type": "string", "minLength": 1},
+        "shot_function": {"type": "string", "minLength": 1},
+        "theme_lock_refs": {"type": "array", "items": {"type": "string"}},
+        "start_state": {"type": "object"},
+        "main_action": {"type": "object", "required": ["actor_id", "direction", "range", "speed", "count"], "properties": {"actor_id": {"type": "string"}, "body_part": {"type": "string"}, "direction": {"type": "string"}, "range": {"type": "string"}, "speed": {"type": "string"}, "count": {"type": "integer", "minimum": 1, "maximum": 1}}, "additionalProperties": true},
+        "end_state": {"type": "object"},
+        "fixed_variables": {"type": "array", "items": {"type": "string"}},
+        "allowed_changes": {"type": "array", "items": {"type": "string"}},
+        "forbidden_changes": {"type": "array", "items": {"type": "string"}},
+        "camera": {"type": "object", "required": ["movement"], "properties": {"shot_size": {"type": "string"}, "axis": {"type": "string"}, "movement": {"type": "string"}}, "additionalProperties": true},
+        "previous_interface": {"type": "object"},
+        "next_interface": {"type": "object"},
+        "acceptance_thresholds": {"type": "object"},
+        "reference_roles": {"type": "array", "items": {"type": "object"}}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

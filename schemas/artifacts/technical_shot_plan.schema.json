@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Technical Shot Plan",
+  "type": "object",
+  "required": [
+    "version",
+    "shots"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "shot_id",
+          "shot_intent_ref",
+          "camera",
+          "lighting",
+          "exposure_color",
+          "movement"
+        ],
+        "properties": {
+          "shot_id": {
+            "type": "string"
+          },
+          "shot_intent_ref": {
+            "type": "string"
+          },
+          "camera": {
+            "type": "object"
+          },
+          "lighting": {
+            "type": "object"
+          },
+          "exposure_color": {
+            "type": "object"
+          },
+          "movement": {
+            "type": "object"
+          },
+          "material_visibility": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "atmosphere": {
+            "type": "object"
+          },
+          "blocking_constraints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "start_state": {
+            "type": "object"
+          },
+          "end_state": {
+            "type": "object"
+          },
+          "continuity_locks": {
+            "type": "object"
+          },
+          "generation_risks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [],
+              "properties": {},
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

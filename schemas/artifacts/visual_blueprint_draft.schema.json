@@ -1,0 +1,537 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/visual_blueprint_draft",
+  "title": "Visual Blueprint Draft",
+  "type": "object",
+  "required": [
+    "version",
+    "target_media",
+    "narrative",
+    "composition",
+    "spatial_geometry",
+    "camera",
+    "lens_optics",
+    "focus_depth",
+    "lighting_exposure",
+    "materials_texture",
+    "color",
+    "subject_staging",
+    "environment_atmosphere",
+    "constraints",
+    "temporal",
+    "assumptions"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "target_media": {
+      "type": "string",
+      "enum": [
+        "image",
+        "video_clip"
+      ]
+    },
+    "narrative": {
+      "type": "object",
+      "required": [
+        "status",
+        "decisions"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "defined",
+            "not_applicable"
+          ]
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "composition": {
+      "type": "object",
+      "required": [
+        "status",
+        "decisions"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "defined",
+            "not_applicable"
+          ]
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "spatial_geometry": {
+      "type": "object",
+      "required": [
+        "status",
+        "decisions"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "defined",
+            "not_applicable"
+          ]
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "camera": {
+      "type": "object",
+      "required": [
+        "status",
+        "decisions"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "defined",
+            "not_applicable"
+          ]
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "lens_optics": {
+      "type": "object",
+      "required": [
+        "status",
+        "decisions"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "defined",
+            "not_applicable"
+          ]
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "focus_depth": {
+      "type": "object",
+      "required": [
+        "status",
+        "decisions"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "defined",
+            "not_applicable"
+          ]
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "lighting_exposure": {
+      "type": "object",
+      "required": [
+        "status",
+        "decisions"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "defined",
+            "not_applicable"
+          ]
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "materials_texture": {
+      "type": "object",
+      "required": [
+        "status",
+        "decisions"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "defined",
+            "not_applicable"
+          ]
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "color": {
+      "type": "object",
+      "required": [
+        "status",
+        "decisions"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "defined",
+            "not_applicable"
+          ]
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "subject_staging": {
+      "type": "object",
+      "required": [
+        "status",
+        "decisions"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "defined",
+            "not_applicable"
+          ]
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "environment_atmosphere": {
+      "type": "object",
+      "required": [
+        "status",
+        "decisions"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "defined",
+            "not_applicable"
+          ]
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "constraints": {
+      "type": "object",
+      "required": [
+        "status",
+        "decisions"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "defined",
+            "not_applicable"
+          ]
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rationale": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "locks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "temporal": {
+      "type": "object",
+      "required": [
+        "enabled"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "duration_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "start_frame": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "middle_frame": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "end_frame": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "camera_motion": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "subject_motion": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dynamic_composition": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "focus_choreography": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "continuity": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "forbidden_motion": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

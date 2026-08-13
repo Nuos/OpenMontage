@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cinematography Handoff",
+  "type": "object",
+  "required": [
+    "version",
+    "locked_technical_decisions",
+    "artifact_refs"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "locked_technical_decisions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "test_backed_recommendations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "movement_limits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "continuity_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provider_runtime_assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolved_tradeoffs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [],
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "artifact_refs": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

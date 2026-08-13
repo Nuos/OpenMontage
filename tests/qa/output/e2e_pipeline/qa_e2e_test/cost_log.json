@@ -1,0 +1,21 @@
+{
+  "version": "1.0",
+  "budget_total_usd": 5.0,
+  "budget_reserved_usd": 0,
+  "budget_spent_usd": 0.0,
+  "approved_tools": [
+    "image_selector"
+  ],
+  "entries": [
+    {
+      "id": "901986d5d353",
+      "tool": "image_selector",
+      "operation": "generate",
+      "status": "completed",
+      "estimated_usd": 0.15,
+      "reserved_usd": 0.0,
+      "actual_usd": 0.0,
+      "timestamp": "2026-08-08T08:51:38.712422+00:00"
+    }
+  ]
+}

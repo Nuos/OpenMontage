@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/artifacts/prompt_asset_manifest",
+  "title": "prompt_asset_manifest",
+  "type": "object",
+  "required": [
+    "version",
+    "characters",
+    "scenes",
+    "classic_plots",
+    "canonical_descriptors"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id",
+          "filename",
+          "character_id",
+          "evidence_refs",
+          "status"
+        ]
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id",
+          "filename",
+          "location_id",
+          "evidence_refs",
+          "status"
+        ]
+      }
+    },
+    "classic_plots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id",
+          "filename",
+          "beat_ids",
+          "evidence_refs",
+          "status"
+        ]
+      }
+    },
+    "canonical_descriptors": {
+      "type": "object"
+    },
+    "validation": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

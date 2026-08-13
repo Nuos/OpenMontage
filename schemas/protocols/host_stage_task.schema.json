@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/protocols/host_stage_task",
+  "title": "OpenMontage Host Stage Task Envelope",
+  "description": "Versioned task envelope handed to a host user agent when it claims a pipeline stage. The envelope is the ONLY sanctioned entry point into stage work: it names the skills to read, the input artifacts to consume, the tools the stage may use, the outputs the kernel expects, and the gate policy. Derived from the AIMontage Host-Agent-first protocol design (protocol_version 1.0).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol_version",
+    "project_id",
+    "pipeline",
+    "stage",
+    "stage_run_id",
+    "skills",
+    "inputs",
+    "todos",
+    "tools_allowed",
+    "outputs_expected",
+    "gate"
+  ],
+  "properties": {
+    "protocol_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pipeline": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Pipeline manifest name (validated against pipeline_defs/ at runtime)"
+    },
+    "stage": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stage name (validated at runtime against the pipeline manifest's stage list)"
+    },
+    "stage_run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique id created when the stage run is claimed; ties envelope, result, and checkpoint together"
+    },
+    "skills": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["executive_producer", "director"],
+      "properties": {
+        "executive_producer": {
+          "type": "string",
+          "description": "Path to the pipeline's executive-producer skill"
+        },
+        "director": {
+          "type": "string",
+          "description": "Path to this stage's director skill"
+        }
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "description": "Map of artifact name to its resolved path under the project workspace (or inline data for small artifacts)"
+    },
+    "todos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object"
+      },
+      "description": "Concrete work items the host agent must complete for this stage"
+    },
+    "tools_allowed": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      },
+      "description": "Tool names this stage may invoke; enforced by the tool sandbox"
+    },
+    "outputs_expected": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["artifact", "path", "schema"],
+        "properties": {
+          "artifact": {
+            "type": "string",
+            "description": "Artifact name (validated against schemas/artifacts/)"
+          },
+          "path": {
+            "type": "string",
+            "description": "Expected write path under the project workspace"
+          },
+          "schema": {
+            "type": "string",
+            "description": "JSON schema id/path used to validate the artifact"
+          }
+        }
+      }
+    },
+    "policies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      },
+      "description": "Immutable policy ids in force for this stage (e.g. clip-review-v1); policies cannot be overridden by the host"
+    },
+    "gate": {
+      "type": "object",
+      "description": "Human gate policy from the pipeline manifest (human_approval_default). Kernel-enforced.",
+      "additionalProperties": true
+    },
+    "context_budget": {
+      "type": "object",
+      "description": "Optional budget guidance for the host agent's context use"
+    }
+  }
+}
