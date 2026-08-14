@@ -1,74 +1,122 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Article Outline",
+  "$id": "openmontage/artifacts/article_outline",
+  "title": "article_outline canonical artifact",
+  "description": "Compatibility schema accepting the original wechat-article contract and the Article Lab v1.0.0 contract.",
   "type": "object",
-  "required": [
-    "version",
-    "modules"
-  ],
-  "properties": {
-    "version": {
-      "type": "string",
-      "const": "1.0"
-    },
-    "modules": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "object",
-        "required": [
-          "module_id",
-          "title",
-          "unique_function",
-          "reader_question",
-          "claim_ids",
-          "reader_state_change"
-        ],
-        "properties": {
-          "module_id": {
-            "type": "string"
-          },
-          "title": {
-            "type": "string"
-          },
-          "unique_function": {
-            "type": "string"
-          },
-          "reader_question": {
-            "type": "string"
-          },
-          "claim_ids": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "evidence_refs": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "reader_state_change": {
-            "type": "string"
-          },
-          "visual_need": {
-            "type": "string",
-            "enum": [
-              "necessary",
-              "optional",
-              "none"
-            ]
-          },
-          "must_not_repeat": {
-            "type": "array",
-            "items": {
-              "type": "string"
+  "anyOf": [
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Article Outline",
+      "type": "object",
+      "required": [
+        "version",
+        "modules"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "const": "1.0"
+        },
+        "modules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "module_id",
+              "title",
+              "unique_function",
+              "reader_question",
+              "claim_ids",
+              "reader_state_change"
+            ],
+            "properties": {
+              "module_id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "unique_function": {
+                "type": "string"
+              },
+              "reader_question": {
+                "type": "string"
+              },
+              "claim_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reader_state_change": {
+                "type": "string"
+              },
+              "visual_need": {
+                "type": "string",
+                "enum": [
+                  "necessary",
+                  "optional",
+                  "none"
+                ]
+              },
+              "must_not_repeat": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
             }
           }
         }
-      }
+      },
+      "additionalProperties": true
+    },
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "article-lab/1.0.0/artifacts/article_outline",
+      "title": "article_outline canonical artifact",
+      "description": "JSON Schema for Article Lab v1.0.0 `article_outline`.",
+      "type": "object",
+      "required": [
+        "version",
+        "project_id",
+        "core_summary_plan",
+        "key_conclusions_plan",
+        "navigation_items",
+        "modules"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "project_id": {
+          "type": "string"
+        },
+        "core_summary_plan": {
+          "type": "object"
+        },
+        "key_conclusions_plan": {
+          "type": "array"
+        },
+        "navigation_items": {
+          "type": "array"
+        },
+        "modules": {
+          "type": "array"
+        },
+        "cross_reference_plan": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": false
     }
-  },
-  "additionalProperties": true
+  ]
 }

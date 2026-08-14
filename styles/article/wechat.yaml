@@ -1,0 +1,9 @@
+name: article-wechat
+version: "1.0"
+body_font_rule: ">5000:14px; <=5000:15px"
+key_font_px: 15
+paragraph_indent_em: 2
+caption_font_px: 12
+emoji: unicode-safe
+table_width: content-weighted
+flow_layouts: [horizontal, vertical, u_left, u_right]

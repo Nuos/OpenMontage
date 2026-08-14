@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "article-lab/1.0.0/artifacts/evidence_review_report",
+  "title": "evidence_review_report canonical artifact",
+  "description": "JSON Schema for Article Lab v1.0.0 `evidence_review_report`.",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "hard_blockers",
+    "claim_checks",
+    "decision"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "hard_blockers": {
+      "type": "array"
+    },
+    "claim_checks": {
+      "type": "array"
+    },
+    "revision_actions": {
+      "type": "array"
+    },
+    "decision": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

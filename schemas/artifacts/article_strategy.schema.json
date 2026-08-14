@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "article-lab/1.0.0/artifacts/article_strategy",
+  "title": "article_strategy canonical artifact",
+  "description": "JSON Schema for Article Lab v1.0.0 `article_strategy`.",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "front_matter_order",
+    "title_directions",
+    "genre_rules_applied"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "front_matter_order": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "title_directions": {
+      "type": "array"
+    },
+    "reader_model": {
+      "type": "object"
+    },
+    "genre_rules_applied": {
+      "type": "array"
+    },
+    "platform_rules_applied": {
+      "type": "array"
+    },
+    "redundancy_policy": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "article-lab/1.0.0/artifacts/publication_artifact",
+  "title": "publication_artifact canonical artifact",
+  "description": "JSON Schema for Article Lab v1.0.0 `publication_artifact`.",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "platform",
+    "format",
+    "output_files",
+    "hashes",
+    "adapter_checks",
+    "semantic_change_detected"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string"
+    },
+    "output_files": {
+      "type": "array"
+    },
+    "hashes": {
+      "type": "object"
+    },
+    "cover_selection": {
+      "type": "object"
+    },
+    "adapter_checks": {
+      "type": "array"
+    },
+    "semantic_change_detected": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

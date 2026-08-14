@@ -136,6 +136,7 @@ the Backlot board reads.
 | `localization-dub` | `pipeline_defs/localization-dub.yaml` | Localization and dubbing |
 | `video-analysis-assets` | `pipeline_defs/video-analysis-assets.yaml` | Analyze a URL/local video: film critique, prompt assets, screenplay + shot list |
 | `visual-prompt` | `pipeline_defs/visual-prompt.yaml` | Prompt-only visual design and audited image/video prompt packet |
+| `article-lab` | `pipeline_defs/article-lab.yaml` | General article creation, review, WeChat HTML adaptation, and publication-history deduplication |
 | `news-studio` | `pipeline_defs/news-studio.yaml` | Source-first news broadcast: claim ledger, real source visuals, Kokoro zh narration |
 | `story-lab` | `pipeline_defs/story-lab.yaml` | Creative development to reviewed screenplay delivery package |
 | `framework-smoke` | `pipeline_defs/framework-smoke.yaml` | Test harness |

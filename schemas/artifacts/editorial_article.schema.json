@@ -1,44 +1,100 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Editorial Article",
+  "$id": "openmontage/artifacts/editorial_article",
+  "title": "editorial_article canonical artifact",
+  "description": "Compatibility schema accepting the original wechat-article contract and the Article Lab v1.0.0 contract.",
   "type": "object",
-  "required": [
-    "version",
-    "title",
-    "digest",
-    "body_markdown"
-  ],
-  "properties": {
-    "version": {
-      "type": "string",
-      "const": "1.0"
-    },
-    "title": {
-      "type": "string"
-    },
-    "author": {
-      "type": "string"
-    },
-    "digest": {
-      "type": "string"
-    },
-    "body_markdown": {
-      "type": "string"
-    },
-    "word_count": {
-      "type": "integer"
-    },
-    "dedup_report": {
+  "anyOf": [
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Editorial Article",
       "type": "object",
       "required": [
-        "passed"
+        "version",
+        "title",
+        "digest",
+        "body_markdown"
       ],
       "properties": {
-        "passed": {
-          "type": "boolean"
+        "version": {
+          "type": "string",
+          "const": "1.0"
+        },
+        "title": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "digest": {
+          "type": "string"
+        },
+        "body_markdown": {
+          "type": "string"
+        },
+        "word_count": {
+          "type": "integer"
+        },
+        "dedup_report": {
+          "type": "object",
+          "required": [
+            "passed"
+          ],
+          "properties": {
+            "passed": {
+              "type": "boolean"
+            }
+          }
         }
-      }
+      },
+      "additionalProperties": true
+    },
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "article-lab/1.0.0/artifacts/editorial_article",
+      "title": "editorial_article canonical artifact",
+      "description": "JSON Schema for Article Lab v1.0.0 `editorial_article`.",
+      "type": "object",
+      "required": [
+        "version",
+        "project_id",
+        "title",
+        "core_summary",
+        "key_conclusions",
+        "section_navigation",
+        "sections",
+        "article_units"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "project_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "core_summary": {
+          "type": "string"
+        },
+        "key_conclusions": {
+          "type": "array"
+        },
+        "section_navigation": {
+          "type": "array"
+        },
+        "sections": {
+          "type": "array"
+        },
+        "semantic_emphasis": {
+          "type": "array"
+        },
+        "article_units": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
     }
-  },
-  "additionalProperties": true
+  ]
 }

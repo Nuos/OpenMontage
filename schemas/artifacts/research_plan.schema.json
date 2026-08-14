@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "article-lab/1.0.0/artifacts/research_plan",
+  "title": "research_plan canonical artifact",
+  "description": "JSON Schema for Article Lab v1.0.0 `research_plan`.",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "key_questions",
+    "source_requirements",
+    "freshness_policy"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "key_questions": {
+      "type": "array"
+    },
+    "source_requirements": {
+      "type": "array"
+    },
+    "freshness_policy": {
+      "type": "string"
+    },
+    "stop_conditions": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": false
+}

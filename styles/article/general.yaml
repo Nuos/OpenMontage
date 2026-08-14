@@ -1,0 +1,5 @@
+name: article-general
+version: "1.0"
+rules:
+  - Core Summary, Key Conclusions, and Section Navigation come first
+  - Production rules never appear in body prose

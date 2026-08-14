@@ -1,36 +1,93 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Article Draft",
+  "$id": "openmontage/artifacts/article_draft",
+  "title": "article_draft canonical artifact",
+  "description": "Compatibility schema accepting the original wechat-article contract and the Article Lab v1.0.0 contract.",
   "type": "object",
-  "required": [
-    "version",
-    "title",
-    "body_markdown"
-  ],
-  "properties": {
-    "version": {
-      "type": "string",
-      "const": "1.0"
+  "anyOf": [
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Article Draft",
+      "type": "object",
+      "required": [
+        "version",
+        "title",
+        "body_markdown"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "const": "1.0"
+        },
+        "title": {
+          "type": "string"
+        },
+        "digest": {
+          "type": "string"
+        },
+        "body_markdown": {
+          "type": "string"
+        },
+        "claim_anchor_map": {
+          "type": "object"
+        },
+        "word_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "process_metadata_scan": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
     },
-    "title": {
-      "type": "string"
-    },
-    "digest": {
-      "type": "string"
-    },
-    "body_markdown": {
-      "type": "string"
-    },
-    "claim_anchor_map": {
-      "type": "object"
-    },
-    "word_count": {
-      "type": "integer",
-      "minimum": 0
-    },
-    "process_metadata_scan": {
-      "type": "object"
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "article-lab/1.0.0/artifacts/article_draft",
+      "title": "article_draft canonical artifact",
+      "description": "JSON Schema for Article Lab v1.0.0 `article_draft`.",
+      "type": "object",
+      "required": [
+        "version",
+        "project_id",
+        "title",
+        "core_summary",
+        "key_conclusions",
+        "section_navigation",
+        "sections",
+        "article_units",
+        "process_metadata_scan_passed"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "project_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "core_summary": {
+          "type": "string"
+        },
+        "key_conclusions": {
+          "type": "array"
+        },
+        "section_navigation": {
+          "type": "array"
+        },
+        "sections": {
+          "type": "array"
+        },
+        "article_units": {
+          "type": "integer"
+        },
+        "process_metadata_scan_passed": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
     }
-  },
-  "additionalProperties": true
+  ]
 }

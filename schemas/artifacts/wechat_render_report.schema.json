@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "article-lab/1.0.0/artifacts/wechat_render_report",
+  "title": "wechat_render_report canonical artifact",
+  "description": "JSON Schema for Article Lab v1.0.0 `wechat_render_report`.",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "article_units",
+    "body_font_px",
+    "key_block_font_px",
+    "paragraph_indent_em",
+    "html_chars",
+    "html_bytes",
+    "checks"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "article_units": {
+      "type": "integer"
+    },
+    "body_font_px": {
+      "type": "integer",
+      "enum": [
+        14,
+        15
+      ]
+    },
+    "key_block_font_px": {
+      "type": "integer",
+      "const": 15
+    },
+    "caption_font_px": {
+      "type": "integer"
+    },
+    "paragraph_indent_em": {
+      "type": "number"
+    },
+    "html_chars": {
+      "type": "integer"
+    },
+    "html_bytes": {
+      "type": "integer"
+    },
+    "table_reports": {
+      "type": "array"
+    },
+    "flow_reports": {
+      "type": "array"
+    },
+    "checks": {
+      "type": "object"
+    },
+    "warnings": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": false
+}

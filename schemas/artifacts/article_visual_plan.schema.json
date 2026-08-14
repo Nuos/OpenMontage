@@ -1,53 +1,101 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Article Visual Plan",
+  "$id": "openmontage/artifacts/article_visual_plan",
+  "title": "article_visual_plan canonical artifact",
+  "description": "Compatibility schema accepting the original wechat-article contract and the Article Lab v1.0.0 contract.",
   "type": "object",
-  "required": [
-    "version",
-    "cover",
-    "illustrations"
-  ],
-  "properties": {
-    "version": {
-      "type": "string",
-      "const": "1.0"
-    },
-    "cover": {
+  "anyOf": [
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Article Visual Plan",
       "type": "object",
       "required": [
-        "aspect_ratio",
-        "status"
+        "version",
+        "cover",
+        "illustrations"
       ],
       "properties": {
-        "aspect_ratio": {
+        "version": {
           "type": "string",
-          "const": "4:3"
+          "const": "1.0"
         },
-        "status": {
-          "type": "string",
-          "enum": [
-            "concept",
-            "ready",
-            "approved"
-          ]
+        "cover": {
+          "type": "object",
+          "required": [
+            "aspect_ratio",
+            "status"
+          ],
+          "properties": {
+            "aspect_ratio": {
+              "type": "string",
+              "const": "4:3"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "concept",
+                "ready",
+                "approved"
+              ]
+            },
+            "path": {
+              "type": "string"
+            },
+            "prompt_direction": {
+              "type": "string"
+            },
+            "provenance": {
+              "type": "string"
+            }
+          }
         },
-        "path": {
-          "type": "string"
-        },
-        "prompt_direction": {
-          "type": "string"
-        },
-        "provenance": {
-          "type": "string"
+        "illustrations": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
         }
-      }
+      },
+      "additionalProperties": true
     },
-    "illustrations": {
-      "type": "array",
-      "items": {
-        "type": "object"
-      }
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "article-lab/1.0.0/artifacts/article_visual_plan",
+      "title": "article_visual_plan canonical artifact",
+      "description": "JSON Schema for Article Lab v1.0.0 `article_visual_plan`.",
+      "type": "object",
+      "required": [
+        "version",
+        "project_id",
+        "cover",
+        "internal_visuals",
+        "tables",
+        "flows_timelines"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "project_id": {
+          "type": "string"
+        },
+        "cover": {
+          "type": "object"
+        },
+        "internal_visuals": {
+          "type": "array"
+        },
+        "tables": {
+          "type": "array"
+        },
+        "flows_timelines": {
+          "type": "array"
+        },
+        "cover_provider_priority": {
+          "type": "array"
+        }
+      },
+      "additionalProperties": false
     }
-  },
-  "additionalProperties": true
+  ]
 }

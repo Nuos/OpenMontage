@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "article-lab/1.0.0/artifacts/thesis_card",
+  "title": "thesis_card canonical artifact",
+  "description": "JSON Schema for Article Lab v1.0.0 `thesis_card`.",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "core_question",
+    "central_thesis",
+    "key_conclusions"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "core_question": {
+      "type": "string"
+    },
+    "central_thesis": {
+      "type": "string"
+    },
+    "key_conclusions": {
+      "type": "array"
+    },
+    "supporting_claims": {
+      "type": "array"
+    },
+    "boundaries": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,61 +1,119 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Article Intake",
+  "$id": "openmontage/artifacts/article_intake",
+  "title": "article_intake canonical artifact",
+  "description": "Compatibility schema accepting the original wechat-article contract and the Article Lab v1.0.0 contract.",
   "type": "object",
-  "required": [
-    "version",
-    "platform",
-    "purpose",
-    "target_audience",
-    "publish_intent"
-  ],
-  "properties": {
-    "version": {
-      "type": "string",
-      "const": "1.0"
+  "anyOf": [
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Article Intake",
+      "type": "object",
+      "required": [
+        "version",
+        "platform",
+        "purpose",
+        "target_audience",
+        "publish_intent"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "const": "1.0"
+        },
+        "platform": {
+          "type": "string",
+          "const": "wechat_official_account"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "target_audience": {
+          "type": "string"
+        },
+        "publish_intent": {
+          "type": "string",
+          "enum": [
+            "local_package",
+            "wechat_draft",
+            "public_publish"
+          ]
+        },
+        "source_materials": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "process_notes_excluded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "uncertainties": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
     },
-    "platform": {
-      "type": "string",
-      "const": "wechat_official_account"
-    },
-    "purpose": {
-      "type": "string"
-    },
-    "target_audience": {
-      "type": "string"
-    },
-    "publish_intent": {
-      "type": "string",
-      "enum": [
-        "local_package",
-        "wechat_draft",
-        "public_publish"
-      ]
-    },
-    "source_materials": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "process_notes_excluded": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "constraints": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "uncertainties": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "article-lab/1.0.0/artifacts/article_intake",
+      "title": "article_intake canonical artifact",
+      "description": "JSON Schema for Article Lab v1.0.0 `article_intake`.",
+      "type": "object",
+      "required": [
+        "version",
+        "project_id",
+        "topic",
+        "platform_targets",
+        "must_include",
+        "must_not_include"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "project_id": {
+          "type": "string"
+        },
+        "topic": {
+          "type": "string"
+        },
+        "platform_targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "target_units": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "must_include": {
+          "type": "array"
+        },
+        "must_not_include": {
+          "type": "array"
+        },
+        "source_scope": {
+          "type": "string"
+        },
+        "cover_required": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
     }
-  },
-  "additionalProperties": true
+  ]
 }

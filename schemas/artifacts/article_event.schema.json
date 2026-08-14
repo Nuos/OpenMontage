@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "article-lab/1.0.0/artifacts/article_event",
+  "title": "article_event canonical artifact",
+  "description": "JSON Schema for Article Lab v1.0.0 `article_event`.",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "timestamp",
+    "stage",
+    "event_type",
+    "status"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

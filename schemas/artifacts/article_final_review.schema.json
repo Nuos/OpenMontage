@@ -1,39 +1,86 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Article Final Review",
+  "$id": "openmontage/artifacts/article_final_review",
+  "title": "article_final_review canonical artifact",
+  "description": "Compatibility schema accepting the original wechat-article contract and the Article Lab v1.0.0 contract.",
   "type": "object",
-  "required": [
-    "version",
-    "reviewed_bundle_hash",
-    "hard_blockers",
-    "recommendation"
-  ],
-  "properties": {
-    "version": {
-      "type": "string",
-      "const": "1.0"
+  "anyOf": [
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Article Final Review",
+      "type": "object",
+      "required": [
+        "version",
+        "reviewed_bundle_hash",
+        "hard_blockers",
+        "recommendation"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "const": "1.0"
+        },
+        "reviewed_bundle_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "hard_blockers": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "recommendation": {
+          "type": "string",
+          "enum": [
+            "approve",
+            "revise",
+            "block"
+          ]
+        },
+        "summary": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
     },
-    "reviewed_bundle_hash": {
-      "type": "string",
-      "pattern": "^[0-9a-f]{64}$"
-    },
-    "hard_blockers": {
-      "type": "array",
-      "items": {
-        "type": "object"
-      }
-    },
-    "recommendation": {
-      "type": "string",
-      "enum": [
-        "approve",
-        "revise",
-        "block"
-      ]
-    },
-    "summary": {
-      "type": "object"
+    {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "article-lab/1.0.0/artifacts/article_final_review",
+      "title": "article_final_review canonical artifact",
+      "description": "JSON Schema for Article Lab v1.0.0 `article_final_review`.",
+      "type": "object",
+      "required": [
+        "version",
+        "project_id",
+        "requirements_trace",
+        "hard_blockers",
+        "final_status"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "project_id": {
+          "type": "string"
+        },
+        "requirements_trace": {
+          "type": "array"
+        },
+        "hard_blockers": {
+          "type": "array"
+        },
+        "noncompliance_records": {
+          "type": "array"
+        },
+        "history_record_status": {
+          "type": "string"
+        },
+        "final_status": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
     }
-  },
-  "additionalProperties": true
+  ]
 }

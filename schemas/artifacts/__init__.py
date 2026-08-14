@@ -101,6 +101,20 @@ ARTIFACT_NAMES = [
     "prompt_revision",
     "visual_prompt_preflight_report",
     "final_prompt_packet",
+    "genre_profile",
+    "publication_history_check",
+    "article_strategy",
+    "article_decision_log",
+    "research_plan",
+    "evidence_ledger",
+    "thesis_card",
+    "evidence_review_report",
+    "content_review_report",
+    "publication_artifact",
+    "article_event",
+    "article_version_log",
+    "publication_history_entry",
+    "wechat_render_report",
 ]
 
 

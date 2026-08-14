@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "article-lab/1.0.0/artifacts/article_version_log",
+  "title": "article_version_log canonical artifact",
+  "description": "JSON Schema for Article Lab v1.0.0 `article_version_log`.",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "article_version",
+    "change_type",
+    "content_hash",
+    "package_version"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "article_version": {
+      "type": "string"
+    },
+    "parent_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "change_type": {
+      "type": "string",
+      "enum": [
+        "major",
+        "minor",
+        "patch",
+        "initial"
+      ]
+    },
+    "changed_sections": {
+      "type": "array"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "content_hash": {
+      "type": "string"
+    },
+    "package_version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

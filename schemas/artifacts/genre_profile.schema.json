@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "article-lab/1.0.0/artifacts/genre_profile",
+  "title": "genre_profile canonical artifact",
+  "description": "JSON Schema for Article Lab v1.0.0 `genre_profile`.",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "primary_genre",
+    "evidence_baseline",
+    "logic_order",
+    "freshness_policy"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "primary_genre": {
+      "type": "string",
+      "enum": [
+        "news_digest",
+        "entertainment_gossip",
+        "technology_explainer",
+        "source_code_analysis",
+        "finance_industry_data",
+        "international_affairs",
+        "education_guide",
+        "travel_ranking",
+        "biography_tribute",
+        "factual_case_compilation",
+        "philosophy_theory",
+        "visual_retrospective",
+        "opinion_commentary",
+        "comparative_analysis"
+      ]
+    },
+    "secondary_genre": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_baseline": {
+      "type": "string"
+    },
+    "logic_order": {
+      "type": "array"
+    },
+    "freshness_policy": {
+      "type": "string"
+    },
+    "tone_profile": {
+      "type": "string"
+    },
+    "visual_profile": {
+      "type": "string"
+    },
+    "dedup_profile": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

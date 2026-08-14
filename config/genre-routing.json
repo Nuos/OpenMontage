@@ -1,0 +1,75 @@
+{
+  "version": "1.0.0",
+  "genres": [
+    {
+      "id": "news_digest",
+      "name": "News / current-affairs digest",
+      "skill": "genres/news_digest"
+    },
+    {
+      "id": "entertainment_gossip",
+      "name": "Entertainment / gossip / trending topics",
+      "skill": "genres/entertainment_gossip"
+    },
+    {
+      "id": "technology_explainer",
+      "name": "AI / technology explainer",
+      "skill": "genres/technology_explainer"
+    },
+    {
+      "id": "source_code_analysis",
+      "name": "Source-code / architecture analysis",
+      "skill": "genres/source_code_analysis"
+    },
+    {
+      "id": "finance_industry_data",
+      "name": "Finance / industry / data report",
+      "skill": "genres/finance_industry_data"
+    },
+    {
+      "id": "international_affairs",
+      "name": "International affairs / geopolitics",
+      "skill": "genres/international_affairs"
+    },
+    {
+      "id": "education_guide",
+      "name": "Education / study / practical guide",
+      "skill": "genres/education_guide"
+    },
+    {
+      "id": "travel_ranking",
+      "name": "Travel / ranking / city comparison",
+      "skill": "genres/travel_ranking"
+    },
+    {
+      "id": "biography_tribute",
+      "name": "Biography / tribute",
+      "skill": "genres/biography_tribute"
+    },
+    {
+      "id": "factual_case_compilation",
+      "name": "Case / factual compilation",
+      "skill": "genres/factual_case_compilation"
+    },
+    {
+      "id": "philosophy_theory",
+      "name": "Philosophy / theory / ideas",
+      "skill": "genres/philosophy_theory"
+    },
+    {
+      "id": "visual_retrospective",
+      "name": "Photo / annual visual retrospective",
+      "skill": "genres/visual_retrospective"
+    },
+    {
+      "id": "opinion_commentary",
+      "name": "Opinion / controversy / commentary",
+      "skill": "genres/opinion_commentary"
+    },
+    {
+      "id": "comparative_analysis",
+      "name": "Cross-object / longitudinal comparative analysis",
+      "skill": "genres/comparative_analysis"
+    }
+  ]
+}

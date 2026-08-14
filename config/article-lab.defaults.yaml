@@ -1,0 +1,23 @@
+version: "1.0.0"
+language: en-US
+history_root: ~/Documents/wechat-final-publish
+wechat_html:
+  body_font_threshold_units: 5000
+  body_font_over_threshold_px: 14
+  body_font_at_or_under_threshold_px: 15
+  key_block_font_px: 15
+  caption_font_px: 12
+  paragraph_indent_em: 2
+  allow_unicode_emoji: true
+  custom_font_family: null
+  inline_styles_only: true
+  javascript_allowed: false
+dedup:
+  same_topic_threshold: 0.62
+  near_duplicate_threshold: 0.82
+  min_differentiation_axes: 2
+observability:
+  enabled: true
+  log_private_reasoning: false
+versioning:
+  enabled: true

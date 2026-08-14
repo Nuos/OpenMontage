@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "article-lab/1.0.0/artifacts/publication_history_check",
+  "title": "publication_history_check canonical artifact",
+  "description": "JSON Schema for Article Lab v1.0.0 `publication_history_check`.",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "risk_score",
+    "risk_level",
+    "matched_entries",
+    "differentiation_axes",
+    "allow_proceed"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "history_root": {
+      "type": "string"
+    },
+    "risk_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "DISTINCT",
+        "SAME_TOPIC_NEW_ANGLE_REQUIRED",
+        "NEAR_DUPLICATE_BLOCK"
+      ]
+    },
+    "matched_entries": {
+      "type": "array"
+    },
+    "differentiation_axes": {
+      "type": "array"
+    },
+    "proposed_angle": {
+      "type": "string"
+    },
+    "allow_proceed": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "risk_level": {
+            "enum": [
+              "SAME_TOPIC_NEW_ANGLE_REQUIRED",
+              "NEAR_DUPLICATE_BLOCK"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "differentiation_axes": {
+            "minItems": 2
+          },
+          "proposed_angle": {
+            "minLength": 1
+          }
+        },
+        "required": [
+          "proposed_angle"
+        ]
+      }
+    }
+  ]
+}

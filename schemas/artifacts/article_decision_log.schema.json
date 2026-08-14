@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "article-lab/1.0.0/artifacts/article_decision_log",
+  "title": "article_decision_log canonical artifact",
+  "description": "JSON Schema for Article Lab v1.0.0 `article_decision_log`.",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "entries"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": false
+}

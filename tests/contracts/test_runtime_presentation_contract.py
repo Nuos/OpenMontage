@@ -84,6 +84,11 @@ _EXCLUDED_PIPELINES = {
         "article-only pipeline: no video compose stage, produces a WeChat HTML "
         "publish bundle instead of a render; runtime contract is not applicable"
     ),
+    "article-lab": (
+        "article/document pipeline: no video compose stage, produces reviewed "
+        "article artifacts and WeChat-compatible HTML instead of a render; "
+        "runtime contract is not applicable"
+    ),
 }
 
 

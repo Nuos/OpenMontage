@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "article-lab/1.0.0/artifacts/publication_history_entry",
+  "title": "publication_history_entry canonical artifact",
+  "description": "JSON Schema for Article Lab v1.0.0 `publication_history_entry`.",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "date",
+    "title",
+    "topic_tags",
+    "genre",
+    "angle_signature",
+    "content_hash",
+    "status"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "media_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "topic_tags": {
+      "type": "array"
+    },
+    "genre": {
+      "type": "string"
+    },
+    "angle_signature": {
+      "type": "array"
+    },
+    "content_hash": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "archived"
+      ]
+    },
+    "article_version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

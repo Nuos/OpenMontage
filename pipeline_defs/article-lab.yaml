@@ -1,0 +1,310 @@
+name: article-lab
+version: "1.0.0"
+description: >
+  General article creation, review, WeChat Official Account HTML adaptation, and publication-history deduplication pipeline. It requires Core Summary, Key Conclusions, and Section Navigation at the front, routes evidence/logic rules by genre, checks publication history before writing, and supports observable events, version records, and extension hooks.
+category: custom
+stability: beta
+default_checkpoint_policy: guided
+
+extensions:
+  custom_scripts: true
+  custom_playbooks: true
+  custom_skills: true
+  custom_tools: true
+
+required_skills:
+  - pipelines/article-lab/executive-editor
+  - pipelines/article-lab/intake-director
+  - pipelines/article-lab/genre-route-director
+  - pipelines/article-lab/history-check-director
+  - pipelines/article-lab/strategy-director
+  - pipelines/article-lab/source-plan-director
+  - pipelines/article-lab/research-director
+  - pipelines/article-lab/thesis-director
+  - pipelines/article-lab/outline-director
+  - pipelines/article-lab/visual-plan-director
+  - pipelines/article-lab/draft-director
+  - pipelines/article-lab/evidence-review-director
+  - pipelines/article-lab/content-review-director
+  - pipelines/article-lab/edit-director
+  - pipelines/article-lab/publish-adapter-director
+  - pipelines/article-lab/final-review-director
+  - meta/article-stage-gateway
+  - meta/article-checkpoint-protocol
+  - meta/article-requirement-trace
+  - meta/article-source-policy
+  - meta/article-process-firewall
+  - meta/article-observability-protocol
+  - meta/article-versioning-protocol
+  - meta/article-extension-protocol
+  - meta/publication-history-protocol
+  - pipelines/article-lab/platforms/wechat-html-compatibility
+  - pipelines/article-lab/platforms/wechat-typography
+  - pipelines/article-lab/platforms/wechat-table-layout
+  - pipelines/article-lab/platforms/wechat-flow-timeline-layout
+  - pipelines/article-lab/platforms/wechat-cover-selection
+  - pipelines/article-lab/platforms/wechat-publication-adapter
+  - pipelines/article-lab/genres/news_digest
+  - pipelines/article-lab/genres/entertainment_gossip
+  - pipelines/article-lab/genres/technology_explainer
+  - pipelines/article-lab/genres/source_code_analysis
+  - pipelines/article-lab/genres/finance_industry_data
+  - pipelines/article-lab/genres/international_affairs
+  - pipelines/article-lab/genres/education_guide
+  - pipelines/article-lab/genres/travel_ranking
+  - pipelines/article-lab/genres/biography_tribute
+  - pipelines/article-lab/genres/factual_case_compilation
+  - pipelines/article-lab/genres/philosophy_theory
+  - pipelines/article-lab/genres/visual_retrospective
+  - pipelines/article-lab/genres/opinion_commentary
+  - pipelines/article-lab/genres/comparative_analysis
+
+orchestration:
+  mode: executive-editor
+  skill: pipelines/article-lab/executive-editor
+  budget_default_usd: 0.00
+  max_revisions_per_stage: 3
+  max_send_backs: 3
+  max_wall_time_minutes: 120
+
+metadata:
+  language: en-US
+  package_version: "1.0.0"
+  history_root_default: ~/Documents/wechat-final-publish
+  history_check_required: true
+  observable_event_log: true
+  content_versioning: true
+  wechat_html_profile: conservative-inline
+  body_font_threshold_units: 5000
+  body_font_size_over_threshold_px: 14
+  body_font_size_at_or_under_threshold_px: 15
+  key_block_font_size_px: 15
+  paragraph_first_line_indent_em: 2
+  retry_exhaustion_status: PASS_WITH_NONCOMPLIANCE
+  hard_blocker_status: BLOCKED
+
+stages:
+  - name: intake
+    skill: pipelines/article-lab/intake-director
+    produces: [article_intake]
+    tools_available: [article_event_logger]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Verify stage output against its explicit contract, upstream artifacts, and the selected genre/platform rules.
+      - Reject silent assumptions and preserve traceability to user requirements.
+      - Record concrete remediation actions for every blocking finding.
+    success_criteria:
+      - article_intake passes JSON Schema validation
+      - All stage Todo items are completed or have an explicit blocker
+      - Zero unresolved hard blockers
+  - name: genre_route
+    skill: pipelines/article-lab/genre-route-director
+    required_artifacts_in: [article_intake]
+    produces: [genre_profile]
+    tools_available: [article_event_logger]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Verify stage output against its explicit contract, upstream artifacts, and the selected genre/platform rules.
+      - Reject silent assumptions and preserve traceability to user requirements.
+      - Record concrete remediation actions for every blocking finding.
+    success_criteria:
+      - genre_profile passes JSON Schema validation
+      - All stage Todo items are completed or have an explicit blocker
+      - Zero unresolved hard blockers
+  - name: history_check
+    skill: pipelines/article-lab/history-check-director
+    required_artifacts_in: [genre_profile]
+    produces: [publication_history_check]
+    tools_available: [publish_history_manager]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Verify stage output against its explicit contract, upstream artifacts, and the selected genre/platform rules.
+      - Reject silent assumptions and preserve traceability to user requirements.
+      - Record concrete remediation actions for every blocking finding.
+    success_criteria:
+      - publication_history_check passes JSON Schema validation
+      - All stage Todo items are completed or have an explicit blocker
+      - Zero unresolved hard blockers
+  - name: strategy
+    skill: pipelines/article-lab/strategy-director
+    required_artifacts_in: [article_intake, genre_profile, publication_history_check]
+    produces: [article_strategy, article_decision_log]
+    tools_available: [article_event_logger]
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Verify stage output against its explicit contract, upstream artifacts, and the selected genre/platform rules.
+      - Reject silent assumptions and preserve traceability to user requirements.
+      - Record concrete remediation actions for every blocking finding.
+    success_criteria:
+      - article_strategy passes JSON Schema validation
+      - All stage Todo items are completed or have an explicit blocker
+      - Zero unresolved hard blockers
+  - name: source_plan
+    skill: pipelines/article-lab/source-plan-director
+    required_artifacts_in: [article_intake, genre_profile, article_strategy]
+    produces: [research_plan]
+    tools_available: [article_event_logger]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Verify stage output against its explicit contract, upstream artifacts, and the selected genre/platform rules.
+      - Reject silent assumptions and preserve traceability to user requirements.
+      - Record concrete remediation actions for every blocking finding.
+    success_criteria:
+      - research_plan passes JSON Schema validation
+      - All stage Todo items are completed or have an explicit blocker
+      - Zero unresolved hard blockers
+  - name: research
+    skill: pipelines/article-lab/research-director
+    required_artifacts_in: [article_intake, genre_profile, research_plan]
+    produces: [evidence_ledger]
+    tools_available: [article_event_logger]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Verify stage output against its explicit contract, upstream artifacts, and the selected genre/platform rules.
+      - Reject silent assumptions and preserve traceability to user requirements.
+      - Record concrete remediation actions for every blocking finding.
+    success_criteria:
+      - evidence_ledger passes JSON Schema validation
+      - All stage Todo items are completed or have an explicit blocker
+      - Zero unresolved hard blockers
+  - name: thesis
+    skill: pipelines/article-lab/thesis-director
+    required_artifacts_in: [article_strategy, evidence_ledger, publication_history_check]
+    produces: [thesis_card, article_decision_log]
+    tools_available: [article_event_logger]
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Verify stage output against its explicit contract, upstream artifacts, and the selected genre/platform rules.
+      - Reject silent assumptions and preserve traceability to user requirements.
+      - Record concrete remediation actions for every blocking finding.
+    success_criteria:
+      - thesis_card passes JSON Schema validation
+      - All stage Todo items are completed or have an explicit blocker
+      - Zero unresolved hard blockers
+  - name: outline
+    skill: pipelines/article-lab/outline-director
+    required_artifacts_in: [thesis_card, genre_profile, article_strategy]
+    produces: [article_outline]
+    tools_available: [article_event_logger]
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Verify stage output against its explicit contract, upstream artifacts, and the selected genre/platform rules.
+      - Reject silent assumptions and preserve traceability to user requirements.
+      - Record concrete remediation actions for every blocking finding.
+    success_criteria:
+      - article_outline passes JSON Schema validation
+      - All stage Todo items are completed or have an explicit blocker
+      - Zero unresolved hard blockers
+  - name: visual_plan
+    skill: pipelines/article-lab/visual-plan-director
+    required_artifacts_in: [article_outline, article_strategy, genre_profile]
+    produces: [article_visual_plan]
+    tools_available: [cover_library_selector]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Verify stage output against its explicit contract, upstream artifacts, and the selected genre/platform rules.
+      - Reject silent assumptions and preserve traceability to user requirements.
+      - Record concrete remediation actions for every blocking finding.
+    success_criteria:
+      - article_visual_plan passes JSON Schema validation
+      - All stage Todo items are completed or have an explicit blocker
+      - Zero unresolved hard blockers
+  - name: draft
+    skill: pipelines/article-lab/draft-director
+    required_artifacts_in: [article_outline, thesis_card, evidence_ledger, genre_profile, article_visual_plan]
+    produces: [article_draft]
+    tools_available: [article_event_logger]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Verify stage output against its explicit contract, upstream artifacts, and the selected genre/platform rules.
+      - Reject silent assumptions and preserve traceability to user requirements.
+      - Record concrete remediation actions for every blocking finding.
+    success_criteria:
+      - article_draft passes JSON Schema validation
+      - All stage Todo items are completed or have an explicit blocker
+      - Zero unresolved hard blockers
+  - name: evidence_review
+    skill: pipelines/article-lab/evidence-review-director
+    required_artifacts_in: [article_draft, evidence_ledger, genre_profile]
+    produces: [evidence_review_report]
+    tools_available: [article_event_logger]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Verify stage output against its explicit contract, upstream artifacts, and the selected genre/platform rules.
+      - Reject silent assumptions and preserve traceability to user requirements.
+      - Record concrete remediation actions for every blocking finding.
+    success_criteria:
+      - evidence_review_report passes JSON Schema validation
+      - All stage Todo items are completed or have an explicit blocker
+      - Zero unresolved hard blockers
+  - name: content_review
+    skill: pipelines/article-lab/content-review-director
+    required_artifacts_in: [article_draft, article_outline, thesis_card, genre_profile, publication_history_check]
+    produces: [content_review_report]
+    tools_available: [article_event_logger]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Verify stage output against its explicit contract, upstream artifacts, and the selected genre/platform rules.
+      - Reject silent assumptions and preserve traceability to user requirements.
+      - Record concrete remediation actions for every blocking finding.
+    success_criteria:
+      - content_review_report passes JSON Schema validation
+      - All stage Todo items are completed or have an explicit blocker
+      - Zero unresolved hard blockers
+  - name: edit
+    skill: pipelines/article-lab/edit-director
+    required_artifacts_in: [article_draft, evidence_review_report, content_review_report, article_outline]
+    produces: [editorial_article, article_decision_log]
+    tools_available: [article_event_logger]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Verify stage output against its explicit contract, upstream artifacts, and the selected genre/platform rules.
+      - Reject silent assumptions and preserve traceability to user requirements.
+      - Record concrete remediation actions for every blocking finding.
+    success_criteria:
+      - editorial_article passes JSON Schema validation
+      - All stage Todo items are completed or have an explicit blocker
+      - Zero unresolved hard blockers
+  - name: publish_adapter
+    skill: pipelines/article-lab/publish-adapter-director
+    required_artifacts_in: [editorial_article, article_visual_plan, genre_profile, publication_history_check]
+    produces: [publication_artifact, article_decision_log, wechat_render_report]
+    tools_available: [wechat_html_renderer, article_bundle_writer, article_event_logger, version_registry]
+    checkpoint_required: true
+    human_approval_default: false
+    review_focus:
+      - Verify stage output against its explicit contract, upstream artifacts, and the selected genre/platform rules.
+      - Reject silent assumptions and preserve traceability to user requirements.
+      - Record concrete remediation actions for every blocking finding.
+    success_criteria:
+      - publication_artifact passes JSON Schema validation
+      - All stage Todo items are completed or have an explicit blocker
+      - Zero unresolved hard blockers
+  - name: final_review
+    skill: pipelines/article-lab/final-review-director
+    required_artifacts_in: [publication_artifact, editorial_article, article_intake, publication_history_check]
+    produces: [article_final_review, article_decision_log, article_version_log]
+    tools_available: [article_event_logger, version_registry, publish_history_manager]
+    checkpoint_required: true
+    human_approval_default: true
+    review_focus:
+      - Verify stage output against its explicit contract, upstream artifacts, and the selected genre/platform rules.
+      - Reject silent assumptions and preserve traceability to user requirements.
+      - Record concrete remediation actions for every blocking finding.
+    success_criteria:
+      - article_final_review passes JSON Schema validation
+      - All stage Todo items are completed or have an explicit blocker
+      - Zero unresolved hard blockers

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "article-lab/1.0.0/artifacts/evidence_ledger",
+  "title": "evidence_ledger canonical artifact",
+  "description": "JSON Schema for Article Lab v1.0.0 `evidence_ledger`.",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "sources",
+    "claims",
+    "conflicts"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array"
+    },
+    "claims": {
+      "type": "array"
+    },
+    "conflicts": {
+      "type": "array"
+    },
+    "unresolved_questions": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": false
+}

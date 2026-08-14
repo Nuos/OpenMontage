@@ -312,6 +312,7 @@ If the folder has tracks, the proposal and asset stages should present them as o
 | `video-analysis-assets` | Analyze a URL/local video: film critique report, character/scene/classic-plot prompt assets, screenplay + shot list | beta |
 | `visual-prompt` | Prompt-only visual design and audited image/video prompt packet; never generates media | beta |
 | `wechat-article` | End-to-end WeChat Official Account article: intake→topic→research→proposal→outline→draft→fact_check→edit→visuals→package→final_review→draft_upload→publish_preview→publish_commit→publish_verify (6 human gates; public publish requires approved preview fingerprint) | beta |
+| `article-lab` | General article creation/review pipeline with genre routing, publication-history deduplication, WeChat HTML adaptation, and final traceability review | beta |
 | `news-studio` | Source-first 3-5 min Mandarin news broadcast: claim/source ledger, real source visuals, Kokoro zf_xiaoxiao narration | beta |
 | `story-lab` | Creative development from idea/philosophy/story seed to reviewed screenplay package | beta |
 | `framework-smoke` | Test: minimal 2-stage smoke test | test |

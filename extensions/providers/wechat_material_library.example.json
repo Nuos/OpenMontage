@@ -1,0 +1,17 @@
+{
+  "id": "wechat_material_library",
+  "version": "1.0.0",
+  "capability": "cover_provider",
+  "hooks": [
+    "before_cover_selection"
+  ],
+  "enabled": false,
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "material_index_path": {
+        "type": "string"
+      }
+    }
+  }
+}
